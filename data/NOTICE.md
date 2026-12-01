@@ -1,16 +1,28 @@
-# Données TAIFEX
+# TAIFEX market data
 
-La Taiwan Futures Exchange (TAIFEX) publie les cotations quotidiennes des options sur l’indice TAIEX (TXO), des futures sur le même indice (TX), ainsi que les dates de règlement. Le portail gouvernemental taïwanais répertorie les deux jeux de cours au titre de l’Open Government Data License, version 1.0. Il identifie le Securities and Futures Bureau de la Financial Supervisory Commission comme organisme fournisseur. [Options](https://data.gov.tw/en/datasets/11320) · [Futures](https://data.gov.tw/en/datasets/11319) · [Licence des données](https://data.gov.tw/en/license)
+The Taiwan Futures Exchange (TAIFEX) publishes daily quotes for TAIEX options (TXO) and TAIEX futures (TX), along with final settlement dates. Taiwan’s government open-data portal lists the two quote datasets under the Open Government Data License, version 1.0, and names the Securities and Futures Bureau of the Financial Supervisory Commission as the providing agency. [Options dataset](https://data.gov.tw/en/datasets/11320) · [Futures dataset](https://data.gov.tw/en/datasets/11319) · [Data license](https://data.gov.tw/en/license)
 
-Les exports datés viennent des pages historiques de la bourse. Pour les périodes où la date d’échéance manque dans les CSV, le moteur utilise les correspondances entre série et date du calendrier officiel. [Historique des options](https://www.taifex.com.tw/enl/eng3/optDailyMarketView) · [Historique des futures](https://www.taifex.com.tw/enl/eng3/futDailyMarketView) · [Calendrier de règlement](https://www.taifex.com.tw/enl/eng5/optIndxFSP)
+The dated quote files come from the exchange’s historical market reports. When a quote export omits the contract expiry date, the study takes the series-to-expiry mapping from the official settlement calendar. Settlement prices do not enter the calibration. [Historical option quotes](https://www.taifex.com.tw/enl/eng3/optDailyMarketView) · [Historical futures quotes](https://www.taifex.com.tw/enl/eng3/futDailyMarketView) · [Settlement calendar](https://www.taifex.com.tw/enl/eng5/optIndxFSP)
 
-Les ZIP du dépôt regroupent des projections de ces sources, préparées pour cette étude. Elles conservent le produit, la séance, la date, la série, le strike, le sens call/put, les derniers bid/ask et la date du contrat lorsqu’elle est renseignée. Les calendriers sont réduits aux couples série/échéance. Les mesures et les modèles du dépôt sont ceux de l’étude.
+## Download the underlying records
 
-Pour obtenir les URL exactes et télécharger les fichiers officiels depuis la racine du dépôt :
+From the repository root, list the exact URLs and SHA-256 digests, download the 13 source files for the reserved months, and verify the local copy offline.
 
 ```bash
 python3 -m scripts.fetch_taifex --sample reserved --list
 python3 -m scripts.fetch_taifex --sample reserved --cache cache/taifex
+python3 -m scripts.fetch_taifex --sample reserved --cache cache/taifex --offline
 ```
 
-Le manifeste de chaque échantillon donne l’URL de chaque source et l’empreinte contrôlée. Pour les cours, elle porte sur les octets du CSV téléchargé. Pour les calendriers, elle porte sur les séries et dates triées, afin qu’un changement de présentation HTML reste sans effet. Le champ `raw_sha256` du manifeste conserve également l’empreinte historique de la réponse. Chaque `snapshot.json` identifie les CSV de l’étude et l’archive compacte correspondante. Le mode `bundled` du moteur vérifie l’archive et ses membres. Les commandes proposées pour les fichiers officiels utilisent la vérification stricte des empreintes. [Commandes par échantillon](../README.md#télécharger-les-données-de-chaque-expérience)
+The reserved sample comprises six TXO quote files, six TX quote files and one settlement calendar. Use `--sample training-v3` to retrieve the 26 months used to estimate the hedge coefficients. [Reserved source manifest](../reference/hedge_reserved_sources.json) · [Training source manifest](../reference/hedge_training_v3_sources.json) · [Commands for every V3 sample](../README.md#download-the-v3-datasets)
+
+## What the archives contain
+
+The study archives retain the product, session, trading date, contract series, strike, call/put indicator, closing bid and ask, and contract date where supplied. The quote files retain regular-session records. The compact calendar files contain series and expiry dates. The study author produced the data transformations, model estimates and performance measurements.
+
+| Input | SHA-256 check |
+|---|---|
+| Official quote CSV | Digest of the downloaded bytes |
+| Official settlement calendar | Digest of the sorted series and expiry dates, independent of HTML layout. The `raw_sha256` field also records the original response digest. |
+| Study CSV | Digest of the projected regular-session quotes or calendar entries |
+| Bundled ZIP | Each `snapshot.json` records the archive digest, the digest for every member and the corresponding source file. The offline runner verifies these when loading the data. |
