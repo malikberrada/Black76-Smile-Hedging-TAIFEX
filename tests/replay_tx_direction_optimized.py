@@ -73,8 +73,10 @@ def replay(era, from_exchange=False, cache=None, offline=False):
         result = model.evaluate(test, test, profile, score)
         check_values(result, expected, f"{era}.summary")
         verify_daily_forecasts(score / "forecasts.csv", RESULTS / f"{era}_forecasts.csv")
-        check = {"era": era, "moves": result["n"], "refitted": True,
-                 "correct": {k: v["correct"] for k, v in result["metrics"].items()}}
+        correct = {rule: metrics["correct"] for rule, metrics in result["metrics"].items()}
+        check = {"era": era, "moves": result["n"], "refitted": True, "correct": correct,
+                 "always_up_net_correct": {rule: correct["always_up"] - correct[rule]
+                                           for rule in ("black_accuracy", "black_context")}}
         if cache is not None:
             check.update(raw_labels(cache, test, score / "forecasts.csv", result["test_start"], result["test_end"],
                                     REFERENCE / SOURCES[era]))

@@ -30,6 +30,20 @@ Every interval for the gain over a Black control includes zero. Three periods co
 
 In 2024–2026 the V3 system chose the market-wide call/put volume signal alone. The Black 76 system could choose the same rule. Its validation favored its own probability together with the basis and wing premiums.
 
+## Always up against the two Black 76 controls
+
+Always up correctly called all 1,389 rises in the 2,535 scored moves. It finished **45 correct calls ahead of accuracy-tuned Black 76** and **12 ahead of Black 76 with the same market inputs as V3**. On days when a Black control predicted a decline, a realized rise added one to the always-up lead and a realized decline subtracted one. All other calls contributed zero to the difference.
+
+| Period | Always up alone correct / accuracy-tuned Black alone correct | Always-up lead | Always up alone correct / Black with additional inputs alone correct | Always-up lead |
+|---|---:|---:|---:|---:|
+| Jan 2009–Dec 2011, reserved | 138 / 108 | +30 | 91 / 67 | +24 |
+| Jan 2015–Jun 2017 | 30 / 35 | −5 | 45 / 60 | −15 |
+| Jan 2020–Oct 2022 | 45 / 31 | +14 | 32 / 27 | +5 |
+| Nov 2024–Nov 2026 | 29 / 23 | +6 | 17 / 19 | −2 |
+| **Total** | **242 / 197** | **+45** | **185 / 173** | **+12** |
+
+The same-day comparison gives the constant rule exactly one correct call per realized rise. For each period, the [offline replay](#reproduce-the-study) reports both signed differences under `always_up_net_correct`.
+
 ## Historical test protocol
 
 The primary comparison counts correct up or down forecasts for the next regular close of the same monthly TX future. The challenger and Black 76 use the same eligible origins, training dates, chronological validation quarters, accuracy objective, four candidate minority fractions (10%, 20%, 35% and 50%), threshold estimator and tie-breaks. Both issue a direction at every eligible origin. The comparator uses the published Black 76 probability and calibration procedure. On the three previously scored periods its calls must reproduce the published accuracy-tuned calls date by date.
