@@ -1,0 +1,590 @@
+{
+  "era": "confirmation",
+  "training_start": "2012-01-01",
+  "training_end": "2014-12-31",
+  "latest_training_outcome": "2014-12-31",
+  "n_train": 740,
+  "training_counts": {
+    "down": 330,
+    "flat": 3,
+    "pending_or_beyond_end": 1,
+    "up": 410
+  },
+  "input_sha256": {
+    "features.csv": "94ffd4bb89931863ef1125c70a6620e69cc8a05e404bc837e36bdb174b9b1710",
+    "outcomes.csv": "8771435bae5be94a0d0ddf5652f071db57a304e2de49acf25b6fcddb13477139"
+  },
+  "folds": [
+    [
+      "2013-07-01",
+      "2013-09-30"
+    ],
+    [
+      "2013-10-01",
+      "2013-12-31"
+    ],
+    [
+      "2014-01-01",
+      "2014-03-31"
+    ],
+    [
+      "2014-04-01",
+      "2014-06-30"
+    ],
+    [
+      "2014-07-01",
+      "2014-09-30"
+    ],
+    [
+      "2014-10-01",
+      "2014-12-31"
+    ]
+  ],
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "log_vol",
+      "parity_gap",
+      "close_location",
+      "intraday",
+      "overnight",
+      "momentum_5",
+      "momentum_20",
+      "curve",
+      "weekday_sin",
+      "weekday_cos",
+      "month_edge",
+      "bar_vol",
+      "gap_vol"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.05336494552919015,
+      0.22709178780333777,
+      0.015369215532833373,
+      -0.0756067232712319,
+      -0.11094496308550048,
+      -0.05310651738821622,
+      0.01618439720287179,
+      0.10073533889303751,
+      -0.1325479764283349,
+      0.06949793247414544,
+      0.2065789127555752,
+      0.3320617217255326,
+      -0.18895240219638554,
+      -0.004756882607893972
+    ],
+    "intercept": -0.07323752550289696,
+    "prior": 0.5540540540540541,
+    "minority_fraction": 0.1,
+    "cutoff": -0.3585707162994894
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.2234517292378879
+    ],
+    "intercept": 0.01607681001962019,
+    "prior": 0.5540540540540541,
+    "minority_fraction": 0.1,
+    "cutoff": -0.17545324361285516
+  },
+  "black_calibrated": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.2234517292378879
+    ],
+    "intercept": 0.01607681001962019,
+    "prior": 0.5540540540540541
+  },
+  "v3_selection": [
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "minority_fraction": 0.1,
+      "correct": 197,
+      "n": 369,
+      "fold_correct": [
+        38,
+        30,
+        35,
+        34,
+        30,
+        30
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.46875
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "minority_fraction": 0.2,
+      "correct": 187,
+      "n": 369,
+      "fold_correct": [
+        37,
+        26,
+        33,
+        30,
+        29,
+        32
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.40625
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "minority_fraction": 0.35,
+      "correct": 192,
+      "n": 369,
+      "fold_correct": [
+        35,
+        31,
+        33,
+        31,
+        29,
+        33
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4603174603174603
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "minority_fraction": 0.5,
+      "correct": 184,
+      "n": 369,
+      "fold_correct": [
+        30,
+        30,
+        30,
+        30,
+        32,
+        32
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.46875
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "minority_fraction": 0.1,
+      "correct": 201,
+      "n": 369,
+      "fold_correct": [
+        37,
+        34,
+        34,
+        37,
+        28,
+        31
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4444444444444444
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "minority_fraction": 0.2,
+      "correct": 190,
+      "n": 369,
+      "fold_correct": [
+        33,
+        33,
+        34,
+        34,
+        28,
+        28
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4375
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "minority_fraction": 0.35,
+      "correct": 178,
+      "n": 369,
+      "fold_correct": [
+        30,
+        29,
+        29,
+        33,
+        29,
+        28
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4375
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "minority_fraction": 0.5,
+      "correct": 191,
+      "n": 369,
+      "fold_correct": [
+        31,
+        36,
+        30,
+        33,
+        31,
+        30
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.46875
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "minority_fraction": 0.1,
+      "correct": 211,
+      "n": 369,
+      "fold_correct": [
+        35,
+        37,
+        35,
+        41,
+        31,
+        32
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.49206349206349204
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "minority_fraction": 0.2,
+      "correct": 201,
+      "n": 369,
+      "fold_correct": [
+        34,
+        40,
+        33,
+        38,
+        30,
+        26
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.40625
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "minority_fraction": 0.35,
+      "correct": 183,
+      "n": 369,
+      "fold_correct": [
+        34,
+        35,
+        27,
+        35,
+        27,
+        25
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.390625
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "minority_fraction": 0.5,
+      "correct": 176,
+      "n": 369,
+      "fold_correct": [
+        31,
+        30,
+        25,
+        32,
+        30,
+        28
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4375
+    }
+  ],
+  "black_selection": [
+    {
+      "features": [
+        "black_signal"
+      ],
+      "minority_fraction": 0.1,
+      "correct": 194,
+      "n": 369,
+      "fold_correct": [
+        35,
+        31,
+        34,
+        34,
+        30,
+        30
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.46875
+    },
+    {
+      "features": [
+        "black_signal"
+      ],
+      "minority_fraction": 0.2,
+      "correct": 193,
+      "n": 369,
+      "fold_correct": [
+        36,
+        31,
+        35,
+        32,
+        29,
+        30
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4603174603174603
+    },
+    {
+      "features": [
+        "black_signal"
+      ],
+      "minority_fraction": 0.35,
+      "correct": 190,
+      "n": 369,
+      "fold_correct": [
+        37,
+        31,
+        30,
+        30,
+        29,
+        33
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.4603174603174603
+    },
+    {
+      "features": [
+        "black_signal"
+      ],
+      "minority_fraction": 0.5,
+      "correct": 191,
+      "n": 369,
+      "fold_correct": [
+        34,
+        30,
+        31,
+        32,
+        32,
+        32
+      ],
+      "fold_n": [
+        62,
+        64,
+        55,
+        61,
+        63,
+        64
+      ],
+      "worst_quarter_accuracy": 0.46875
+    }
+  ]
+}
