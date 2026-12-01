@@ -18,11 +18,17 @@ REPORT_ROOT = "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/"
 TITLES = {"phso": "HANG SENG INDEX FUTURES OPTIONS", "hsif": "HANG SENG INDEX FUTURES"}
 MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 EXPIRIES = {d[:7]: date.fromisoformat(d) for d in (
+    "2026-01-16", "2026-02-20", "2026-03-20", "2026-04-17", "2026-05-15", "2026-06-18",
     "2026-07-17", "2026-08-21", "2026-09-18", "2026-10-16", "2026-11-20",
     "2026-12-18", "2027-01-15")}
-WINDOWS = {"development": (date(2026, 7, 1), date(2026, 8, 31)),
+WINDOWS = {"opening_training": (date(2026, 1, 1), date(2026, 3, 31)),
+           "opening_confirmation": (date(2026, 4, 1), date(2026, 6, 30)),
+           "development": (date(2026, 7, 1), date(2026, 8, 31)),
            "validation": (date(2026, 9, 1), date(2026, 11, 30))}
-HOLIDAYS = {date(2026, 7, 1), date(2026, 10, 1), date(2026, 10, 19)}
+HOLIDAYS = {date.fromisoformat(d) for d in (
+    "2026-01-01", "2026-02-17", "2026-02-18", "2026-02-19", "2026-04-03",
+    "2026-04-06", "2026-04-07", "2026-05-01", "2026-05-25", "2026-06-19",
+    "2026-07-01", "2026-10-01", "2026-10-19")}
 MATCH_MONTH = re.compile(r"([A-Z]{3})-(\d{2})")
 DATE_FIELD = re.compile(r"(\d{1,2}) ([A-Z]{3}) (20\d{2}),", re.ASCII)
 
@@ -33,6 +39,13 @@ def days_in(phase):
         if day.weekday() < 5 and day not in HOLIDAYS:
             yield day
         day += timedelta(days=1)
+
+
+def previous_session(day):
+    day -= timedelta(days=1)
+    while day.weekday() >= 5 or day in HOLIDAYS:
+        day -= timedelta(days=1)
+    return day
 
 
 def filename(product, day):
@@ -90,10 +103,13 @@ def fetch_one(cache, product, day, pins, offline):
     return name, digest
 
 
-def sources(phase, cache, pins=None, offline=False):
+def sources(phase, cache, pins=None, offline=False, include_previous=False):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
-    jobs = [(product, d) for d in days_in(phase) for product in TITLES]
+    dates = list(days_in(phase))
+    if include_previous:
+        dates = [previous_session(dates[0]), *dates]
+    jobs = [(product, d) for d in dates for product in TITLES]
     with ThreadPoolExecutor(4) as workers:
         results = workers.map(lambda job: fetch_one(cache, *job, pins, offline), jobs)
         return dict(results)
@@ -162,8 +178,9 @@ class Observation:
         return (self.day.isoformat(), self.expiry.isoformat(), self.strike, self.side)
 
 
-def cohort(phase, cache):
-    evaluation_bucket = 1 if phase == "development" else 0
+def cohort(phase, cache, evaluation_bucket=None):
+    if evaluation_bucket is None:
+        evaluation_bucket = 1 if phase == "development" else 0
     rows, counts = [], Counter()
     for day in days_in(phase):
         counts["scheduled_sessions"] += 1
@@ -186,7 +203,7 @@ def cohort(phase, cache):
                 counts["outside_moneyness"] += 1
                 continue
             group = bucket(month, strike)
-            if group < evaluation_bucket:
+            if evaluation_bucket != 0 and group == 0:
                 counts["untouched_bucket_0"] += 1
                 continue
             slices[expiry].append(Observation(day, expiry, strike, side, option, future, group == evaluation_bucket))
