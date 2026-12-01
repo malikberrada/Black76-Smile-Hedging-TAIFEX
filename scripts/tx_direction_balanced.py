@@ -1,6 +1,5 @@
 """Balance up and down recall in a V3 directional forecast and test it in a separate era."""
 import argparse
-import csv
 import json
 import math
 from collections import Counter, deque
