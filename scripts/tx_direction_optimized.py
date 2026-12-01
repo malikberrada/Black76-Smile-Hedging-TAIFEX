@@ -14,6 +14,7 @@ from scripts import tx_direction as original, tx_direction_accuracy as accuracy
 from scripts import tx_direction_balanced as balanced, tx_direction_data as data
 from scripts import tx_direction_markets as markets, tx_direction_recall as recall
 from scripts import tx_direction_two_sided as two_sided, tx_direction_joint as joint
+from scripts import tx_direction_snapshots as snapshots
 
 
 INDEPENDENT_FOLDS = (
@@ -113,7 +114,30 @@ def fit_two_sided(era, folder, signals):
     return two_sided.fit(era, window, rows, counts, input_hashes(folder, signals))
 
 
-def fit_joint(folder, signals, published, earlier=()):
+def earlier_joint_calibrations(published):
+    """Reconstruct the same settled research history as the walk-forward replay."""
+    era = published["era"]
+    if era not in snapshots.ORDER:
+        return []
+    previous = snapshots.ORDER[:snapshots.ORDER.index(era)]
+    archive = []
+    with TemporaryDirectory() as tmp:
+        inputs = snapshots.prepare_periods(Path(tmp), previous)
+        for key in previous:
+            base = json.loads((data.ROOT / "reference" / "tx_direction_two_sided" / (key+"_profile.json")).read_bytes())
+            if base["test_end"] > published["training_end"]:
+                raise ValueError("A historical candidate evaluation is unsettled at the requested fit")
+            train, test = inputs[key]
+            training, counts = sample(train, train, base["training_start"], base["training_end"], joint_features=True)
+            _, local = joint.fit(training, counts, input_hashes(train, train), base, archive)
+            scored, _ = sample(test, test, base["test_start"], base["test_end"], joint_features=True)
+            archive.extend((local, joint.settled_track(training, scored, base)))
+    return archive
+
+
+def fit_joint(folder, signals, published, earlier=None):
+    if earlier is None:
+        earlier = earlier_joint_calibrations(published)
     rows, counts = sample(folder, signals, published["training_start"], published["training_end"], joint_features=True)
     return joint.fit(rows, counts, input_hashes(folder, signals), published, earlier)
 
@@ -273,7 +297,7 @@ def main():
         elif name in ("fit-joint", "calibrate-recall", "evaluate", "predict"):
             sub.add_argument("--profile", type=Path, required=True)
         if name == "fit-joint":
-            sub.add_argument("--prior-calibrations", type=Path, help="Earlier pooled calibration blocks from a previous fit-joint run")
+            sub.add_argument("--prior-calibrations", type=Path, help="Saved earlier calibration and forward evidence. Default: reconstruct from pinned panels.")
         if name in ("calibrate-recall", "evaluate"):
             sub.add_argument("--start", type=date.fromisoformat, required=name == "calibrate-recall")
             sub.add_argument("--end", type=date.fromisoformat, required=name == "calibrate-recall")
@@ -302,7 +326,8 @@ def main():
             fit_model = fit_two_sided if args.command == "fit-both" else fit
             data.dump_json(stage / "profile.json", fit_model(args.era, args.data, signals))
         elif args.command == "fit-joint":
-            earlier = json.loads(args.prior_calibrations.read_bytes()) if args.prior_calibrations else []
+            earlier = (json.loads(args.prior_calibrations.read_bytes()) if args.prior_calibrations
+                       else earlier_joint_calibrations(profile))
             fitted, current = fit_joint(args.data, signals, profile, earlier)
             data.dump_json(stage / "profile.json", fitted)
             data.dump_json(stage / "calibrations.json", [*earlier, current])

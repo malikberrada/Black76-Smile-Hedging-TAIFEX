@@ -1,48 +1,23 @@
 """Refit both TX systems, reproduce every call, and optionally rebuild from the source reports."""
 import argparse
-import hashlib
 import json
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from zipfile import ZipFile
 
 from scripts import tx_direction_data as data
 from scripts import tx_direction_markets as markets, tx_direction_optimized as model
-from tests.replay_tx_direction import BUNDLE, REFERENCE, raw_labels, verify_daily_forecasts
+from tests.replay_tx_direction import REFERENCE, raw_labels, verify_daily_forecasts
+from scripts.tx_direction_snapshots import BUNDLE, BUNDLES as ORDER, FILES, checksum, unpack
 from tests.replay_tx_direction_accuracy import check_values
 
 
-ORDER = ("independent", "confirmation", "early", "recent")
 WARMUP = {"independent": "2008-10-01", "confirmation": "2014-10-01",
           "early": "2019-09-01", "recent": "2024-09-01"}
 SOURCES = {"independent": "tx_direction_optimized_sources.json", "confirmation": "tx_direction_accuracy_sources.json",
            "early": "tx_direction_sources.json", "recent": "tx_direction_sources.json"}
-FILES = ("features.csv", "outcomes.csv", "market_signals.csv")
 RESULTS = REFERENCE / "tx_direction_optimized"
-
-
-def checksum(raw):
-    return hashlib.sha256(raw).hexdigest()
-
-
-def unpack(era, target):
-    meta = json.loads((BUNDLE / "optimized_snapshot.json").read_bytes())[era]
-    path = BUNDLE / meta["archive"]
-    if checksum(path.read_bytes()) != meta["sha256"]:
-        raise ValueError(f"Changed input archive for {era}")
-    expected = {f"{split}/{name}" for split in ("train", "test") for name in FILES}
-    with ZipFile(path) as archive:
-        if set(meta["members"]) != expected or sorted(archive.namelist()) != sorted(expected):
-            raise ValueError(f"Unexpected input files in {era}")
-        for member in sorted(expected):
-            raw = archive.read(member)
-            if checksum(raw) != meta["members"][member]:
-                raise ValueError(f"Changed input {era}/{member}")
-            out = target / member
-            out.parent.mkdir(exist_ok=True)
-            out.write_bytes(raw)
 
 
 def rebuild(era, root, cache, offline):

@@ -11,7 +11,8 @@ from scripts import tx_direction as original, tx_direction_data as data
 from scripts import tx_direction_markets as markets, tx_direction_optimized as model
 from tests.replay_tx_direction import REFERENCE, raw_labels
 from tests.replay_tx_direction_accuracy import check_values
-from tests.replay_tx_direction_optimized import FILES, RESULTS as ORIGINAL, checksum, rebuild, unpack
+from scripts.tx_direction_snapshots import join_followup_inputs
+from tests.replay_tx_direction_optimized import RESULTS as ORIGINAL, checksum, rebuild, unpack
 
 
 RESULTS = REFERENCE / "tx_direction_recall"
@@ -53,17 +54,6 @@ def check_as_of_calls(folder, ledger, profile):
                 call = "up" if calls[rule][0] else "down"
                 if call != entry[rule + suffix]:
                     raise ValueError(f"Individual {rule}{suffix} differs at {entry['date']}")
-
-
-def join_followup_inputs(warmup_folder, later_folder, forward, warmup_start="2011-10-01", first=FORWARD[0]):
-    for name in FILES:
-        warmup = original.records(warmup_folder / name)
-        later = original.records(later_folder / name)
-        rows = [r for r in warmup if warmup_start <= r["date"] < first] + later
-        dates = [r["date"] for r in rows]
-        if dates != sorted(set(dates)):
-            raise ValueError(f"Unexpected overlap or ordering in {name}")
-        data.dump_csv(forward / name, list(rows[0]), rows)
 
 
 def prepare_inputs(root, from_exchange, cache, offline):

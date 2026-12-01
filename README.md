@@ -41,6 +41,10 @@ V3 also forecasts whether the last trade of a monthly TX future will be higher o
 
 The reserved difference versus accuracy-tuned Black was +1.88 percentage points (95% paired interval −3.76 to +7.38). The always-up rule led V3 on that period. In 2024–2026 the winning V3 specification used the TXO call/put volume imbalance alone. The three reanalyses had already informed method development. [Fitted rules, daily forecasts, intervals and commands to download or replay the data](DIRECTION_OPTIMIZED.md)
 
+### Correct rises and declines relative to both Black controls
+
+On the same 3,275 historical TX movements, the rise-preserving setting made **1,011 correct up calls and 720 correct down calls**. The two published Black 76 controls scored 903 / 716 and 960 / 705. V3 gained 51 rises and four declines versus the stronger published count for each direction. It caught 25 fewer rises and 75 more declines than the previous two-sided V3. With the same rise-preserving optimization and the smile replaced by flat Black probabilities, the new Black challenger scored 997 / 689. On a separate 479-move check with parameters fixed in 2019, V3 scored 135 / 110 versus the strongest published counts of 139 / 127. [Profiles, period results, uncertainty and reproduction commands](DIRECTION_JOINT.md)
+
 ### Forecasting both rises and declines
 
 Across five historical periods, the two-sided V3 called 1,036 of 1,799 rises and 645 of 1,476 declines correctly. It recorded 1,681 correct forecasts, versus 1,619 and 1,665 for the two Black controls optimized on the identical criterion, and 1,799 for always up. Its pooled balanced accuracy was 50.64%. On 2012–2014 it caught 153 declines in 330, compared with two for the earlier rise-focused policy. A second variant keeps every original up call and uses the two-sided score to confirm bearish calls. On that same period it caught 323 rises and 82 declines, with 405 correct forecasts against 354 and 396 for the equally adjusted Black controls. [Performance in each direction, additional window and reproduction commands](DIRECTION_TWO_SIDED.md)

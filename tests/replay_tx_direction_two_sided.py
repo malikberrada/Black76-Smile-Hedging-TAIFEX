@@ -10,30 +10,19 @@ from scripts import tx_direction as original, tx_direction_data as data, tx_dire
 from scripts import tx_direction_two_sided as both
 from tests.replay_tx_direction import REFERENCE, raw_labels
 from tests.replay_tx_direction_accuracy import check_values
-from tests.replay_tx_direction_optimized import ORDER as BUNDLES, SOURCES, RESULTS as OLD, checksum, rebuild, unpack
+from scripts.tx_direction_snapshots import ORDER, prepare_periods
+from tests.replay_tx_direction_optimized import SOURCES, RESULTS as OLD, checksum, rebuild
 from tests.replay_tx_direction_recall import RESULTS as RISE, export_ledgers, join_followup_inputs, read_json
 
 
-ORDER = ("independent", "followup", "confirmation", "early", "recent")
 RESULTS = REFERENCE / "tx_direction_two_sided"
 IDENTITY = ("date", "contract", "close", "next_date", "next_close", "up")
 
 
 def prepare(root, from_exchange, cache, offline):
-    sets = {}
-    for era in BUNDLES:
-        source = root / era
-        source.mkdir()
-        if from_exchange:
-            rebuild(era, source, cache, offline)
-        else:
-            unpack(era, source)
-        sets[era] = (source / "train", source / "test")
-    later = root / "followup"
-    later.mkdir()
-    join_followup_inputs(sets["independent"][1], sets["confirmation"][0], later)
-    sets["followup"] = (sets["independent"][1], later)
-    return sets
+    if from_exchange:
+        return prepare_periods(root, load_era=lambda era, source: rebuild(era, source, cache, offline))
+    return prepare_periods(root)
 
 
 def transitions(rows, before, column):

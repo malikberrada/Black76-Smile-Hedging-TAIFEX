@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -43,7 +44,6 @@ class JointDirectionTests(unittest.TestCase):
                      black_up=.48,smile_up=.51,**dict.fromkeys(data.FIELDS,.1)) for i,d in enumerate(days)]
             ms=[dict(date=d,contract="200901",cash_close=100+i,wing_imbalance=.1,volume_imbalance=.2) for i,d in enumerate(days)]
             profile_path=data.ROOT/"reference"/"tx_direction_joint"/"independent_profile.json"
-            import json
             profile=json.loads(profile_path.read_bytes())
             def write(f, m):
                 data.dump_csv(folder/"features.csv",data.ASOF_COLUMNS,f)
