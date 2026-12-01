@@ -1,0 +1,65 @@
+{
+  "protocol_sha256": "dd665266045a0eb67d120bb7aac7ba1a5507ca87cc24c1534ee5835cf76341af",
+  "observations": {
+    "C": 986,
+    "P": 923
+  },
+  "coverage": {
+    "fold_date_expiry_slices": 337,
+    "slices_with_previous_close": 337
+  },
+  "candidates": 225,
+  "optimized": {
+    "policy": {
+      "previous_weight": 0.25,
+      "smile_weight": 0.5,
+      "shift_fraction": 1.0,
+      "volatility_fraction": 0.5
+    },
+    "call_rmse": 39.70824446412436,
+    "put_rmse": 47.11980563204848,
+    "call_reduction_pct": 39.79971756304151,
+    "put_reduction_pct": 41.03576433540284
+  },
+  "adjusted_black": {
+    "policy": {
+      "previous_weight": 0.75,
+      "smile_weight": 0.0,
+      "shift_fraction": 1.0,
+      "volatility_fraction": 1.0
+    },
+    "call_rmse": 42.13819541234204,
+    "put_rmse": 58.766925723242196,
+    "call_reduction_pct": 36.115753807786,
+    "put_reduction_pct": 26.46092633131929
+  },
+  "fixed_future_v3": {
+    "policy": {
+      "previous_weight": 0.0,
+      "smile_weight": 0.75,
+      "shift_fraction": 0.0,
+      "volatility_fraction": 0.5
+    },
+    "call_rmse": 61.91593559798465,
+    "put_rmse": 64.52605152549879,
+    "call_reduction_pct": 6.131412741885289,
+    "put_reduction_pct": 19.254138305110768
+  },
+  "original_v3": {
+    "policy": {
+      "previous_weight": 0.0,
+      "smile_weight": 1.0,
+      "shift_fraction": 0.0,
+      "volatility_fraction": 0.0
+    },
+    "call_rmse": 62.88146207289228,
+    "put_rmse": 63.15968767634689,
+    "call_reduction_pct": 4.667611778780123,
+    "put_reduction_pct": 20.96396284543487
+  },
+  "standard_black_rmse": {
+    "C": 65.96022951504702,
+    "P": 79.91251832734226
+  },
+  "source_sha256": "a8caf797c3e1904e3408e30d18edc0ff82fced911af90bc9812745f515b0ed39"
+}
