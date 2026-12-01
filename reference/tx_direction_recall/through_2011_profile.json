@@ -1,0 +1,106 @@
+{
+  "era": "independent",
+  "training_start": "2006-01-01",
+  "training_end": "2008-12-31",
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "cash_basis",
+      "volume_imbalance"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.016586548187167857,
+      0.4079900042268639,
+      -0.038748514222662664
+    ],
+    "intercept": 0.00584478516407806,
+    "prior": 0.535230352303523,
+    "minority_fraction": 0.35,
+    "cutoff": -0.11914049591923959
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.0609466409156401
+    ],
+    "intercept": -0.0018831325310121043,
+    "prior": 0.535230352303523,
+    "minority_fraction": 0.35,
+    "cutoff": -0.019296458506909277
+  },
+  "black_context": {
+    "features": [
+      "black_signal",
+      "cash_basis",
+      "wing_imbalance"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.06427219311537505,
+      0.409205141981565,
+      -0.01770065957173334
+    ],
+    "intercept": 0.00252309580248771,
+    "prior": 0.535230352303523,
+    "minority_fraction": 0.2,
+    "cutoff": -0.252721072245225
+  },
+  "rise_recall": {
+    "start": "2009-01-01",
+    "end": "2011-12-31",
+    "last_outcome": "2011-12-30",
+    "counts": {
+      "down": 328,
+      "flat": 3,
+      "pending_or_beyond_end": 1,
+      "up": 417
+    },
+    "input_sha256": {
+      "features.csv": "4a0035c325acd59e33455b0fece5d02163f217b1f07645005a4228edf6852fbe",
+      "outcomes.csv": "c091c96084da48a7b4cb9991f7562d5f3ea24ded4abbc5e4e6b1ee5ab468e7ce",
+      "market_signals.csv": "688da02092703134e2df291451bed3baa14093566308b7c39c8a02fedc341550"
+    },
+    "rules": {
+      "v3_direction": {
+        "axes": [
+          "log_vol",
+          "wing_imbalance"
+        ],
+        "cutoffs": [
+          -0.410142442967,
+          -0.423828492094,
+          -0.388531427015,
+          -0.412770793302
+        ],
+        "calibration_down_correct": 4,
+        "pooled_cutoff": -0.423828492094
+      },
+      "black_accuracy": {
+        "axes": [],
+        "cutoffs": [
+          -0.059927552451
+        ],
+        "calibration_down_correct": 0,
+        "pooled_cutoff": -0.059927552451
+      },
+      "black_context": {
+        "axes": [
+          "log_vol",
+          "volume_imbalance"
+        ],
+        "cutoffs": [
+          -0.371582210335,
+          -0.376197658857,
+          -0.456836585038,
+          -0.434037717144
+        ],
+        "calibration_down_correct": 4,
+        "pooled_cutoff": -0.456836585038
+      }
+    }
+  }
+}
