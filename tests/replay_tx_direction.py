@@ -59,9 +59,9 @@ def verify_daily_forecasts(actual_file, reference_file):
                 raise ValueError(f"Forecast differs at {published['date']} in {field}")
 
 
-def raw_labels(cache, test, forecasts, first=direction.TEST_START, last=direction.TEST_END):
+def raw_labels(cache, test, forecasts, first=direction.TEST_START, last=direction.TEST_END, source_manifest=None):
     """Read official last trades independently, retaining one fixed delivery month per origin."""
-    pins = json.loads((REFERENCE / "tx_direction_sources.json").read_bytes())
+    pins = json.loads((source_manifest or REFERENCE / "tx_direction_sources.json").read_bytes())
     marks, sessions = {}, set()
     for name, pin in pins.items():
         if not name.startswith("futures_"):

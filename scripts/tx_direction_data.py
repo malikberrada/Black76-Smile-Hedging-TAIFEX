@@ -47,10 +47,11 @@ def official_pins():
     reference = ROOT / "reference"
     names = ["hedge_training_v3_sources.json", "sources.json",
              "hedge_reserved_sources.json", "hedge_confirmation_sources.json"]
-    extra = reference / "tx_direction_sources.json"
     files = [reference / n for n in names]
-    if extra.is_file():
-        files.append(extra)
+    for name in ("tx_direction_sources.json", "tx_direction_accuracy_sources.json"):
+        extra = reference / name
+        if extra.is_file():
+            files.append(extra)
     pins = {}
     for path in files:
         for key, value in json.loads(path.read_bytes()).items():
