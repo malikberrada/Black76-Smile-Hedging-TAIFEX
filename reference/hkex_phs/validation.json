@@ -1,0 +1,355 @@
+{
+  "protocol_sha256": "854e41a83385087ab2bb0d902dcbdf99e4251ccbc715341c4885e2e3fcbbd25a",
+  "source_manifest_sha256": "f395b810254d8270a9550dc649af97cc3f92c605fb186865449fafaa133a8e28",
+  "selected_retention": 1.0,
+  "coverage": {
+    "calibration_observations": 1307,
+    "excluded_sparse_observations": 203,
+    "excluded_sparse_slices": 30,
+    "listed_option_observations": 119842,
+    "no_eligible_future": 794,
+    "no_option_trade_or_mark": 17546,
+    "outside_moneyness": 178,
+    "outside_tenor": 99366,
+    "scheduled_sessions": 63,
+    "scored_observations": 448,
+    "used_slices": 80
+  },
+  "tracks": {
+    "opening": {
+      "pooled": {
+        "observations": 448,
+        "unique_series": 45,
+        "sessions": 59,
+        "expiry_dates": [
+          "2026-09-18",
+          "2026-10-16",
+          "2026-11-20",
+          "2026-12-18"
+        ],
+        "first_session": "2026-09-01",
+        "last_session": "2026-11-30",
+        "black": {
+          "rmse": 70.0980426863352,
+          "mae": 47.768797026583364
+        },
+        "optimized": {
+          "rmse": 64.52275065528964,
+          "mae": 38.30687294445686
+        },
+        "original_v3": {
+          "rmse": 64.52275065528964,
+          "mae": 38.30687294445686
+        },
+        "rmse_reduction_pct": 7.953563063084501
+      },
+      "by_month": {
+        "2026-09": {
+          "observations": 130,
+          "unique_series": 21,
+          "sessions": 22,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-09-30",
+          "black": {
+            "rmse": 61.19881955599401,
+            "mae": 46.09391602875015
+          },
+          "optimized": {
+            "rmse": 54.9401642701582,
+            "mae": 37.700208320017424
+          },
+          "original_v3": {
+            "rmse": 54.9401642701582,
+            "mae": 37.700208320017424
+          },
+          "rmse_reduction_pct": 10.226758181355834
+        },
+        "2026-10": {
+          "observations": 169,
+          "unique_series": 23,
+          "sessions": 19,
+          "expiry_dates": [
+            "2026-10-16",
+            "2026-11-20"
+          ],
+          "first_session": "2026-10-02",
+          "last_session": "2026-10-30",
+          "black": {
+            "rmse": 78.74497517870306,
+            "mae": 48.47323038436957
+          },
+          "optimized": {
+            "rmse": 74.92579577809444,
+            "mae": 39.660001425654436
+          },
+          "original_v3": {
+            "rmse": 74.92579577809444,
+            "mae": 39.660001425654436
+          },
+          "rmse_reduction_pct": 4.850061088903024
+        },
+        "2026-11": {
+          "observations": 149,
+          "unique_series": 30,
+          "sessions": 18,
+          "expiry_dates": [
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-11-02",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 66.88339086596336,
+            "mae": 48.4311144242508
+          },
+          "optimized": {
+            "rmse": 59.300586238937065,
+            "mae": 37.30142118509267
+          },
+          "original_v3": {
+            "rmse": 59.300586238937065,
+            "mae": 37.30142118509267
+          },
+          "rmse_reduction_pct": 11.337350766534104
+        }
+      },
+      "by_side": {
+        "C": {
+          "observations": 177,
+          "unique_series": 22,
+          "sessions": 58,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 67.14176660504108,
+            "mae": 43.91116905736036
+          },
+          "optimized": {
+            "rmse": 72.96820312130428,
+            "mae": 45.87857352468583
+          },
+          "original_v3": {
+            "rmse": 72.96820312130428,
+            "mae": 45.87857352468583
+          },
+          "rmse_reduction_pct": -8.67781235268501
+        },
+        "P": {
+          "observations": 271,
+          "unique_series": 23,
+          "sessions": 59,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 71.96336106474774,
+            "mae": 50.288354777699496
+          },
+          "optimized": {
+            "rmse": 58.35049820777095,
+            "mae": 33.361518690949374
+          },
+          "original_v3": {
+            "rmse": 58.35049820777095,
+            "mae": 33.361518690949374
+          },
+          "rmse_reduction_pct": 18.916380023896973
+        }
+      },
+      "paired_rmse_reduction_pct_95_interval": [
+        4.354966901940761,
+        12.792187586202145
+      ],
+      "lower_rmse_pooled_and_each_month": true
+    },
+    "official": {
+      "pooled": {
+        "observations": 448,
+        "unique_series": 45,
+        "sessions": 59,
+        "expiry_dates": [
+          "2026-09-18",
+          "2026-10-16",
+          "2026-11-20",
+          "2026-12-18"
+        ],
+        "first_session": "2026-09-01",
+        "last_session": "2026-11-30",
+        "black": {
+          "rmse": 21.666479963772495,
+          "mae": 17.182908919522966
+        },
+        "optimized": {
+          "rmse": 7.304229276207864,
+          "mae": 5.765581799320995
+        },
+        "original_v3": {
+          "rmse": 7.304229276207864,
+          "mae": 5.765581799320995
+        },
+        "rmse_reduction_pct": 66.28788207211821
+      },
+      "by_month": {
+        "2026-09": {
+          "observations": 130,
+          "unique_series": 21,
+          "sessions": 22,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-09-30",
+          "black": {
+            "rmse": 19.364180894423278,
+            "mae": 16.141960893309502
+          },
+          "optimized": {
+            "rmse": 7.896701191053522,
+            "mae": 5.986918243417116
+          },
+          "original_v3": {
+            "rmse": 7.896701191053522,
+            "mae": 5.986918243417116
+          },
+          "rmse_reduction_pct": 59.22006082205261
+        },
+        "2026-10": {
+          "observations": 169,
+          "unique_series": 23,
+          "sessions": 19,
+          "expiry_dates": [
+            "2026-10-16",
+            "2026-11-20"
+          ],
+          "first_session": "2026-10-02",
+          "last_session": "2026-10-30",
+          "black": {
+            "rmse": 22.861617666627318,
+            "mae": 18.442051111657637
+          },
+          "optimized": {
+            "rmse": 7.0951112882528,
+            "mae": 5.543886692815739
+          },
+          "original_v3": {
+            "rmse": 7.0951112882528,
+            "mae": 5.543886692815739
+          },
+          "rmse_reduction_pct": 68.9649639333702
+        },
+        "2026-11": {
+          "observations": 149,
+          "unique_series": 30,
+          "sessions": 18,
+          "expiry_dates": [
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-11-02",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 22.16968414133123,
+            "mae": 16.662964039905454
+          },
+          "optimized": {
+            "rmse": 6.993526773697629,
+            "mae": 5.823922304467925
+          },
+          "original_v3": {
+            "rmse": 6.993526773697629,
+            "mae": 5.823922304467925
+          },
+          "rmse_reduction_pct": 68.45454933361226
+        }
+      },
+      "by_side": {
+        "C": {
+          "observations": 177,
+          "unique_series": 22,
+          "sessions": 58,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 12.854241821683111,
+            "mae": 10.355561631324155
+          },
+          "optimized": {
+            "rmse": 6.955408280314934,
+            "mae": 5.363549951933727
+          },
+          "original_v3": {
+            "rmse": 6.955408280314934,
+            "mae": 5.363549951933727
+          },
+          "rmse_reduction_pct": 45.89017091165781
+        },
+        "P": {
+          "observations": 271,
+          "unique_series": 23,
+          "sessions": 59,
+          "expiry_dates": [
+            "2026-09-18",
+            "2026-10-16",
+            "2026-11-20",
+            "2026-12-18"
+          ],
+          "first_session": "2026-09-01",
+          "last_session": "2026-11-30",
+          "black": {
+            "rmse": 25.848087661767586,
+            "mae": 21.642098845763517
+          },
+          "optimized": {
+            "rmse": 7.523330794964991,
+            "mae": 6.028163485621905
+          },
+          "original_v3": {
+            "rmse": 7.523330794964991,
+            "mae": 6.028163485621905
+          },
+          "rmse_reduction_pct": 70.89405261460445
+        }
+      },
+      "paired_rmse_reduction_pct_95_interval": [
+        61.27401185056369,
+        71.70381512902243
+      ],
+      "lower_rmse_pooled_and_each_month": true
+    }
+  },
+  "audit": {
+    "opening": {
+      "black_native_max_abs": 5.4569682106375694e-12,
+      "v3_native_max_abs": 0.00023244330074589925
+    },
+    "official": {
+      "black_native_max_abs": 3.637978807091713e-12,
+      "v3_native_max_abs": 6.317570068858913e-06
+    }
+  },
+  "primary_criterion_met": true
+}
