@@ -16,7 +16,7 @@ def checksum(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def unpack(era, target):
+def unpack(era, target, *, splits=("train", "test"), files=FILES):
     meta = json.loads((BUNDLE / "optimized_snapshot.json").read_bytes())[era]
     path = BUNDLE / meta["archive"]
     if checksum(path.read_bytes()) != meta["sha256"]:
@@ -25,7 +25,10 @@ def unpack(era, target):
     with ZipFile(path) as archive:
         if set(meta["members"]) != expected or sorted(archive.namelist()) != sorted(expected):
             raise ValueError(f"Unexpected input files in {era}")
-        for member in sorted(expected):
+        requested = {f"{split}/{name}" for split in splits for name in files}
+        if not requested or not requested.issubset(expected):
+            raise ValueError(f"Unknown TX panel members: {sorted(requested - expected)}")
+        for member in sorted(requested):
             raw = archive.read(member)
             if checksum(raw) != meta["members"][member]:
                 raise ValueError(f"Changed input {era}/{member}")

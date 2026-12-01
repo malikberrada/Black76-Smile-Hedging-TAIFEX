@@ -26,6 +26,8 @@ The hedges span 37 close-to-close intervals. Both tables pool squared errors acr
 
 ## Forecasting the next TX futures close
 
+In the 504-movement November 2024–November 2026 reanalysis, the V3 rule tracking the single-signal Black 76 reference’s frequency of up calls correctly predicted **188 rises and 73 declines**, against **180 and 71** for that reference. V3 gained ten forecasts overall. The published Black control with market context scored 156 / 101. A flat Black signal with the same new selection procedure scored 188 / 76. [Daily comparisons, uncertainty and reproduction commands](DIRECTION_504.md)
+
 V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The model uses the option smile and daily futures prices.
 
 ### Directional accuracy against optimized Black 76
