@@ -117,3 +117,41 @@ def summarize(ledger, hard):
         metrics[name] = m
     return {"metrics": metrics, "paired_accuracy": original.paired_intervals(y, hard),
             "paired_balanced_accuracy_ci95": balanced.balanced_intervals(y, hard)}
+
+
+def confirm_profile(base, direction, rows, counts, hashes):
+    """Calibrate a second opinion on originally correct down calls, retaining at least two thirds in the fit."""
+    first, last = direction["training_start"], direction["training_end"]
+    if (direction.get("objective") != "two_sided" or base.get("objective") or "rise_recall" in base
+            or base["training_end"] > last):
+        raise ValueError("Supply an earlier accuracy profile and a fitted two-sided profile")
+    if not rows or any(not first <= r["date"] < r["next_date"] <= last for r in rows):
+        raise ValueError("Confirmation requires known outcomes inside its calibration window")
+    rules = {}
+    down = np.array([r["up"] == 0 for r in rows])
+    for k in ("v3_direction", "black_accuracy", "black_context"):
+        original_fit, second = base[k], direction[k]
+        originally_down = accuracy.decision_scores(rows, original_fit) < original_fit["cutoff"]
+        bearish = originally_down & down
+        vals = np.sort(scores(rows, second)[bearish])
+        # The inclusive boundary also retains every tie at the selected order statistic.
+        required = (2 * len(vals) + 2) // 3
+        boundary = float(vals[required-1]) if required else None
+        rules[k] = {"original": original_fit, "second": second, "cutoff": boundary,
+                    "original_correct_downs": len(vals), "required_downs": required,
+                    "retained_downs": int(np.count_nonzero(vals <= boundary)) if required else 0}
+    return {"objective": "confirm_down", "era": direction["era"], "training_start": first, "training_end": last,
+            "original_trained_through": base["training_end"], "latest_training_outcome": max(r["next_date"] for r in rows),
+            "test_start": direction["test_start"], "test_end": direction["test_end"], "training_counts": counts,
+            "input_sha256": hashes, "rules": rules}
+
+
+def confirmed_calls(rows, rules):
+    calls = {}
+    for key, rule in rules.items():
+        old = rule["original"]
+        up = accuracy.decision_scores(rows, old) >= old["cutoff"]
+        if rule["cutoff"] is not None:
+            up |= scores(rows, rule["second"]) > rule["cutoff"]
+        calls[key] = up
+    return calls

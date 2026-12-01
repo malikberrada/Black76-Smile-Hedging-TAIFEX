@@ -108,6 +108,11 @@ def fit_two_sided(era, folder, signals):
     return two_sided.fit(era, window, rows, counts, input_hashes(folder, signals))
 
 
+def fit_confirmation(folder, signals, base, direction):
+    rows, counts = sample(folder, signals, direction["training_start"], direction["training_end"], cash_changes=True)
+    return two_sided.confirm_profile(base, direction, rows, counts, input_hashes(folder, signals))
+
+
 def forecast(rows, profile, pooled=False):
     if "rise_recall" in profile:
         calls = recall.forecast(rows, profile, pooled)
@@ -116,6 +121,9 @@ def forecast(rows, profile, pooled=False):
         raise ValueError("The pooled recall cutoff requires a rise-recall profile")
     if not rows or any(row["date"] <= profile["training_end"] for row in rows):
         raise ValueError("Require at least one forecast origin strictly after training")
+    if profile.get("objective") == "confirm_down":
+        calls = two_sided.confirmed_calls(rows, profile["rules"])
+        return {**calls, "always_up": np.ones(len(rows), dtype=bool)}
     score = two_sided.scores if profile.get("objective") == "two_sided" else accuracy.decision_scores
     calls = {}
     for key in RULES:
@@ -127,7 +135,7 @@ def forecast(rows, profile, pooled=False):
 
 def predict(folder, signals, day, profile, pooled=False):
     try:
-        row = observations(folder, signals, day, cash_changes=profile.get("objective") == "two_sided")[day]
+        row = observations(folder, signals, day, cash_changes=profile.get("objective") in ("two_sided", "confirm_down"))[day]
     except KeyError as exc:
         raise ValueError(f"No forecast origin on {day}") from exc
     calls = forecast([row], profile, pooled)
@@ -182,7 +190,7 @@ def write_recall_report(out, summary, ledger, prefix=""):
 
 
 def calibrate_recall(folder, signals, base, first, last, out):
-    if base.get("objective") == "two_sided":
+    if base.get("objective") in ("two_sided", "confirm_down"):
         raise ValueError("calibrate-recall takes an original accuracy profile")
     rows, counts = sample(folder, signals, first, last)
     hashes = input_hashes(folder, signals)
@@ -197,7 +205,7 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
     era = profile["era"]
     if (first is None) != (last is None) or (first is not None and first > last):
         raise ValueError("Supply an ordered evaluation start and end together")
-    if profile.get("objective") == "two_sided":
+    if profile.get("objective") in ("two_sided", "confirm_down"):
         if first is None:
             first, last = profile["test_start"], profile["test_end"]
         if first <= profile["training_end"]:
@@ -234,7 +242,7 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("signals", "fit", "fit-both", "calibrate-recall", "evaluate", "predict"):
+    for name in ("signals", "fit", "fit-both", "fit-confirm", "calibrate-recall", "evaluate", "predict"):
         sub = commands.add_parser(name)
         sub.add_argument("--data", type=Path, required=True)
         if name == "signals":
@@ -245,6 +253,9 @@ def main():
         if name in ("fit", "fit-both"):
             choices = TWO_SIDED_ERAS if name == "fit-both" else ERAS
             sub.add_argument("--era", choices=choices, required=True)
+        elif name == "fit-confirm":
+            sub.add_argument("--base-profile", type=Path, required=True)
+            sub.add_argument("--direction-profile", type=Path, required=True)
         elif name in ("calibrate-recall", "evaluate", "predict"):
             sub.add_argument("--profile", type=Path, required=True)
         if name in ("calibrate-recall", "evaluate"):
@@ -274,6 +285,10 @@ def main():
         elif args.command in ("fit", "fit-both"):
             fit_model = fit_two_sided if args.command == "fit-both" else fit
             data.dump_json(stage / "profile.json", fit_model(args.era, args.data, signals))
+        elif args.command == "fit-confirm":
+            fitted = fit_confirmation(args.data, signals, json.loads(args.base_profile.read_bytes()),
+                                      json.loads(args.direction_profile.read_bytes()))
+            data.dump_json(stage / "profile.json", fitted)
         elif args.command == "calibrate-recall":
             calibrate_recall(args.data, signals, profile, args.start.isoformat(), args.end.isoformat(), stage)
         else:

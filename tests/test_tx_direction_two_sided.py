@@ -48,6 +48,25 @@ class TwoSidedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             both.fit("toy", ("2008-01-01", "2008-01-10", "2008-02-01", "2008-02-20", ()), rows, {}, {})
 
+    def test_confirmation_preserves_up_calls_and_retains_bearish_boundary_ties(self):
+        fitted = dict(features=["x"], weights=[1.], intercept=0., cutoff=0.)
+        second = dict(fitted, features=["signal"])
+        base = dict(training_end="2008-01-01", **dict.fromkeys(model.RULES, fitted))
+        direction = dict(objective="two_sided", era="toy", training_start="2007-01-01", training_end="2008-01-01",
+                         test_start="2008-01-02", test_end="2008-12-31", **dict.fromkeys(model.RULES, second))
+        def row(a, b, y):
+            return dict(date="2007-09-01", next_date="2007-09-03", ranks=dict(x=a, signal=b), up=y)
+        rows = [row(-1, j, 0) for j in (1, 2, 3, 4, 4, 5)] + [row(-1, 6, 1), row(1, -9, 1)]
+        profile = both.confirm_profile(base, direction, rows, {}, {})
+        rule = profile["rules"]["v3_direction"]
+        self.assertEqual((rule["required_downs"], rule["cutoff"], rule["retained_downs"]), (4, 4., 5))
+        fresh = [dict(date="2008-01-03", ranks=r["ranks"]) for r in rows]
+        call = model.forecast(fresh, profile)["v3_direction"].tolist()
+        self.assertEqual(call, [False]*5 + [True, True, True])
+        profile = both.confirm_profile(base, direction, [row(1, 3, 0), row(-1, 4, 1)], {}, {})
+        self.assertIsNone(profile["rules"]["v3_direction"]["cutoff"])
+        self.assertFalse(model.forecast([fresh[0]], profile)["v3_direction"][0])
+
     def test_cash_rank_prediction_does_not_read_labels_or_future_quotes(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp)
