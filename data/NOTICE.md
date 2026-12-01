@@ -26,3 +26,7 @@ The study archives retain the product, session, trading date, contract series, s
 | Official settlement calendar | Digest of the sorted series and expiry dates, independent of HTML layout. The `raw_sha256` field also records the original response digest. |
 | Study CSV | Digest of the projected regular-session quotes or calendar entries |
 | Bundled ZIP | Each `snapshot.json` records the archive digest, the digest for every member and the corresponding source file. The offline runner verifies these when loading the data. |
+
+## TX directional observations
+
+The directional study uses last trades from regular-session monthly TX futures. Its daily files record the selected delivery month, closing price, features computed from futures and TXO quotes available for that session, and the outcome at the next regular close. The data also use the TX open, high, low and trading volume to construct or validate daily bars. The training and evaluation inputs are stored as separate pairs of feature and outcome files. Every dated official input has a URL and a SHA-256 digest. [Source manifest](../reference/tx_direction_sources.json) · [Daily dataset checksums](tx_direction/snapshot.json) · [Reproduction commands](../DIRECTION.md#reproduction)
