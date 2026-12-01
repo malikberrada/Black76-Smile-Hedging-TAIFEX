@@ -1,0 +1,347 @@
+{
+  "era": "recent",
+  "training_start": "2022-11-01",
+  "training_end": "2024-10-31",
+  "latest_training_outcome": "2024-10-30",
+  "n_train": 479,
+  "training_counts": {
+    "down": 206,
+    "flat": 2,
+    "pending_or_beyond_end": 1,
+    "up": 273
+  },
+  "direction": {
+    "features": [
+      "smile_logit",
+      "log_vol",
+      "parity_gap",
+      "close_location",
+      "intraday",
+      "overnight",
+      "momentum_5",
+      "momentum_20",
+      "curve",
+      "weekday_sin",
+      "weekday_cos",
+      "month_edge",
+      "bar_vol",
+      "gap_vol"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.0282475183803294,
+      -0.02801022486149775,
+      -0.07317912821591833,
+      -0.13262348552631437,
+      -0.21593984164459376,
+      0.2346076031343292,
+      -0.004205474487819609,
+      -0.1048007279007711,
+      0.03174510628339831,
+      -0.08039802127681765,
+      -0.10125358280972127,
+      -0.0022286910807003467,
+      -0.4017831739557595,
+      -0.403922120355543
+    ],
+    "intercept": -0.03886846358466413,
+    "prior": 0.569937369519833
+  },
+  "black_calibrated": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.020772345988972058
+    ],
+    "intercept": 0.0004135993356798058,
+    "prior": 0.569937369519833
+  },
+  "direction_validation": [
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "shrinkage": 0.9,
+      "n": 237,
+      "correct": 114,
+      "accuracy": 0.4810126582278481,
+      "balanced_accuracy": 0.4815537555228277,
+      "up_correct": 67,
+      "down_correct": 47,
+      "predicted_up": 117,
+      "up_recall": 0.4785714285714286,
+      "down_recall": 0.4845360824742268,
+      "brier": 0.24624907284523373,
+      "log_loss": 0.6857513079013462
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "shrinkage": 0.5,
+      "n": 237,
+      "correct": 112,
+      "accuracy": 0.47257383966244726,
+      "balanced_accuracy": 0.4712444771723122,
+      "up_correct": 67,
+      "down_correct": 45,
+      "predicted_up": 119,
+      "up_recall": 0.4785714285714286,
+      "down_recall": 0.4639175257731959,
+      "brier": 0.24620620151931888,
+      "log_loss": 0.6856636826240076
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap"
+      ],
+      "shrinkage": 0.1,
+      "n": 237,
+      "correct": 114,
+      "accuracy": 0.4810126582278481,
+      "balanced_accuracy": 0.4799705449189985,
+      "up_correct": 68,
+      "down_correct": 46,
+      "predicted_up": 119,
+      "up_recall": 0.4857142857142857,
+      "down_recall": 0.4742268041237113,
+      "brier": 0.2461784691288734,
+      "log_loss": 0.6856072109953874
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "shrinkage": 0.9,
+      "n": 237,
+      "correct": 123,
+      "accuracy": 0.5189873417721519,
+      "balanced_accuracy": 0.5152798232695139,
+      "up_correct": 75,
+      "down_correct": 48,
+      "predicted_up": 124,
+      "up_recall": 0.5357142857142857,
+      "down_recall": 0.4948453608247423,
+      "brier": 0.2473880094720347,
+      "log_loss": 0.6878731137345574
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "shrinkage": 0.5,
+      "n": 237,
+      "correct": 125,
+      "accuracy": 0.5274261603375527,
+      "balanced_accuracy": 0.5255891016200294,
+      "up_correct": 75,
+      "down_correct": 50,
+      "predicted_up": 122,
+      "up_recall": 0.5357142857142857,
+      "down_recall": 0.5154639175257731,
+      "brier": 0.2473653088497084,
+      "log_loss": 0.6878022197519573
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "shrinkage": 0.1,
+      "n": 237,
+      "correct": 124,
+      "accuracy": 0.5232067510548524,
+      "balanced_accuracy": 0.5204344624447717,
+      "up_correct": 75,
+      "down_correct": 49,
+      "predicted_up": 123,
+      "up_recall": 0.5357142857142857,
+      "down_recall": 0.5051546391752577,
+      "brier": 0.24774902943707672,
+      "log_loss": 0.6886030668859067
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "shrinkage": 0.9,
+      "n": 237,
+      "correct": 126,
+      "accuracy": 0.5316455696202531,
+      "balanced_accuracy": 0.5291605301914579,
+      "up_correct": 76,
+      "down_correct": 50,
+      "predicted_up": 123,
+      "up_recall": 0.5428571428571428,
+      "down_recall": 0.5154639175257731,
+      "brier": 0.2553640897082179,
+      "log_loss": 0.7052523650577388
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "shrinkage": 0.5,
+      "n": 237,
+      "correct": 124,
+      "accuracy": 0.5232067510548524,
+      "balanced_accuracy": 0.5220176730486008,
+      "up_correct": 74,
+      "down_correct": 50,
+      "predicted_up": 121,
+      "up_recall": 0.5285714285714286,
+      "down_recall": 0.5154639175257731,
+      "brier": 0.25493326632739655,
+      "log_loss": 0.704164883047742
+    },
+    {
+      "features": [
+        "smile_logit",
+        "log_vol",
+        "parity_gap",
+        "close_location",
+        "intraday",
+        "overnight",
+        "momentum_5",
+        "momentum_20",
+        "curve",
+        "weekday_sin",
+        "weekday_cos",
+        "month_edge",
+        "bar_vol",
+        "gap_vol"
+      ],
+      "shrinkage": 0.1,
+      "n": 237,
+      "correct": 125,
+      "accuracy": 0.5274261603375527,
+      "balanced_accuracy": 0.5271723122238586,
+      "up_correct": 74,
+      "down_correct": 51,
+      "predicted_up": 120,
+      "up_recall": 0.5285714285714286,
+      "down_recall": 0.5257731958762887,
+      "brier": 0.2559732419124996,
+      "log_loss": 0.7064039456724109
+    }
+  ],
+  "black_validation": [
+    {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.9,
+      "n": 237,
+      "correct": 109,
+      "accuracy": 0.459915611814346,
+      "balanced_accuracy": 0.4842783505154639,
+      "up_correct": 49,
+      "down_correct": 60,
+      "predicted_up": 86,
+      "up_recall": 0.35,
+      "down_recall": 0.6185567010309279,
+      "brier": 0.24359096551364912,
+      "log_loss": 0.6802928805363592
+    },
+    {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.5,
+      "n": 237,
+      "correct": 109,
+      "accuracy": 0.459915611814346,
+      "balanced_accuracy": 0.4842783505154639,
+      "up_correct": 49,
+      "down_correct": 60,
+      "predicted_up": 86,
+      "up_recall": 0.35,
+      "down_recall": 0.6185567010309279,
+      "brier": 0.24359096551364912,
+      "log_loss": 0.6802928805363592
+    },
+    {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.1,
+      "n": 237,
+      "correct": 109,
+      "accuracy": 0.459915611814346,
+      "balanced_accuracy": 0.4842783505154639,
+      "up_correct": 49,
+      "down_correct": 60,
+      "predicted_up": 86,
+      "up_recall": 0.35,
+      "down_recall": 0.6185567010309279,
+      "brier": 0.24359096551364912,
+      "log_loss": 0.6802928805363592
+    }
+  ],
+  "folds": [
+    [
+      "2023-11-01",
+      "2024-01-31"
+    ],
+    [
+      "2024-02-01",
+      "2024-04-30"
+    ],
+    [
+      "2024-05-01",
+      "2024-07-31"
+    ],
+    [
+      "2024-08-01",
+      "2024-10-31"
+    ]
+  ]
+}

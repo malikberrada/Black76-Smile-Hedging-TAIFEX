@@ -1,0 +1,41 @@
+{
+  "deployment_start": "2024-11-01",
+  "training_end": "2024-10-31",
+  "latest_outcome": "2024-10-30",
+  "settings": {
+    "smile": {
+      "single": {
+        "cutoff": 0.4,
+        "penalty": 0.04,
+        "limit": 6
+      },
+      "context": {
+        "cutoff": 0.42,
+        "penalty": 0.04,
+        "limit": 6
+      },
+      "both": {
+        "cutoff": 0.5,
+        "penalty": 0.12,
+        "limit": 1
+      }
+    },
+    "black": {
+      "single": {
+        "cutoff": 0.34,
+        "penalty": 0.04,
+        "limit": 3
+      },
+      "context": {
+        "cutoff": 0.36,
+        "penalty": 0.12,
+        "limit": 1
+      },
+      "both": {
+        "cutoff": 0.52,
+        "penalty": 0.04,
+        "limit": 1
+      }
+    }
+  }
+}

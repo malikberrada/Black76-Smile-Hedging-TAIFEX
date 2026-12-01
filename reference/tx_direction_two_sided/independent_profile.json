@@ -1,0 +1,139 @@
+{
+  "era": "independent",
+  "objective": "two_sided",
+  "training_start": "2006-01-01",
+  "training_end": "2008-12-31",
+  "latest_training_outcome": "2008-12-31",
+  "n_train": 738,
+  "training_counts": {
+    "down": 343,
+    "flat": 5,
+    "pending_or_beyond_end": 1,
+    "up": 395
+  },
+  "input_sha256": {
+    "features.csv": "a88fd268650680b82aefc082b96d5cc6572a625c13bc11f159e9dcc0cd8af93f",
+    "outcomes.csv": "ca323b7684c4f119770af546b0851a12bb3d4d8318ad95a7d7f918db94499d10",
+    "market_signals.csv": "c52531d31c32ffaca05a4cdf65de5f719c9523550cb1e55157b387839effca21"
+  },
+  "test_start": "2009-01-01",
+  "test_end": "2011-12-31",
+  "folds": [
+    [
+      "2007-07-01",
+      "2007-09-30"
+    ],
+    [
+      "2007-10-01",
+      "2007-12-31"
+    ],
+    [
+      "2008-01-01",
+      "2008-03-31"
+    ],
+    [
+      "2008-04-01",
+      "2008-06-30"
+    ],
+    [
+      "2008-07-01",
+      "2008-09-30"
+    ],
+    [
+      "2008-10-01",
+      "2008-12-31"
+    ]
+  ],
+  "validation": {
+    "v3_direction": {
+      "features": [
+        "smile_logit",
+        "cash_return",
+        "basis_change"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.45,
+      "up": 187,
+      "down": 183,
+      "up_correct": 111,
+      "down_correct": 100,
+      "harmonic_recall": 0.5690410888678132
+    },
+    "black_accuracy": {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.9,
+      "quantile": 0.6,
+      "up": 187,
+      "down": 183,
+      "up_correct": 102,
+      "down_correct": 81,
+      "harmonic_recall": 0.48868778280542985
+    },
+    "black_context": {
+      "features": [
+        "black_signal",
+        "cash_return",
+        "basis_change",
+        "cash_basis"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.5,
+      "up": 187,
+      "down": 183,
+      "up_correct": 101,
+      "down_correct": 116,
+      "harmonic_recall": 0.5832482887367766
+    }
+  },
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "cash_return",
+      "basis_change"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      -0.019103166334146948,
+      -0.3353553266582876,
+      0.23406290587543072
+    ],
+    "intercept": 0.0046035587994785665,
+    "prior": 0.535230352303523,
+    "down_score_quantile": 0.45,
+    "cutoff": -0.04644163314
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.0609466409156401
+    ],
+    "intercept": -0.0018831325310121043,
+    "prior": 0.535230352303523,
+    "down_score_quantile": 0.6,
+    "cutoff": 0.015530193445
+  },
+  "black_context": {
+    "features": [
+      "black_signal",
+      "cash_return",
+      "basis_change",
+      "cash_basis"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      0.08755263321870445,
+      -0.30548492038063435,
+      0.15490858813881156,
+      0.3432281894319886
+    ],
+    "intercept": 0.0040391630739098966,
+    "prior": 0.535230352303523,
+    "down_score_quantile": 0.5,
+    "cutoff": 0.003906476523
+  }
+}

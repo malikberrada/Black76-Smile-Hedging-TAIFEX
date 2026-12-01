@@ -1,0 +1,10 @@
+{
+  "members": {
+    "train/coverage.json": "f19bd0c5d9329947accea0d546d72e0cc4f2d9e734b37fc59a5d836b21c3b42b",
+    "train/features.csv": "c74c1cfa8cfb15567fbc947782f1a985dfd7b1fd7e6e567fd5ed5312f784f25d",
+    "train/outcomes.csv": "7ef56a29bdba721fa5f629776b611bd8fbef2757adbbd459709116ef613a6436",
+    "test/coverage.json": "af9e43c491d9bc214f3c6eacd2edabe23cac159042da430a1a303fbe442f315b",
+    "test/features.csv": "9bc40168d3bbff6aff8f8d545dc246cce3e5a701c50b5c6c8a4bb03fd32cb7f0",
+    "test/outcomes.csv": "1c10da942323196678190974651144851e6f441d87642787d059a7eac5247254"
+  }
+}

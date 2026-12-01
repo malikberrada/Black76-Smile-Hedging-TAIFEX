@@ -25,3 +25,17 @@ jobs:
           python3 -m tests.verify_results --sample reserved --run runs/reserved
       - name: Recompute positions and realized errors independently
         run: python3 -m tests.replay_hedge_v3 --run runs/reserved --quotes cache/bundled-hedge_reserved --progress plain
+      - name: Refit and verify the TX directional forecast
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tx-direction"
+          "$RUNNER_TEMP/tx-direction/bin/python" -m pip install numpy==2.3.5
+          "$RUNNER_TEMP/tx-direction/bin/python" -m unittest tests.test_tx_direction tests.test_tx_direction_balanced tests.test_tx_direction_accuracy tests.test_tx_direction_optimized tests.test_tx_direction_recall tests.test_tx_direction_two_sided tests.test_tx_direction_joint tests.test_tx_direction_refresh tests.test_tx_direction_sessions
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_balanced
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_accuracy
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_optimized
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_recall
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_two_sided
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_joint
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_refresh
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_sessions

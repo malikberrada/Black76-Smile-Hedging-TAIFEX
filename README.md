@@ -1,10 +1,10 @@
-# V3 pricing and hedging for Taiwan index options
+# V3 for TAIEX option pricing, hedging and TX futures direction
 
 **V3 outperformed Black 76 on held-out TAIEX options (TXO) in both June 2025 and October 2026.** Across the two reserved months, V3 reduced pricing root mean squared error (RMSE) by **73.78%** on 3,532 option observations and one-session hedging RMSE by **5.74%** on 1,266 hedges before transaction costs.
 
 Black 76 fits one volatility per trading session and expiry. The V3 pricing model allows a single event to move the futures price and change its volatility, producing a smile across strikes. At each close, the V3 hedge uses that fitted smile, recent moves in the expiry-matched TX future and hedge errors already observed on calibration strikes. [Model and evaluation method](METHOD.md)
 
-## Held-out results
+## Held-out option pricing and hedging results
 
 **Pricing.** RMSE measures the distance in index points between model prices and observed bid–ask midpoints. Each test strike was set aside before estimating the forward or calibrating either model. The 3,532 observations cover 828 distinct option contracts.
 
@@ -24,9 +24,65 @@ Black 76 fits one volatility per trading session and expiry. The V3 pricing mode
 
 The hedges span 37 close-to-close intervals. Both tables pool squared errors across individual observations. The hedge uses a 2% annual financing rate and closing bid–ask midpoints. The daily data do not establish that the option and futures quotes were simultaneous or executable at those midpoints. [Full-precision RTX 3090 results](reference/reserved_rtx3090.json) · [Month selection](reference/hedge_preselection_v3.json) · [Frozen V3 rule](reference/hedge_freeze_v3.json)
 
+## Forecasting the next TX futures close
+
+In the 504-movement November 2024–November 2026 reanalysis, the V3 rule tracking the single-signal Black 76 reference’s frequency of up calls correctly predicted **188 rises and 73 declines**, against **180 and 71** for that reference. V3 gained ten forecasts overall. The published Black control with market context scored 156 / 101. A flat Black signal with the same new selection procedure scored 188 / 76. [Daily comparisons, uncertainty and reproduction commands](DIRECTION_504.md)
+
+V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The model uses the option smile and daily futures prices.
+
+### Directional accuracy against optimized Black 76
+
+**V3 made more correct calls than accuracy-tuned Black 76 in each of four periods.** On the separate 2009–2011 test it scored 401 of 745, against 387 for Black 76 and 393 for a Black 76 system offered the same cash and options data. Over all four periods it scored **1,401 of 2,535 (55.27%)**, compared with **1,344 (53.02%)** and **1,377 (54.32%)** for the two Black controls. Both systems used the same validation dates, accuracy objective and four threshold choices.
+
+| Period | Moves | V3 correct | Accuracy-tuned Black 76 | Black 76 with the same additional inputs | Always up |
+|---|---:|---:|---:|---:|---:|
+| Jan 2009–Dec 2011, reserved | 745 | **401** | 387 | 393 | 417 |
+| Jan 2015–Jun 2017, reanalysis | 601 | **342** | 323 | 333 | 318 |
+| Jan 2020–Oct 2022, reanalysis | 685 | **375** | 364 | 373 | 378 |
+| Nov 2024–Nov 2026, reanalysis | 504 | **283** | 270 | 278 | 276 |
+
+The reserved difference versus accuracy-tuned Black was +1.88 percentage points (95% paired interval −3.76 to +7.38). The always-up rule led V3 on that period. In 2024–2026 the winning V3 specification used the TXO call/put volume imbalance alone. The three reanalyses had already informed method development. [Fitted rules, daily forecasts, intervals and commands to download or replay the data](DIRECTION_OPTIMIZED.md)
+
+### Correct rises and declines relative to both Black controls
+
+On the same 3,275 historical TX movements, the rise-preserving setting made **1,011 correct up calls and 720 correct down calls**. The two published Black 76 controls scored 903 / 716 and 960 / 705. V3 gained 51 rises and four declines versus the stronger published count for each direction. It caught 25 fewer rises and 75 more declines than the previous two-sided V3. With the same rise-preserving optimization and the smile replaced by flat Black probabilities, the new Black challenger scored 997 / 689. On a separate 479-move check with parameters fixed in 2019, V3 scored 135 / 110 versus the strongest published counts of 139 / 127. [Profiles, period results, uncertainty and reproduction commands](DIRECTION_JOINT.md)
+
+On the additional 479 moves, selecting a mixture of the smile and flat scores on those outcomes raised balanced V3 from 126 / 113 to **141 correct rises and 128 correct declines**. The two published Black controls scored 118 / 127 and 139 / 117. A Black challenger given the same new search scored 140 / 129, tying V3 at 269 correct calls. On the following 504 moves, the locked V3 scored 140 / 115 versus 180 / 71 and 156 / 101 for the two published controls. The double lead was specific to the selection window. [Calibration, subsequent forecasts and reproduction commands](DIRECTION_REFRESH.md)
+
+### Forecasting both rises and declines
+
+Across five historical periods, the two-sided V3 called 1,036 of 1,799 rises and 645 of 1,476 declines correctly. It recorded 1,681 correct forecasts, versus 1,619 and 1,665 for the two Black controls optimized on the identical criterion, and 1,799 for always up. Its pooled balanced accuracy was 50.64%. On 2012–2014 it caught 153 declines in 330, compared with two for the earlier rise-focused policy. A second variant keeps every original up call and uses the two-sided score to confirm bearish calls. On that same period it caught 323 rises and 82 declines, with 405 correct forecasts against 354 and 396 for the equally adjusted Black controls. [Performance in each direction, additional window and reproduction commands](DIRECTION_TWO_SIDED.md)
+
+### Recovering the 151 missed rises
+
+On the 745 moves in 2009–2011, V3 originally missed 151 rises. A rule fitted through 2008 recovered **146 of those 151** and kept six correct declines, for 418 correct calls versus 417 for always up. Recalibrating on 2009–2011 itself recovered **all 151** and kept four correct declines. On the later 2012–2014 period, that recalibrated rule identified 406 of 410 rises and two of 330 declines. Its 408 correct calls compare with 382 for the original V3, 410 for always up and 410 and 413 for the two equally recalibrated Black controls. [Results, dated calls and reproduction commands](DIRECTION_RISE_RECALL.md)
+
+### Earlier V3 accuracy study
+
+**V3 made 62 more correct forecasts than the published calibrated Black 76 rule across 1,790 moves.** The model's decision threshold was selected on earlier validation quarters. The accuracy-tuned Black 76 control uses the same threshold search as V3.
+
+| Test period | V3 correct | Published calibrated Black 76 | Accuracy-tuned Black 76 | Always up |
+|---|---:|---:|---:|---:|
+| Jan 2015–Jun 2017, separate historical test | **317 / 601** | 295 | 323 | 318 |
+| Jan 2020–Oct 2022, reanalysis | **378 / 685** | 358 | 364 | 378 |
+| Nov 2024–Nov 2026, reanalysis | **275 / 504** | 255 | 270 | 276 |
+
+On the separate historical test, V3 gained 22 correct calls over the published Black control and trailed the accuracy-tuned Black control by six. The 95% interval for the improvement over the published control includes zero in every period. V3 identified 120 of 818 declines across all three samples. [Full results, daily forecasts and reproduction commands](DIRECTION_ACCURACY.md)
+
+### Giving up and down moves equal weight
+
+The equal-class V3 model gives rises and declines the same weight during fitting. Its primary measure is balanced accuracy.
+
+| Test period | Scored moves | V3 correct | Raw Black 76 correct | Calibrated Black 76 correct | Always up correct | V3 balanced accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| Jan 2020–Oct 2022, separate historical test | 685 | 356 (51.97%) | 307 (44.82%) | 358 (52.26%) | 378 (55.18%) | 51.95% |
+| Nov 2024–Nov 2026, exploratory reanalysis | 504 | 262 (51.98%) | 228 (45.24%) | 255 (50.60%) | 276 (54.76%) | 52.04% |
+
+**V3 outperformed the raw Black 76 directional rule by 7.15 and 6.75 percentage points in ordinary accuracy.** The raw rule calls a decline every day because its risk-neutral probability of a rise is below 50%. V3 identified 159 of 307 declines in the earlier test and 120 of 228 in the recent reanalysis. Balanced accuracy averages the fractions of actual rises and actual declines called correctly. Its 95% paired interval against the raw rule includes zero in each period. The calibrated Black 76 control led V3 by two correct calls in the separate test, and the always-up rule had higher ordinary accuracy in both periods. [Directional results, daily forecasts and reproduction commands](DIRECTION_BALANCED.md) · [Initial directional experiment](DIRECTION.md)
+
 ## Reproduce the reserved months from TAIFEX
 
-On Windows, install Git, Python 3.12, CMake 3.22 or later and the Visual Studio x64 C++ build tools. For a CUDA run, install the CUDA Toolkit with NVCC and Visual Studio integration. Architecture `86` targets the RTX 3090. The launcher builds the C++17 engine. The Python code uses the standard library.
+On Windows, install Git, Python 3.12, CMake 3.22 or later and the Visual Studio x64 C++ build tools. For a CUDA run, install the CUDA Toolkit with NVCC and Visual Studio integration. Architecture `86` targets the RTX 3090. The launcher builds the C++17 engine. The option pricing and hedging commands below use the Python standard library. The directional study also uses NumPy.
 
 From PowerShell, clone the repository, verify the frozen research files and download the 13 official inputs. The download requires neither a GPU nor an API key.
 

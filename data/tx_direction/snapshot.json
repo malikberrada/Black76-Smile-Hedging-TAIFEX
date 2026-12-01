@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "4ccb5256abe9e35132dc224bc8da2006b0ad16756ca8d1d0f0166e7a334ab455",
+  "members": {
+    "train/coverage.json": "4590b39aa742bed3f1e4783a66f2e9ce0c46c7f05a8d2e56e0a7a3e919dbb8cc",
+    "train/features.csv": "5d7ed518b0ffc86840a24229d3ce9afe08a51e101d7b89333b42d06b7e86fc4f",
+    "train/outcomes.csv": "c9db4527140bcee6842d898aae04966fdf622130b7145058787209d69bf208c0",
+    "test/coverage.json": "2baae1e58a61d2e68550099d05b8a11e3fbb5eaafa16f16df655efdf88038ed9",
+    "test/features.csv": "d9d51774e7168d551b3adc3f3f67ea6e0e7cbfd003d03696d2a84c86874bdb26",
+    "test/outcomes.csv": "0d559811347a61bc602f401c397d0e46c04605434466004c2d5906e774b03879"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "objective": "confirm_down",
+  "era": "independent",
+  "training_start": "2006-01-01",
+  "training_end": "2008-12-31",
+  "original_trained_through": "2008-12-31",
+  "latest_training_outcome": "2008-12-31",
+  "test_start": "2009-01-01",
+  "test_end": "2011-12-31",
+  "training_counts": {
+    "down": 343,
+    "flat": 5,
+    "pending_or_beyond_end": 1,
+    "up": 395
+  },
+  "input_sha256": {
+    "features.csv": "a88fd268650680b82aefc082b96d5cc6572a625c13bc11f159e9dcc0cd8af93f",
+    "outcomes.csv": "ca323b7684c4f119770af546b0851a12bb3d4d8318ad95a7d7f918db94499d10",
+    "market_signals.csv": "c52531d31c32ffaca05a4cdf65de5f719c9523550cb1e55157b387839effca21"
+  },
+  "rules": {
+    "v3_direction": {
+      "original": {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "shrinkage": 0.9,
+        "weights": [
+          -0.016586548187167857,
+          0.4079900042268639,
+          -0.038748514222662664
+        ],
+        "intercept": 0.00584478516407806,
+        "prior": 0.535230352303523,
+        "minority_fraction": 0.35,
+        "cutoff": -0.11914049591923959
+      },
+      "second": {
+        "features": [
+          "smile_logit",
+          "cash_return",
+          "basis_change"
+        ],
+        "shrinkage": 0.5,
+        "weights": [
+          -0.019103166334146948,
+          -0.3353553266582876,
+          0.23406290587543072
+        ],
+        "intercept": 0.0046035587994785665,
+        "prior": 0.535230352303523,
+        "down_score_quantile": 0.45,
+        "cutoff": -0.04644163314
+      },
+      "cutoff": -0.038347707703,
+      "original_correct_downs": 143,
+      "required_downs": 96,
+      "retained_downs": 96
+    },
+    "black_accuracy": {
+      "original": {
+        "features": [
+          "black_signal"
+        ],
+        "shrinkage": 0.9,
+        "weights": [
+          0.0609466409156401
+        ],
+        "intercept": -0.0018831325310121043,
+        "prior": 0.535230352303523,
+        "minority_fraction": 0.35,
+        "cutoff": -0.019296458506909277
+      },
+      "second": {
+        "features": [
+          "black_signal"
+        ],
+        "shrinkage": 0.9,
+        "weights": [
+          0.0609466409156401
+        ],
+        "intercept": -0.0018831325310121043,
+        "prior": 0.535230352303523,
+        "down_score_quantile": 0.6,
+        "cutoff": 0.015530193445
+      },
+      "cutoff": -0.042514226475,
+      "original_correct_downs": 127,
+      "required_downs": 85,
+      "retained_downs": 87
+    },
+    "black_context": {
+      "original": {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "shrinkage": 0.9,
+        "weights": [
+          0.06427219311537505,
+          0.409205141981565,
+          -0.01770065957173334
+        ],
+        "intercept": 0.00252309580248771,
+        "prior": 0.535230352303523,
+        "minority_fraction": 0.2,
+        "cutoff": -0.252721072245225
+      },
+      "second": {
+        "features": [
+          "black_signal",
+          "cash_return",
+          "basis_change",
+          "cash_basis"
+        ],
+        "shrinkage": 0.5,
+        "weights": [
+          0.08755263321870445,
+          -0.30548492038063435,
+          0.15490858813881156,
+          0.3432281894319886
+        ],
+        "intercept": 0.0040391630739098966,
+        "prior": 0.535230352303523,
+        "down_score_quantile": 0.5,
+        "cutoff": 0.003906476523
+      },
+      "cutoff": -0.367357835198,
+      "original_correct_downs": 87,
+      "required_downs": 58,
+      "retained_downs": 58
+    }
+  }
+}
