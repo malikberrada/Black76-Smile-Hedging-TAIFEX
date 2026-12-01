@@ -4,6 +4,8 @@ V3 issues one up or down call after each regular-session report becomes availabl
 
 ## Test results
 
+The subsequent accuracy optimization uses the calibrated Black 76 forecasts below as its fixed comparator and adds a separate January 2015–June 2017 test. [V3 optimization for correct next-session calls](DIRECTION_ACCURACY.md)
+
 | Sample | Rule | Correct / total | Accuracy | Up recall | Down recall | Balanced accuracy | Brier score |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Jan 2020–Oct 2022 | **V3 equal-class forecast** | **356 / 685** | **51.97%** | 52.12% | 51.79% | **51.95%** | 0.25057 |

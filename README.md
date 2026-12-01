@@ -26,7 +26,23 @@ The hedges span 37 close-to-close intervals. Both tables pool squared errors acr
 
 ## Forecasting the next TX futures close
 
-V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The directional model uses the option smile and daily futures prices, and gives equal weight to learning rises and declines.
+V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The model uses the option smile and daily futures prices.
+
+### Maximizing the number of correct directions
+
+**V3 made 62 more correct forecasts than the published calibrated Black 76 rule across 1,790 moves.** The model's decision threshold was selected on earlier validation quarters. The accuracy-tuned Black 76 control uses the same threshold search as V3.
+
+| Test period | V3 correct | Published calibrated Black 76 | Accuracy-tuned Black 76 | Always up |
+|---|---:|---:|---:|---:|
+| Jan 2015–Jun 2017, separate historical test | **317 / 601** | 295 | 323 | 318 |
+| Jan 2020–Oct 2022, reanalysis | **378 / 685** | 358 | 364 | 378 |
+| Nov 2024–Nov 2026, reanalysis | **275 / 504** | 255 | 270 | 276 |
+
+On the separate historical test, V3 gained 22 correct calls over the published Black control and trailed the accuracy-tuned Black control by six. The 95% interval for the improvement over the published control includes zero in every period. V3 identified 120 of 818 declines across all three samples. [Full results, daily forecasts and reproduction commands](DIRECTION_ACCURACY.md)
+
+### Giving up and down moves equal weight
+
+The equal-class V3 model gives rises and declines the same weight during fitting. Its primary measure is balanced accuracy.
 
 | Test period | Scored moves | V3 correct | Raw Black 76 correct | Calibrated Black 76 correct | Always up correct | V3 balanced accuracy |
 |---|---:|---:|---:|---:|---:|---:|
