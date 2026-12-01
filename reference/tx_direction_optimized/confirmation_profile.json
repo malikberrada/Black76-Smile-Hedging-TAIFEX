@@ -1,0 +1,1663 @@
+{
+  "era": "confirmation",
+  "training_start": "2012-01-01",
+  "training_end": "2014-12-31",
+  "training_counts": {
+    "down": 330,
+    "flat": 3,
+    "pending_or_beyond_end": 1,
+    "up": 410
+  },
+  "latest_training_outcome": "2014-12-31",
+  "n_train": 740,
+  "input_sha256": {
+    "features.csv": "94ffd4bb89931863ef1125c70a6620e69cc8a05e404bc837e36bdb174b9b1710",
+    "outcomes.csv": "8771435bae5be94a0d0ddf5652f071db57a304e2de49acf25b6fcddb13477139",
+    "market_signals.csv": "153e89fb45c0f1fbf5cbf4d2e881be295e2ce93d4625d613bde3315d4e205d19"
+  },
+  "folds": [
+    [
+      "2013-07-01",
+      "2013-09-30"
+    ],
+    [
+      "2013-10-01",
+      "2013-12-31"
+    ],
+    [
+      "2014-01-01",
+      "2014-03-31"
+    ],
+    [
+      "2014-04-01",
+      "2014-06-30"
+    ],
+    [
+      "2014-07-01",
+      "2014-09-30"
+    ],
+    [
+      "2014-10-01",
+      "2014-12-31"
+    ]
+  ],
+  "validation": {
+    "v3_direction": [
+      {
+        "features": [
+          "smile_logit"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 203,
+        "n": 369,
+        "fold_correct": [
+          31,
+          36,
+          33,
+          36,
+          31,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.49206349206349204
+      },
+      {
+        "features": [
+          "smile_logit"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          31,
+          32,
+          30,
+          36,
+          29,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "smile_logit"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 184,
+        "n": 369,
+        "fold_correct": [
+          33,
+          29,
+          26,
+          29,
+          31,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.453125
+      },
+      {
+        "features": [
+          "smile_logit"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 188,
+        "n": 369,
+        "fold_correct": [
+          34,
+          28,
+          29,
+          29,
+          33,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4375
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 200,
+        "n": 369,
+        "fold_correct": [
+          34,
+          34,
+          32,
+          34,
+          28,
+          38
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 190,
+        "n": 369,
+        "fold_correct": [
+          34,
+          27,
+          31,
+          36,
+          26,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4126984126984127
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 190,
+        "n": 369,
+        "fold_correct": [
+          32,
+          28,
+          29,
+          35,
+          34,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4375
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 182,
+        "n": 369,
+        "fold_correct": [
+          28,
+          28,
+          28,
+          32,
+          32,
+          34
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4375
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 219,
+        "n": 369,
+        "fold_correct": [
+          43,
+          39,
+          35,
+          36,
+          30,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 206,
+        "n": 369,
+        "fold_correct": [
+          38,
+          33,
+          32,
+          36,
+          30,
+          37
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 196,
+        "n": 369,
+        "fold_correct": [
+          39,
+          33,
+          32,
+          27,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4426229508196721
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 192,
+        "n": 369,
+        "fold_correct": [
+          38,
+          30,
+          30,
+          29,
+          31,
+          34
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.46875
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 209,
+        "n": 369,
+        "fold_correct": [
+          38,
+          35,
+          34,
+          37,
+          29,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 206,
+        "n": 369,
+        "fold_correct": [
+          35,
+          36,
+          39,
+          31,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 198,
+        "n": 369,
+        "fold_correct": [
+          35,
+          33,
+          38,
+          33,
+          27,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.42857142857142855
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 195,
+        "n": 369,
+        "fold_correct": [
+          29,
+          37,
+          40,
+          31,
+          30,
+          28
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4375
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 214,
+        "n": 369,
+        "fold_correct": [
+          40,
+          40,
+          33,
+          36,
+          29,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 218,
+        "n": 369,
+        "fold_correct": [
+          41,
+          39,
+          36,
+          34,
+          33,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.5238095238095238
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 200,
+        "n": 369,
+        "fold_correct": [
+          39,
+          33,
+          40,
+          31,
+          28,
+          29
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "smile_logit",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 189,
+        "n": 369,
+        "fold_correct": [
+          35,
+          32,
+          35,
+          26,
+          30,
+          31
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4262295081967213
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 211,
+        "n": 369,
+        "fold_correct": [
+          36,
+          40,
+          34,
+          36,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 211,
+        "n": 369,
+        "fold_correct": [
+          39,
+          38,
+          34,
+          37,
+          28,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 205,
+        "n": 369,
+        "fold_correct": [
+          42,
+          37,
+          30,
+          30,
+          31,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4918032786885246
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          39,
+          34,
+          30,
+          30,
+          28,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 207,
+        "n": 369,
+        "fold_correct": [
+          38,
+          37,
+          34,
+          36,
+          30,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 209,
+        "n": 369,
+        "fold_correct": [
+          36,
+          39,
+          36,
+          33,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 207,
+        "n": 369,
+        "fold_correct": [
+          35,
+          39,
+          41,
+          31,
+          28,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 196,
+        "n": 369,
+        "fold_correct": [
+          35,
+          39,
+          37,
+          30,
+          28,
+          27
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.421875
+      }
+    ],
+    "black_accuracy": [
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          35,
+          31,
+          34,
+          34,
+          30,
+          30
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.46875
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 193,
+        "n": 369,
+        "fold_correct": [
+          36,
+          31,
+          35,
+          32,
+          29,
+          30
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 190,
+        "n": 369,
+        "fold_correct": [
+          37,
+          31,
+          30,
+          30,
+          29,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 191,
+        "n": 369,
+        "fold_correct": [
+          34,
+          30,
+          31,
+          32,
+          32,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.46875
+      }
+    ],
+    "black_context": [
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          35,
+          31,
+          34,
+          34,
+          30,
+          30
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.46875
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 193,
+        "n": 369,
+        "fold_correct": [
+          36,
+          31,
+          35,
+          32,
+          29,
+          30
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 190,
+        "n": 369,
+        "fold_correct": [
+          37,
+          31,
+          30,
+          30,
+          29,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 191,
+        "n": 369,
+        "fold_correct": [
+          34,
+          30,
+          31,
+          32,
+          32,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.46875
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 195,
+        "n": 369,
+        "fold_correct": [
+          34,
+          33,
+          33,
+          35,
+          29,
+          31
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 188,
+        "n": 369,
+        "fold_correct": [
+          33,
+          31,
+          32,
+          31,
+          29,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4603174603174603
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 190,
+        "n": 369,
+        "fold_correct": [
+          33,
+          29,
+          32,
+          32,
+          31,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.453125
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 193,
+        "n": 369,
+        "fold_correct": [
+          33,
+          31,
+          31,
+          32,
+          32,
+          34
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.484375
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 210,
+        "n": 369,
+        "fold_correct": [
+          38,
+          37,
+          33,
+          36,
+          30,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 217,
+        "n": 369,
+        "fold_correct": [
+          42,
+          38,
+          34,
+          37,
+          30,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 216,
+        "n": 369,
+        "fold_correct": [
+          42,
+          36,
+          34,
+          38,
+          30,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          33,
+          31,
+          32,
+          33,
+          31,
+          34
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.484375
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 214,
+        "n": 369,
+        "fold_correct": [
+          38,
+          38,
+          36,
+          38,
+          28,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 204,
+        "n": 369,
+        "fold_correct": [
+          33,
+          34,
+          39,
+          35,
+          28,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 192,
+        "n": 369,
+        "fold_correct": [
+          34,
+          33,
+          35,
+          29,
+          28,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 191,
+        "n": 369,
+        "fold_correct": [
+          33,
+          35,
+          32,
+          30,
+          30,
+          31
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 213,
+        "n": 369,
+        "fold_correct": [
+          40,
+          38,
+          36,
+          36,
+          28,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 213,
+        "n": 369,
+        "fold_correct": [
+          39,
+          38,
+          38,
+          36,
+          28,
+          34
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 213,
+        "n": 369,
+        "fold_correct": [
+          43,
+          38,
+          35,
+          33,
+          28,
+          36
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "black_signal",
+          "cash_basis",
+          "wing_imbalance",
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 188,
+        "n": 369,
+        "fold_correct": [
+          33,
+          32,
+          34,
+          30,
+          27,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.42857142857142855
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 211,
+        "n": 369,
+        "fold_correct": [
+          36,
+          40,
+          34,
+          36,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 211,
+        "n": 369,
+        "fold_correct": [
+          39,
+          38,
+          34,
+          37,
+          28,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 205,
+        "n": 369,
+        "fold_correct": [
+          42,
+          37,
+          30,
+          30,
+          31,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4918032786885246
+      },
+      {
+        "features": [
+          "wing_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 194,
+        "n": 369,
+        "fold_correct": [
+          39,
+          34,
+          30,
+          30,
+          28,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.1,
+        "correct": 207,
+        "n": 369,
+        "fold_correct": [
+          38,
+          37,
+          34,
+          36,
+          30,
+          32
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.2,
+        "correct": 209,
+        "n": 369,
+        "fold_correct": [
+          36,
+          39,
+          36,
+          33,
+          30,
+          35
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.47619047619047616
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.35,
+        "correct": 207,
+        "n": 369,
+        "fold_correct": [
+          35,
+          39,
+          41,
+          31,
+          28,
+          33
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.4444444444444444
+      },
+      {
+        "features": [
+          "volume_imbalance"
+        ],
+        "minority_fraction": 0.5,
+        "correct": 196,
+        "n": 369,
+        "fold_correct": [
+          35,
+          39,
+          37,
+          30,
+          28,
+          27
+        ],
+        "fold_n": [
+          62,
+          64,
+          55,
+          61,
+          63,
+          64
+        ],
+        "worst_quarter_accuracy": 0.421875
+      }
+    ]
+  },
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "cash_basis",
+      "wing_imbalance"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.05262530394472159,
+      0.13095231712239933,
+      -0.27527723353360606
+    ],
+    "intercept": -0.003760970763144054,
+    "prior": 0.5540540540540541,
+    "minority_fraction": 0.1,
+    "cutoff": -0.2647994818673992
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.2234517292378879
+    ],
+    "intercept": 0.01607681001962019,
+    "prior": 0.5540540540540541,
+    "minority_fraction": 0.1,
+    "cutoff": -0.17545324361285516
+  },
+  "black_context": {
+    "features": [
+      "black_signal",
+      "cash_basis",
+      "wing_imbalance"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.2271895689287646,
+      0.1301760590338047,
+      -0.2794283446282984
+    ],
+    "intercept": 0.011545837092250434,
+    "prior": 0.5540540540540541,
+    "minority_fraction": 0.2,
+    "cutoff": -0.1911955811885395
+  }
+}
