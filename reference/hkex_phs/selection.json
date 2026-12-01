@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "854e41a83385087ab2bb0d902dcbdf99e4251ccbc715341c4885e2e3fcbbd25a",
+  "source_manifest_sha256": "2c0cd5d09244644d964d400241a7850f7277c6c0c26acc1404f3da3e773df54a",
+  "selected_retention": 1.0,
+  "opening_rmse_by_retention": {
+    "0.0": 59.68301054345415,
+    "0.25": 59.42738434177308,
+    "0.5": 57.85636274310411,
+    "0.75": 55.40124930749386,
+    "1.0": 53.400534631705064
+  },
+  "coverage": {
+    "calibration_observations": 642,
+    "excluded_sparse_observations": 178,
+    "excluded_sparse_slices": 22,
+    "listed_option_observations": 83890,
+    "no_eligible_future": 1084,
+    "no_option_trade_or_mark": 10963,
+    "outside_moneyness": 146,
+    "outside_tenor": 70238,
+    "scheduled_sessions": 43,
+    "scored_observations": 287,
+    "untouched_bucket_0": 352,
+    "used_slices": 51
+  },
+  "opening": {
+    "observations": 287,
+    "unique_series": 33,
+    "sessions": 39,
+    "expiry_dates": [
+      "2026-07-17",
+      "2026-08-21",
+      "2026-09-18"
+    ],
+    "first_session": "2026-07-02",
+    "last_session": "2026-08-31",
+    "black": {
+      "rmse": 59.68301054345415,
+      "mae": 41.71033326607383
+    },
+    "optimized": {
+      "rmse": 53.400534631705064,
+      "mae": 32.942719910525
+    },
+    "original_v3": {
+      "rmse": 53.400534631705064,
+      "mae": 32.942719910525
+    },
+    "rmse_reduction_pct": 10.526405847397612
+  },
+  "audit": {
+    "black_native_max_abs": 7.275957614183426e-12,
+    "v3_native_max_abs": 1.9207875425308885e-05
+  }
+}
