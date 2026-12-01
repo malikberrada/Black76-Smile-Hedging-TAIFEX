@@ -29,9 +29,10 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/tx-direction"
           "$RUNNER_TEMP/tx-direction/bin/python" -m pip install numpy==2.3.5
-          "$RUNNER_TEMP/tx-direction/bin/python" -m unittest tests.test_tx_direction tests.test_tx_direction_balanced tests.test_tx_direction_accuracy tests.test_tx_direction_optimized tests.test_tx_direction_recall
+          "$RUNNER_TEMP/tx-direction/bin/python" -m unittest tests.test_tx_direction tests.test_tx_direction_balanced tests.test_tx_direction_accuracy tests.test_tx_direction_optimized tests.test_tx_direction_recall tests.test_tx_direction_two_sided
           "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction
           "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_balanced
           "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_accuracy
           "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_optimized
           "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_recall
+          "$RUNNER_TEMP/tx-direction/bin/python" -m tests.replay_tx_direction_two_sided

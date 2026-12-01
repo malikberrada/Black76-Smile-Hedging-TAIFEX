@@ -55,6 +55,17 @@ def check_as_of_calls(folder, ledger, profile):
                     raise ValueError(f"Individual {rule}{suffix} differs at {entry['date']}")
 
 
+def join_followup_inputs(warmup_folder, later_folder, forward, warmup_start="2011-10-01", first=FORWARD[0]):
+    for name in FILES:
+        warmup = original.records(warmup_folder / name)
+        later = original.records(later_folder / name)
+        rows = [r for r in warmup if warmup_start <= r["date"] < first] + later
+        dates = [r["date"] for r in rows]
+        if dates != sorted(set(dates)):
+            raise ValueError(f"Unexpected overlap or ordering in {name}")
+        data.dump_csv(forward / name, list(rows[0]), rows)
+
+
 def prepare_inputs(root, from_exchange, cache, offline):
     forward = root / "forward"
     forward.mkdir()
@@ -69,14 +80,7 @@ def prepare_inputs(root, from_exchange, cache, offline):
         additional = root / "confirmation"
         additional.mkdir()
         unpack("confirmation", additional)
-        for name in FILES:
-            warmup = original.records(root / "test" / name)
-            later = original.records(additional / "train" / name)
-            rows = [r for r in warmup if "2011-10-01" <= r["date"] < FORWARD[0]] + later
-            dates = [r["date"] for r in rows]
-            if dates != sorted(set(dates)):
-                raise ValueError(f"Unexpected overlap or ordering in {name}")
-            data.dump_csv(forward / name, list(rows[0]), rows)
+        join_followup_inputs(root / "test", additional / "train", forward)
     return root / "train", root / "test", forward
 
 

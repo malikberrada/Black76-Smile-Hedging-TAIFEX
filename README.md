@@ -41,6 +41,10 @@ V3 also forecasts whether the last trade of a monthly TX future will be higher o
 
 The reserved difference versus accuracy-tuned Black was +1.88 percentage points (95% paired interval −3.76 to +7.38). The always-up rule led V3 on that period. In 2024–2026 the winning V3 specification used the TXO call/put volume imbalance alone. The three reanalyses had already informed method development. [Fitted rules, daily forecasts, intervals and commands to download or replay the data](DIRECTION_OPTIMIZED.md)
 
+### Forecasting both rises and declines
+
+Across five historical periods, the two-sided V3 called 1,036 of 1,799 rises and 645 of 1,476 declines correctly. It recorded 1,681 correct forecasts, versus 1,619 and 1,665 for the two Black controls optimized on the identical criterion, and 1,799 for always up. Its pooled balanced accuracy was 50.64%. On 2012–2014 it caught 153 declines in 330, compared with two for the earlier rise-focused policy. A second variant keeps every original up call and uses the two-sided score to confirm bearish calls. On that same period it caught 323 rises and 82 declines, with 405 correct forecasts against 354 and 396 for the equally adjusted Black controls. [Performance in each direction, additional window and reproduction commands](DIRECTION_TWO_SIDED.md)
+
 ### Recovering the 151 missed rises
 
 On the 745 moves in 2009–2011, V3 originally missed 151 rises. A rule fitted through 2008 recovered **146 of those 151** and kept six correct declines, for 418 correct calls versus 417 for always up. Recalibrating on 2009–2011 itself recovered **all 151** and kept four correct declines. On the later 2012–2014 period, that recalibrated rule identified 406 of 410 rises and two of 330 declines. Its 408 correct calls compare with 382 for the original V3, 410 for always up and 410 and 413 for the two equally recalibrated Black controls. [Results, dated calls and reproduction commands](DIRECTION_RISE_RECALL.md)
