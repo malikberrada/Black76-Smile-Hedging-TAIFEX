@@ -1,0 +1,50 @@
+{
+  "taiex_2006-01-01_2008-12-31.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2006-01-01&end_date=2008-12-31",
+    "sha256": "e32912a1d8a3d00e6888b04af4e3dc46ff175d428c2807485179d91e18ad2837",
+    "sessions": 744,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2008-10-01_2011-12-30.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2008-10-01&end_date=2011-12-30",
+    "sha256": "b90235b30f82ac90114604138bf446d195a70259e83a6aba864180d481a99c34",
+    "sessions": 814,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2012-01-01_2014-12-31.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2012-01-01&end_date=2014-12-31",
+    "sha256": "410961593061601167087ea93a046ea3f1575daddbf428f87abe80e0ebc1938c",
+    "sessions": 744,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2014-10-01_2017-06-30.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2014-10-01&end_date=2017-06-30",
+    "sha256": "711ebcc0364856b99f18c0b4f23c8f177aee5d1db1e1254d4e7aa40c3d41054f",
+    "sessions": 672,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2017-07-01_2019-12-31.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2017-07-01&end_date=2019-12-31",
+    "sha256": "69c30acb9710fc7969a3c3b70bc748f2fb5c742cb7df1e36e111237589c3275b",
+    "sessions": 617,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2019-09-01_2022-10-31.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2019-09-01&end_date=2022-10-31",
+    "sha256": "2e98a7330c255c4e0fbdfbfb4a86134b4a3c374f6abb31469021ba1f56f09ebf",
+    "sessions": 774,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2022-11-01_2024-10-30.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2022-11-01&end_date=2024-10-30",
+    "sha256": "7b36f4456afb59b48590c62b976ea977e419e855258f525603c71519ac3161a9",
+    "sessions": 482,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
+  "taiex_2024-09-01_2026-11-30.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2024-09-01&end_date=2026-11-30",
+    "sha256": "9da382cd6d4960a84c49d28378860b11db51e428040784c8a34fe220b5fc5f96",
+    "sessions": 544,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  }
+}

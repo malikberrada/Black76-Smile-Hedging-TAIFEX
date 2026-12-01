@@ -1,0 +1,90 @@
+{
+  "era": "recent",
+  "test_start": "2024-11-01",
+  "test_end": "2026-11-30",
+  "n": 504,
+  "outcomes": {
+    "down": 228,
+    "pending_or_beyond_end": 1,
+    "up": 276
+  },
+  "input_sha256": {
+    "features.csv": "d9d51774e7168d551b3adc3f3f67ea6e0e7cbfd003d03696d2a84c86874bdb26",
+    "outcomes.csv": "0d559811347a61bc602f401c397d0e46c04605434466004c2d5906e774b03879",
+    "market_signals.csv": "8a9e60a61f91679d975f4e9564e6bd2415e097a200f07c241072ddee4278fb09"
+  },
+  "metrics": {
+    "v3_direction": {
+      "correct": 283,
+      "accuracy": 0.5615079365079365,
+      "balanced_accuracy": 0.5187833714721586,
+      "up_correct": 267,
+      "down_correct": 16,
+      "predicted_up": 479,
+      "up_recall": 0.967391304347826,
+      "down_recall": 0.07017543859649122
+    },
+    "black_accuracy": {
+      "correct": 270,
+      "accuracy": 0.5357142857142857,
+      "balanced_accuracy": 0.4979023646071701,
+      "up_correct": 247,
+      "down_correct": 23,
+      "predicted_up": 452,
+      "up_recall": 0.894927536231884,
+      "down_recall": 0.10087719298245613
+    },
+    "black_context": {
+      "correct": 278,
+      "accuracy": 0.5515873015873016,
+      "balanced_accuracy": 0.5108695652173912,
+      "up_correct": 259,
+      "down_correct": 19,
+      "predicted_up": 468,
+      "up_recall": 0.9384057971014492,
+      "down_recall": 0.08333333333333333
+    },
+    "always_up": {
+      "correct": 276,
+      "accuracy": 0.5476190476190477,
+      "balanced_accuracy": 0.5,
+      "up_correct": 276,
+      "down_correct": 0,
+      "predicted_up": 504,
+      "up_recall": 1.0,
+      "down_recall": 0.0
+    }
+  },
+  "paired": {
+    "black_accuracy": {
+      "accuracy_difference": 0.025793650793650792,
+      "ci95": [
+        0.0,
+        0.05362103174603102
+      ],
+      "v3_only_correct": 36,
+      "control_only_correct": 23,
+      "net_correct": 13
+    },
+    "black_context": {
+      "accuracy_difference": 0.00992063492063492,
+      "ci95": [
+        -0.01984126984126984,
+        0.041666666666666664
+      ],
+      "v3_only_correct": 31,
+      "control_only_correct": 26,
+      "net_correct": 5
+    },
+    "always_up": {
+      "accuracy_difference": 0.013888888888888888,
+      "ci95": [
+        -0.003968253968253968,
+        0.03373015873015873
+      ],
+      "v3_only_correct": 16,
+      "control_only_correct": 9,
+      "net_correct": 7
+    }
+  }
+}

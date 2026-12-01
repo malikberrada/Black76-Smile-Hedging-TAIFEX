@@ -48,7 +48,7 @@ def official_pins():
     names = ["hedge_training_v3_sources.json", "sources.json",
              "hedge_reserved_sources.json", "hedge_confirmation_sources.json"]
     files = [reference / n for n in names]
-    for name in ("tx_direction_sources.json", "tx_direction_accuracy_sources.json"):
+    for name in ("tx_direction_sources.json", "tx_direction_accuracy_sources.json", "tx_direction_optimized_sources.json"):
         extra = reference / name
         if extra.is_file():
             files.append(extra)

@@ -1,0 +1,50 @@
+{
+  "independent": {
+    "archive": "optimized_independent.zip",
+    "sha256": "6391ede952fe705a5ff0d1e08693527acc6ef6c28333cd4a023fd1615d68d538",
+    "members": {
+      "train/features.csv": "a88fd268650680b82aefc082b96d5cc6572a625c13bc11f159e9dcc0cd8af93f",
+      "train/outcomes.csv": "ca323b7684c4f119770af546b0851a12bb3d4d8318ad95a7d7f918db94499d10",
+      "train/market_signals.csv": "c52531d31c32ffaca05a4cdf65de5f719c9523550cb1e55157b387839effca21",
+      "test/features.csv": "4a0035c325acd59e33455b0fece5d02163f217b1f07645005a4228edf6852fbe",
+      "test/outcomes.csv": "c091c96084da48a7b4cb9991f7562d5f3ea24ded4abbc5e4e6b1ee5ab468e7ce",
+      "test/market_signals.csv": "688da02092703134e2df291451bed3baa14093566308b7c39c8a02fedc341550"
+    }
+  },
+  "confirmation": {
+    "archive": "optimized_confirmation.zip",
+    "sha256": "a98f5dcfd9e8856d061ed17da75e4c5f9b73a70a70f13c0a79b8b3c3336e8312",
+    "members": {
+      "train/features.csv": "94ffd4bb89931863ef1125c70a6620e69cc8a05e404bc837e36bdb174b9b1710",
+      "train/outcomes.csv": "8771435bae5be94a0d0ddf5652f071db57a304e2de49acf25b6fcddb13477139",
+      "train/market_signals.csv": "153e89fb45c0f1fbf5cbf4d2e881be295e2ce93d4625d613bde3315d4e205d19",
+      "test/features.csv": "71dde91fdff1bc9a895322996f192f1659be30585be1d61a694ed136a21a5944",
+      "test/outcomes.csv": "7659d425ebc83ba9adbda440c8bb442a594814548ddb621001920a39a65dd263",
+      "test/market_signals.csv": "6367b11c593d609d387e66ebd87d6e05d9d1189d4e4a1bb18e948acb0e5cb3de"
+    }
+  },
+  "early": {
+    "archive": "optimized_early.zip",
+    "sha256": "886fc4ff1df78965b0bdcf915220d9dc33a9fe54df7c5c6db8c4a1d5c9be77df",
+    "members": {
+      "train/features.csv": "c74c1cfa8cfb15567fbc947782f1a985dfd7b1fd7e6e567fd5ed5312f784f25d",
+      "train/outcomes.csv": "7ef56a29bdba721fa5f629776b611bd8fbef2757adbbd459709116ef613a6436",
+      "train/market_signals.csv": "d76d7e26b428f147be70229e1ae3d9304939ebbd2a6139fe760bfca3770c8f3b",
+      "test/features.csv": "9bc40168d3bbff6aff8f8d545dc246cce3e5a701c50b5c6c8a4bb03fd32cb7f0",
+      "test/outcomes.csv": "1c10da942323196678190974651144851e6f441d87642787d059a7eac5247254",
+      "test/market_signals.csv": "19f5543a057881d8c5feb27c2af3d5383739e4fb917f5414c419b97ed8045499"
+    }
+  },
+  "recent": {
+    "archive": "optimized_recent.zip",
+    "sha256": "fc514521636bbb3df1732ea994a9d5f493ff89fcee8edbff1a13cdfd6cb1b340",
+    "members": {
+      "train/features.csv": "5d7ed518b0ffc86840a24229d3ce9afe08a51e101d7b89333b42d06b7e86fc4f",
+      "train/outcomes.csv": "c9db4527140bcee6842d898aae04966fdf622130b7145058787209d69bf208c0",
+      "train/market_signals.csv": "04de06f4dc3a17e8c11eef81620182528f77c3da7f37b49d7013063bf6fc3353",
+      "test/features.csv": "d9d51774e7168d551b3adc3f3f67ea6e0e7cbfd003d03696d2a84c86874bdb26",
+      "test/outcomes.csv": "0d559811347a61bc602f401c397d0e46c04605434466004c2d5906e774b03879",
+      "test/market_signals.csv": "8a9e60a61f91679d975f4e9564e6bd2415e097a200f07c241072ddee4278fb09"
+    }
+  }
+}

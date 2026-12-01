@@ -28,7 +28,20 @@ The hedges span 37 close-to-close intervals. Both tables pool squared errors acr
 
 V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The model uses the option smile and daily futures prices.
 
-### Maximizing the number of correct directions
+### Directional accuracy against optimized Black 76
+
+**V3 made more correct calls than accuracy-tuned Black 76 in each of four periods.** On the separate 2009–2011 test it scored 401 of 745, against 387 for Black 76 and 393 for a Black 76 system offered the same cash and options data. Over all four periods it scored **1,401 of 2,535 (55.27%)**, compared with **1,344 (53.02%)** and **1,377 (54.32%)** for the two Black controls. Both systems used the same validation dates, accuracy objective and four threshold choices.
+
+| Period | Moves | V3 correct | Accuracy-tuned Black 76 | Black 76 with the same additional inputs | Always up |
+|---|---:|---:|---:|---:|---:|
+| Jan 2009–Dec 2011, reserved | 745 | **401** | 387 | 393 | 417 |
+| Jan 2015–Jun 2017, reanalysis | 601 | **342** | 323 | 333 | 318 |
+| Jan 2020–Oct 2022, reanalysis | 685 | **375** | 364 | 373 | 378 |
+| Nov 2024–Nov 2026, reanalysis | 504 | **283** | 270 | 278 | 276 |
+
+The reserved difference versus accuracy-tuned Black was +1.88 percentage points (95% paired interval −3.76 to +7.38). The always-up rule led V3 on that period. In 2024–2026 the winning V3 specification used the TXO call/put volume imbalance alone. The three reanalyses had already informed method development. [Fitted rules, daily forecasts, intervals and commands to download or replay the data](DIRECTION_OPTIMIZED.md)
+
+### Earlier V3 accuracy study
 
 **V3 made 62 more correct forecasts than the published calibrated Black 76 rule across 1,790 moves.** The model's decision threshold was selected on earlier validation quarters. The accuracy-tuned Black 76 control uses the same threshold search as V3.
 
