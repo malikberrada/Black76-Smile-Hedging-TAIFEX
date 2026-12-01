@@ -1,10 +1,14 @@
-# V3 pricing and hedging for Taiwan index options
+# V3 for Taiwan index options and Hang Seng futures options
 
 **V3 outperformed Black 76 on held-out TAIEX options (TXO) in both June 2025 and October 2026.** Across the two reserved months, V3 reduced pricing root mean squared error (RMSE) by **73.78%** on 3,532 option observations and one-session hedging RMSE by **5.74%** on 1,266 hedges before transaction costs.
 
 Black 76 fits one volatility per trading session and expiry. The V3 pricing model allows a single event to move the futures price and change its volatility, producing a smile across strikes. At each close, the V3 hedge uses that fitted smile, recent moves in the expiry-matched TX future and hedge errors already observed on calibration strikes. [Model and evaluation method](METHOD.md)
 
-## Held-out results
+## Hang Seng futures-option pricing
+
+On 448 held-out observations of HKEX PHS options on same-month Hang Seng futures, V3 reduced opening-trade pricing RMSE by **7.95%**, from 70.0980 to 64.5228 index points. It improved pooled RMSE in each month from September through November 2026. At the opening, put RMSE improved by 18.92% and call RMSE increased by 8.68%. Against official closing marks on the same contracts, RMSE fell by **66.29%**. [Results and reproduction commands](research/hkex_phs_results.md)
+
+## Taiwan index-option results
 
 **Pricing.** RMSE measures the distance in index points between model prices and observed bid–ask midpoints. Each test strike was set aside before estimating the forward or calibrating either model. The 3,532 observations cover 828 distinct option contracts.
 
