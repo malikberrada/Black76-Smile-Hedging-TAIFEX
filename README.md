@@ -1,22 +1,34 @@
-# Black76-Smile-Hedging-TAIFEX
+# V3 pricing and hedging for Taiwan index options
 
-Moteur C++17/CUDA de valorisation et de couverture des options sur l’indice taïwanais (TXO), avec Black 76 comme référence. Le modèle autorise un choc de prix et un changement de volatilité. La règle V3 ajuste la couverture en futures TX à partir du smile et des observations disponibles à la clôture.
+**V3 outperformed Black 76 on held-out TAIEX options (TXO) in both June 2025 and October 2026.** Across the two reserved months, V3 reduced pricing root mean squared error (RMSE) by **73.78%** on 3,532 option observations and one-session hedging RMSE by **5.74%** on 1,266 hedges before transaction costs.
 
-Sur les deux mois réservés à son évaluation, **la V3 réduit la RMSE de couverture face à Black 76 en juin 2025 et en octobre 2026**. Les 1 266 erreurs de couverture sont mesurées d’une clôture à la suivante, en points d’indice, avant frais.
+Black 76 fits one volatility per trading session and expiry. The V3 pricing model allows a single event to move the futures price and change its volatility, producing a smile across strikes. At each close, the V3 hedge uses that fitted smile, recent moves in the expiry-matched TX future and hedge errors already observed on calibration strikes. [Model and evaluation method](METHOD.md)
 
-| Mois réservé | Couvertures | Black 76 | V2 | V3 |
+## Held-out results
+
+**Pricing.** RMSE measures the distance in index points between model prices and observed bid–ask midpoints. Each test strike was set aside before estimating the forward or calibrating either model. The 3,532 observations cover 828 distinct option contracts.
+
+| Reserved month | Option observations | Black 76 RMSE | V3 RMSE | RMSE reduction |
 |---|---:|---:|---:|---:|
-| Juin 2025 | 241 | 23,5442 | 27,4176 | **23,0366** |
-| Octobre 2026 | 1 025 | 112,0835 | **100,0949** | 105,6025 |
-| Ensemble | 1 266 | 101,3743 | **90,8562** | 95,5511 |
+| June 2025 | 573 | 33.9426 | 8.9953 | 73.50% |
+| October 2026 | 2,959 | 47.0434 | 12.3215 | 73.81% |
+| **Pooled** | **3,532** | **45.1770** | **11.8455** | **73.78%** |
 
-La V2 conserve la plus faible erreur agrégée. La V3 remplit le critère fixé pour chacun des deux mois. En valorisation, sur 3 532 observations de strikes tenus à l’écart de la calibration, la RMSE passe de 45,1770 à 11,8455 points. La référence CUDA provient de l’exécution sur RTX 3090. Le fichier donne les valeurs de pleine précision. [Résultat CUDA](reference/reserved_rtx3090.json) · [Règle et mois réservés](reference/hedge_freeze_v3.json)
+**Hedging.** Each strategy hedges the same option with the same monthly TX future from one regular-session close to the next. The rule and coefficients were fixed before the two historical months were scored. The stated criterion was a lower hedging RMSE than the flat-volatility Black 76 delta in **each** month.
 
-## Reproduire le résultat depuis TAIFEX sous Windows
+| Reserved month | Scored hedges | Black 76 RMSE | V3 RMSE | RMSE reduction |
+|---|---:|---:|---:|---:|
+| June 2025 | 241 | 23.5442 | 23.0366 | 2.16% |
+| October 2026 | 1,025 | 112.0835 | 105.6025 | 5.78% |
+| **Pooled** | **1,266** | **101.3743** | **95.5511** | **5.74%** |
 
-Prérequis : Git, Python 3.12, CMake ≥ 3.22 et les outils C++ x64 de Visual Studio. Pour CUDA, installer également le CUDA Toolkit avec NVCC et son intégration Visual Studio. La RTX 3090 utilise l’architecture 86. Le lanceur compile le moteur. Le traitement Python utilise uniquement la bibliothèque standard.
+The hedges span 37 close-to-close intervals. Both tables pool squared errors across individual observations. The hedge uses a 2% annual financing rate and closing bid–ask midpoints. The daily data do not establish that the option and futures quotes were simultaneous or executable at those midpoints. [Full-precision RTX 3090 results](reference/reserved_rtx3090.json) · [Month selection](reference/hedge_preselection_v3.json) · [Frozen V3 rule](reference/hedge_freeze_v3.json)
 
-Depuis PowerShell, cloner le dépôt puis télécharger les **13 sources officielles** des deux mois réservés. Le téléchargement fonctionne sans GPU ni clé API.
+## Reproduce the reserved months from TAIFEX
+
+On Windows, install Git, Python 3.12, CMake 3.22 or later and the Visual Studio x64 C++ build tools. For a CUDA run, install the CUDA Toolkit with NVCC and Visual Studio integration. Architecture `86` targets the RTX 3090. The launcher builds the C++17 engine. The Python code uses the standard library.
+
+From PowerShell, clone the repository, verify the frozen research files and download the 13 official inputs. The download requires neither a GPU nor an API key.
 
 ```powershell
 git clone https://github.com/malikberrada/Black76-Smile-Hedging-TAIFEX.git
@@ -25,81 +37,79 @@ py -3.12 -m tests.verify_lock
 py -3.12 -m scripts.fetch_taifex --sample reserved --cache .\cache\taifex
 ```
 
-Lancer ensuite le calcul sur les fichiers qui viennent d’être téléchargés et comparer sa sortie au résultat RTX 3090 archivé.
+Run V3 from those downloaded files, compare the results with the archived RTX 3090 run, then independently reconstruct the positions and realized hedge errors.
 
 ```powershell
-py -3.12 .\run.py run --backend cuda --arch 86 --sample reserved --source taifex --offline --cache .\cache\taifex --out .\runs\reserved_cuda
+py -3.12 .\run.py run --backend cuda --arch 86 --hedge-version 3 --sample reserved --source taifex --offline --cache .\cache\taifex --out .\runs\reserved_cuda
 py -3.12 -m tests.verify_results --sample reserved --run .\runs\reserved_cuda
-```
-
-Le contrôle attend **3 532 prix, 1 266 couvertures et 2 mois gagnés sur 2**. Il vérifie aussi les effectifs et les RMSE mensuelles et agrégées des modèles, avec une tolérance absolue de 0,0001 point. Pour rejouer indépendamment chaque position et son erreur réalisée à partir des cotations :
-
-```powershell
 py -3.12 -m tests.replay_hedge_v3 --run .\runs\reserved_cuda --quotes .\cache\taifex
 ```
 
-Le terminal affiche les sept étapes, leurs barres de progression, le temps écoulé et l’ETA dès qu’elle est estimable. Pour suivre le même calcul dans un second PowerShell ouvert à la racine du dépôt :
+The results check expects 3,532 price observations, 1,266 scored hedges and two monthly hedging wins. It checks monthly and pooled RMSEs to an absolute tolerance of 0.0001 index points. The independent replay also checks every issued position, including positions for which a next-close error could not be scored.
+
+Each run writes to a fresh output directory. To repeat it, choose a new `--out` path and pass that path to the verification commands, or omit `--out` to use the timestamped path printed at startup. The launcher displays the seven stages, elapsed time and an estimated time remaining when available. To follow a running job from a second PowerShell in the repository root, use the same output path.
 
 ```powershell
 py -3.12 .\run.py status --out .\runs\reserved_cuda --watch
 ```
 
-Chaque calcul requiert un nouveau dossier de sortie. Pour répéter le test, choisir un nouveau nom après `--out` et le reporter après `--run`, ou omettre `--out` et utiliser le chemin horodaté affiché au démarrage. Les fichiers `status.json` et `progress.log` conservent l’avancement et la chronologie.
+## Replay offline on a Linux CPU
 
-## Télécharger les données de chaque expérience
-
-`scripts.fetch_taifex` télécharge les CSV d’options TXO, les CSV de futures TX et les calendriers de règlement utilisés par le moteur. Il vérifie le SHA-256 du CSV brut pour les cours et celui des couples série/date pour les calendriers HTML. Il reconstruit ensuite les CSV de la séance régulière et des échéances et vérifie leurs empreintes contre les données de l’expérience. Une divergence interrompt la reproduction. Un second lancement réutilise les fichiers valides du cache. [Sources et attribution](data/NOTICE.md)
-
-| Valeur de `--sample` | Échantillon | Fichiers distincts | URL et empreintes |
-|---|---|---:|---|
-| `reserved` | Juin 2025 et octobre 2026, réservés à V3 | 13 | [Manifeste](reference/hedge_reserved_sources.json) |
-| `reference` | 4–29 nov. 2024, avril 2025, 2–27 nov. 2026 | 16 | [Manifeste](reference/sources.json) |
-| `confirmation` | Mai 2025 et septembre 2026, contrôles antérieurs | 13 | [Manifeste](reference/hedge_confirmation_sources.json) |
-| `all` | Ensemble des sept fenêtres ci-dessus | 42 | Les trois manifestes précédents |
-| `training-v3` | 26 mois d’estimation, jusqu’au 31 octobre 2024 | 180 | [Manifeste](reference/hedge_training_v3_sources.json) |
-| `training-v2` | 9 mois d’estimation de V2 | 63 | [Manifeste](reference/hedge_training_sources.json) |
-| `everything` | Tous les téléchargements après dédoublonnage | 222 | Union des cinq manifestes |
-
-Ces commandes affichent les liens datés, téléchargent l’ensemble de l’historique, puis en contrôlent une copie locale hors ligne.
-
-```powershell
-py -3.12 -m scripts.fetch_taifex --sample reserved --list
-py -3.12 -m scripts.fetch_taifex --sample everything --cache .\cache\taifex
-py -3.12 -m scripts.fetch_taifex --sample everything --cache .\cache\taifex --offline
-```
-
-### Réestimer la couverture et évaluer les sept fenêtres
-
-Une fois le cache `everything` constitué, les deux commandes utilisent exclusivement les données téléchargées. La seconde emploie le profil produit par la première.
-
-```powershell
-py -3.12 .\run.py train-hedge --backend cuda --arch 86 --hedge-version 3 --source taifex --offline --cache .\cache\taifex --out .\runs\train_v3
-py -3.12 .\run.py run --backend cuda --arch 86 --sample all --source taifex --offline --cache .\cache\taifex --hedge-profile .\runs\train_v3\hedge_profile.json --out .\runs\all_cuda
-py -3.12 -m tests.verify_results --sample all --run .\runs\all_cuda
-```
-
-Sur les sept fenêtres, le contrôle attend 10 499 prix et 3 295 couvertures. Les trois périodes de référence et les deux anciens contrôles étaient connus pendant la conception de V3. Les deux autres mois ont été réservés avant l’évaluation historique de la règle. [Résultat des sept fenêtres](reference/all_months_summary.json) · [Présélection](reference/hedge_preselection_v3.json)
-
-### Rejeu hors ligne sur CPU sous Linux
-
-Sur Linux, utiliser Python 3.12, un compilateur C++17 et CMake ≥ 3.22. Les archives compactes incluses contiennent les champs et les dates lus par le moteur. Cette voie permet de reproduire l’expérience même si la bourse révise ses exports. Pour utiliser sa propre copie des téléchargements sous Linux, les commandes PowerShell précédentes se transposent avec `python3` et des séparateurs `/`.
+From the repository root, use Python 3.12 and a C++17 compiler. The launcher uses CMake 3.22 or later when available and also supports a direct GNU C++ build with OpenMP. The bundled archives contain the regular-session quotes and expiry dates needed for the calculation.
 
 ```bash
 python3 -m tests.verify_lock
 python3 run.py check --backend cpu
-python3 run.py run --backend cpu --sample reserved --source bundled --offline --out runs/reserved_cpu
+python3 run.py run --backend cpu --hedge-version 3 --sample reserved --source bundled --offline --out runs/reserved_cpu
 python3 -m tests.verify_results --sample reserved --run runs/reserved_cpu
 python3 -m tests.replay_hedge_v3 --run runs/reserved_cpu --quotes cache/bundled-hedge_reserved
 ```
 
-## Méthode et sorties
+## Download the V3 datasets
 
-Les identifiants d’échéance et de strike déterminent la séparation entre apprentissage et test. Les strikes de test sont écartés avant l’estimation du forward et la calibration de chaque coupe. Les positions utilisent les marques de clôture des options et du future de même échéance. Le taux annuel de référence est fixé à 2 %. Les marques quotidiennes ne garantissent pas la simultanéité des cotations ni une exécution au milieu de la fourchette. [Spécification du modèle](METHODE.md)
+The downloader checks the SHA-256 digest of each raw quote CSV, the series and expiry dates extracted from each settlement calendar, and the CSV projection used by the study. It reuses valid cached files. The `--list` flag prints dated source URLs and expected digests, and `--offline` verifies an existing download. [Data sources and attribution](data/NOTICE.md)
 
-| Fichier créé dans le dossier du calcul | Contenu |
+| `--sample` | Purpose | Distinct source files | Source manifest |
+|---|---|---:|---|
+| `reserved` | June 2025 and October 2026, set aside for evaluation | 13 | [Reserved months](reference/hedge_reserved_sources.json) |
+| `training-v3` | 26 months used to estimate the V3 hedge coefficients, ending 31 October 2024 | 180 | [Training months](reference/hedge_training_v3_sources.json) |
+| `reference` | 4–29 November 2024, April 2025 and 2–27 November 2026, known during design | 16 | [Reference windows](reference/sources.json) |
+| `confirmation` | May 2025 and September 2026, also known during design | 13 | [Control windows](reference/hedge_confirmation_sources.json) |
+| `all` | All seven evaluation windows, including the two reserved months | 42 | Union of `reference`, `confirmation` and `reserved` |
+
+To list the exact sources for the primary result and check a local copy after downloading it, run the following commands.
+
+```bash
+python3 -m scripts.fetch_taifex --sample reserved --list
+python3 -m scripts.fetch_taifex --sample reserved --cache cache/taifex
+python3 -m scripts.fetch_taifex --sample reserved --cache cache/taifex --offline
+```
+
+### Refit the V3 hedge and reproduce all seven windows
+
+The primary run uses the published V3 coefficients. To estimate them from the original training data, download the training and evaluation samples into the same cache. The evaluation command below reads the profile produced by the training command.
+
+```powershell
+py -3.12 -m scripts.fetch_taifex --sample training-v3 --cache .\cache\taifex
+py -3.12 -m scripts.fetch_taifex --sample all --cache .\cache\taifex
+py -3.12 .\run.py train-hedge --backend cuda --arch 86 --hedge-version 3 --source taifex --offline --cache .\cache\taifex --out .\runs\train_v3
+py -3.12 .\run.py run --backend cuda --arch 86 --hedge-version 3 --sample all --source taifex --offline --cache .\cache\taifex --hedge-profile .\runs\train_v3\hedge_profile.json --out .\runs\all_cuda
+py -3.12 -m tests.verify_results --sample all --run .\runs\all_cuda
+```
+
+The seven-window calculation covers 10,499 held-out price observations and 3,295 scored hedges. Five windows were known during V3 development. June 2025 and October 2026 provide the reserved historical evaluation reported above. [Seven-window results](reference/all_months_summary.json) · [Published V3 coefficients](reference/hedge_profile.json)
+
+## Run outputs
+
+| File in the run directory | Contents |
 |---|---|
-| `sources.json` | Fichiers utilisés, URL et empreintes |
-| `panel.tsv`, `predictions.csv` | Cotations, groupes de calibration/test et valorisations |
-| `hedge_profile.json`, `hedge_positions.csv` | Coefficients utilisés et positions formées à chaque clôture |
-| `hedges.csv`, `hedging_by_day.csv` | Erreurs réalisées sur les positions évaluables et regroupement par date |
-| `summary.json` | Effectifs, RMSE par modèle et par période, audit numérique et backend |
+| `sources.json` | Input filenames, source URLs and hashes |
+| `panel.tsv`, `predictions.csv` | Quotes, calibration and test assignments, and model prices |
+| `pricing_by_expiry.csv` | Pricing results by session and expiry |
+| `hedge_profile.json`, `hedge_factors.csv` | V3 coefficients used in the run and inputs to the hedge calculation |
+| `hedge_positions.csv` | Hedge ratios determined at each eligible close |
+| `hedges.csv`, `hedging_by_day.csv` | Scored close-to-close hedge errors and results grouped by starting date |
+| `summary.json` | Counts, pricing and hedging metrics, numerical audit and computing backend |
+| `status.json`, `progress.log` | Current progress and the run history |
+
+In `summary.json`, the pricing table uses `pricing.all.black.rmse` and `pricing.all.model.rmse`. The hedge table uses `hedging.all.rmse.black` and `hedging.all.rmse.optimized`. The `by_period` entries give the monthly figures.
