@@ -1,0 +1,80 @@
+{
+  "protocol_sha256": "6cec14c1ec396c626e141542c51a640437f96e8b9ac9555c131ed584af8d703e",
+  "observations": {
+    "C": 986,
+    "P": 923
+  },
+  "coverage": {
+    "fold_date_expiry_slices": 337,
+    "slices_with_previous_close": 337
+  },
+  "candidates": 225,
+  "optimized": {
+    "policy": {
+      "previous_weight": 0.25,
+      "smile_weight": 0.5,
+      "shift_fraction": 1.0,
+      "volatility_fraction": 0.5
+    },
+    "call_rmse": 38.95540607041124,
+    "put_rmse": 46.87459027723057,
+    "call_reduction_pct": 40.941069555368,
+    "put_reduction_pct": 41.34261908100534
+  },
+  "adjusted_black": {
+    "policy": {
+      "previous_weight": 0.75,
+      "smile_weight": 0.0,
+      "shift_fraction": 1.0,
+      "volatility_fraction": 1.0
+    },
+    "call_rmse": 42.13819541234204,
+    "put_rmse": 58.766925723242196,
+    "call_reduction_pct": 36.115753807786,
+    "put_reduction_pct": 26.46092633131929
+  },
+  "fixed_future_raw_svi": {
+    "policy": {
+      "previous_weight": 0.0,
+      "smile_weight": 0.75,
+      "shift_fraction": 0.0,
+      "volatility_fraction": 0.0
+    },
+    "call_rmse": 60.70962672550601,
+    "put_rmse": 64.72769055508286,
+    "call_reduction_pct": 7.960255487502854,
+    "put_reduction_pct": 19.00181359578538
+  },
+  "raw_svi": {
+    "policy": {
+      "previous_weight": 0.0,
+      "smile_weight": 1.0,
+      "shift_fraction": 0.0,
+      "volatility_fraction": 0.0
+    },
+    "call_rmse": 61.10847868705237,
+    "put_rmse": 64.16338234483365,
+    "call_reduction_pct": 7.355569960362041,
+    "put_reduction_pct": 19.707971056544714
+  },
+  "standard_black_rmse": {
+    "C": 65.96022951504702,
+    "P": 79.91251832734226
+  },
+  "sources": {
+    "reports": 122,
+    "source_sha256": "a8caf797c3e1904e3408e30d18edc0ff82fced911af90bc9812745f515b0ed39"
+  },
+  "calibration": {
+    "calibrations": 674,
+    "flat_selected": 0,
+    "no_start_reported_convergence": 0,
+    "multistart_converged": 2635,
+    "multistart_attempts": 2710,
+    "constraint_refinement_improved": 105,
+    "smallest_checked_density": 6.178468526683509e-08,
+    "smallest_wing_margin": 1.68613623451151,
+    "median_final_training_rmse": 8.331712017140855,
+    "median_unconstrained_training_rmse": 8.331712017140855
+  }
+}
