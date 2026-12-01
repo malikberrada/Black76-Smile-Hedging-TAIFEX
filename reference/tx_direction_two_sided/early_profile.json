@@ -1,0 +1,145 @@
+{
+  "era": "early",
+  "objective": "two_sided",
+  "training_start": "2017-07-01",
+  "training_end": "2019-12-31",
+  "latest_training_outcome": "2019-12-31",
+  "n_train": 615,
+  "training_counts": {
+    "down": 263,
+    "flat": 1,
+    "pending_or_beyond_end": 1,
+    "up": 352
+  },
+  "input_sha256": {
+    "features.csv": "c74c1cfa8cfb15567fbc947782f1a985dfd7b1fd7e6e567fd5ed5312f784f25d",
+    "outcomes.csv": "7ef56a29bdba721fa5f629776b611bd8fbef2757adbbd459709116ef613a6436",
+    "market_signals.csv": "d76d7e26b428f147be70229e1ae3d9304939ebbd2a6139fe760bfca3770c8f3b"
+  },
+  "test_start": "2020-01-01",
+  "test_end": "2022-10-31",
+  "folds": [
+    [
+      "2018-07-01",
+      "2018-09-30"
+    ],
+    [
+      "2018-10-01",
+      "2018-12-31"
+    ],
+    [
+      "2019-01-01",
+      "2019-03-31"
+    ],
+    [
+      "2019-04-01",
+      "2019-06-30"
+    ],
+    [
+      "2019-07-01",
+      "2019-09-30"
+    ],
+    [
+      "2019-10-01",
+      "2019-12-31"
+    ]
+  ],
+  "validation": {
+    "v3_direction": {
+      "features": [
+        "smile_logit",
+        "cash_return",
+        "basis_change"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.45,
+      "up": 206,
+      "down": 159,
+      "up_correct": 116,
+      "down_correct": 85,
+      "harmonic_recall": 0.5484786115592145
+    },
+    "black_accuracy": {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.9,
+      "quantile": 0.55,
+      "up": 206,
+      "down": 159,
+      "up_correct": 98,
+      "down_correct": 89,
+      "harmonic_recall": 0.514329519990565
+    },
+    "black_context": {
+      "features": [
+        "black_signal",
+        "cash_basis",
+        "volume_imbalance",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.55,
+      "up": 206,
+      "down": 159,
+      "up_correct": 97,
+      "down_correct": 97,
+      "harmonic_recall": 0.5315068493150685
+    }
+  },
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "cash_return",
+      "basis_change"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      0.053209262254790564,
+      -0.12567242310869936,
+      0.0781476055228421
+    ],
+    "intercept": 0.00033424878325365956,
+    "prior": 0.5723577235772358,
+    "down_score_quantile": 0.45,
+    "cutoff": -0.009876948351
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      0.05394167425079087
+    ],
+    "intercept": -0.004073785269212596,
+    "prior": 0.5723577235772358,
+    "down_score_quantile": 0.55,
+    "cutoff": 0.01133812166
+  },
+  "black_context": {
+    "features": [
+      "black_signal",
+      "cash_basis",
+      "volume_imbalance",
+      "close_location",
+      "intraday",
+      "overnight"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      0.08160038688296051,
+      0.11943848654322317,
+      0.05066872673245694,
+      -0.18330712863380433,
+      -0.12477705294407954,
+      0.008423271124024292
+    ],
+    "intercept": 0.010616502927654554,
+    "prior": 0.5723577235772358,
+    "down_score_quantile": 0.55,
+    "cutoff": 0.018718686011
+  }
+}

@@ -13,6 +13,7 @@ import numpy as np
 from scripts import tx_direction as original, tx_direction_accuracy as accuracy
 from scripts import tx_direction_balanced as balanced, tx_direction_data as data
 from scripts import tx_direction_markets as markets, tx_direction_recall as recall
+from scripts import tx_direction_two_sided as two_sided
 
 
 INDEPENDENT_FOLDS = (
@@ -21,6 +22,7 @@ INDEPENDENT_FOLDS = (
     ("2008-07-01", "2008-09-30"), ("2008-10-01", "2008-12-31"),
 )
 ERAS = {**accuracy.ERAS, "independent": ("2006-01-01", "2008-12-31", "2009-01-01", "2011-12-31", INDEPENDENT_FOLDS)}
+TWO_SIDED_ERAS = {**ERAS, "followup": two_sided.FOLLOWUP}
 BASIS, WING, FLOW = "cash_basis", "wing_imbalance", "volume_imbalance"
 CONTEXT = ((), (BASIS,), (BASIS, WING), (BASIS, FLOW), (BASIS, WING, FLOW))
 RULES = ("v3_direction", "black_accuracy", "black_context")
@@ -35,19 +37,21 @@ def previous_rank(value, window):
     return rank
 
 
-def observations(folder, signals, last):
+def observations(folder, signals, last, *, cash_changes=False):
     features = [row for row in original.records(folder / "features.csv") if row["date"] <= last]
     additions = original.keyed(row for row in original.records(signals / "market_signals.csv") if row["date"] <= last)
     if set(original.keyed(features)) != set(additions):
         raise ValueError("Market signals must cover the same TX dates and contracts as the prepared features")
     ranks = balanced.ranked_features(features)
-    history = {key: deque(maxlen=20) for key in (BASIS, WING, FLOW)}
+    keys = (BASIS, WING, FLOW, "cash_return", "basis_change") if cash_changes else (BASIS, WING, FLOW)
+    history = {key: deque(maxlen=20) for key in keys}
+    previous = None
     output = {}
     for row in sorted(features, key=lambda r: r["date"]):
         day = row["date"]
         extra = additions[day, row["contract"]]
         daily_vol = 0.25 * math.exp(float(row["log_vol"])) / math.sqrt(252)
-        basis = None
+        basis = cash = None
         if extra["cash_close"]:
             cash = float(extra["cash_close"])
             if not math.isfinite(cash) or cash <= 0:
@@ -59,6 +63,10 @@ def observations(folder, signals, last):
             if value is not None and not -1 <= value <= 1:
                 raise ValueError(f"Invalid {key} at {day}")
             values[key] = value
+        if cash_changes:
+            future = float(row["close"])
+            values.update(two_sided.cash_moves(previous, cash, future, row["contract"], daily_vol))
+            previous = (cash, future, row["contract"]) if cash is not None else None
         for key, value in values.items():
             ranks[day][key] = previous_rank(value, history[key])
         output[day] = {**row, "ranks": ranks[day]}
@@ -70,8 +78,8 @@ def input_hashes(folder, signals):
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
-def sample(folder, signals, first, last):
-    ranked = observations(folder, signals, last)
+def sample(folder, signals, first, last, *, cash_changes=False):
+    ranked = observations(folder, signals, last, cash_changes=cash_changes)
     labels, counts = original.labeled(folder, first, last)
     return [{**r, "ranks": ranked[r["date"]]["ranks"]} for r in labels], counts
 
@@ -94,6 +102,12 @@ def fit(era, folder, signals):
     return profile
 
 
+def fit_two_sided(era, folder, signals):
+    window = TWO_SIDED_ERAS[era]
+    rows, counts = sample(folder, signals, window[0], window[1], cash_changes=True)
+    return two_sided.fit(era, window, rows, counts, input_hashes(folder, signals))
+
+
 def forecast(rows, profile, pooled=False):
     if "rise_recall" in profile:
         calls = recall.forecast(rows, profile, pooled)
@@ -102,17 +116,18 @@ def forecast(rows, profile, pooled=False):
         raise ValueError("The pooled recall cutoff requires a rise-recall profile")
     if not rows or any(row["date"] <= profile["training_end"] for row in rows):
         raise ValueError("Require at least one forecast origin strictly after training")
+    score = two_sided.scores if profile.get("objective") == "two_sided" else accuracy.decision_scores
     calls = {}
     for key in RULES:
         m = profile[key]
-        calls[key] = accuracy.decision_scores(rows, m) >= m["cutoff"]
+        calls[key] = score(rows, m) >= m["cutoff"]
     calls["always_up"] = np.ones(len(rows), dtype=bool)
     return calls
 
 
 def predict(folder, signals, day, profile, pooled=False):
     try:
-        row = observations(folder, signals, day)[day]
+        row = observations(folder, signals, day, cash_changes=profile.get("objective") == "two_sided")[day]
     except KeyError as exc:
         raise ValueError(f"No forecast origin on {day}") from exc
     calls = forecast([row], profile, pooled)
@@ -152,12 +167,23 @@ def check_published_control(era, ledger):
         raise ValueError(f"Origin, outcome or optimized Black 76 call differs from the published {era} ledger")
 
 
+def direction_ledger(rows, calls):
+    ledger = []
+    for i, row in enumerate(rows):
+        entry = {k: row[k] for k in ("date", "contract", "close", "next_date", "next_close", "up")}
+        entry.update({name + "_call": "up" if v[i] else "down" for name, v in calls.items()})
+        ledger.append(entry)
+    return ledger
+
+
 def write_recall_report(out, summary, ledger, prefix=""):
     data.dump_csv(out / f"{prefix}forecasts.csv", list(ledger[0]), ledger)
     data.dump_json(out / f"{prefix}summary.json", summary)
 
 
 def calibrate_recall(folder, signals, base, first, last, out):
+    if base.get("objective") == "two_sided":
+        raise ValueError("calibrate-recall takes an original accuracy profile")
     rows, counts = sample(folder, signals, first, last)
     hashes = input_hashes(folder, signals)
     fitted = recall.calibrate(base, rows, first, last, counts, hashes)
@@ -171,6 +197,18 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
     era = profile["era"]
     if (first is None) != (last is None) or (first is not None and first > last):
         raise ValueError("Supply an ordered evaluation start and end together")
+    if profile.get("objective") == "two_sided":
+        if first is None:
+            first, last = profile["test_start"], profile["test_end"]
+        if first <= profile["training_end"]:
+            raise ValueError("Two-sided evaluation must begin after training")
+        rows, counts = sample(folder, signals, first, last, cash_changes=True)
+        calls = forecast(rows, profile)
+        ledger = direction_ledger(rows, calls)
+        summary = {"era": era, "test_start": first, "test_end": last, "n": len(rows), "outcomes": counts,
+                   "input_sha256": input_hashes(folder, signals), **two_sided.summarize(ledger, calls)}
+        write_recall_report(out, summary, ledger)
+        return summary
     if first is None:
         first, last = ERAS[era][2:4]
     if "rise_recall" in profile:
@@ -184,11 +222,7 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
         raise ValueError("The published accuracy study has fixed evaluation dates")
     rows, counts = sample(folder, signals, first, last)
     calls = forecast(rows, profile)
-    ledger = []
-    for i, row in enumerate(rows):
-        entry = {k: row[k] for k in ("date", "contract", "close", "next_date", "next_close", "up")}
-        entry.update({name + "_call": "up" if v[i] else "down" for name, v in calls.items()})
-        ledger.append(entry)
+    ledger = direction_ledger(rows, calls)
     check_published_control(era, ledger)
     result = {"era": era, "test_start": first, "test_end": last, "n": len(ledger), "outcomes": counts,
               "input_sha256": input_hashes(folder, signals), **statistics(ledger)}
@@ -200,7 +234,7 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("signals", "fit", "calibrate-recall", "evaluate", "predict"):
+    for name in ("signals", "fit", "fit-both", "calibrate-recall", "evaluate", "predict"):
         sub = commands.add_parser(name)
         sub.add_argument("--data", type=Path, required=True)
         if name == "signals":
@@ -208,8 +242,9 @@ def main():
             sub.add_argument("--offline", action="store_true")
         else:
             sub.add_argument("--signals", type=Path, help="Directory with market_signals.csv (default: --data)")
-        if name == "fit":
-            sub.add_argument("--era", choices=ERAS, required=True)
+        if name in ("fit", "fit-both"):
+            choices = TWO_SIDED_ERAS if name == "fit-both" else ERAS
+            sub.add_argument("--era", choices=choices, required=True)
         elif name in ("calibrate-recall", "evaluate", "predict"):
             sub.add_argument("--profile", type=Path, required=True)
         if name in ("calibrate-recall", "evaluate"):
@@ -236,8 +271,9 @@ def main():
         stage.mkdir()
         if args.command == "signals":
             markets.build_signals(args.data, args.cache, stage, args.offline)
-        elif args.command == "fit":
-            data.dump_json(stage / "profile.json", fit(args.era, args.data, signals))
+        elif args.command in ("fit", "fit-both"):
+            fit_model = fit_two_sided if args.command == "fit-both" else fit
+            data.dump_json(stage / "profile.json", fit_model(args.era, args.data, signals))
         elif args.command == "calibrate-recall":
             calibrate_recall(args.data, signals, profile, args.start.isoformat(), args.end.isoformat(), stage)
         else:

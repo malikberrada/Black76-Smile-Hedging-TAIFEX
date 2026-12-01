@@ -1,0 +1,139 @@
+{
+  "era": "confirmation",
+  "objective": "two_sided",
+  "training_start": "2012-01-01",
+  "training_end": "2014-12-31",
+  "latest_training_outcome": "2014-12-31",
+  "n_train": 740,
+  "training_counts": {
+    "down": 330,
+    "flat": 3,
+    "pending_or_beyond_end": 1,
+    "up": 410
+  },
+  "input_sha256": {
+    "features.csv": "94ffd4bb89931863ef1125c70a6620e69cc8a05e404bc837e36bdb174b9b1710",
+    "outcomes.csv": "8771435bae5be94a0d0ddf5652f071db57a304e2de49acf25b6fcddb13477139",
+    "market_signals.csv": "153e89fb45c0f1fbf5cbf4d2e881be295e2ce93d4625d613bde3315d4e205d19"
+  },
+  "test_start": "2015-01-01",
+  "test_end": "2017-06-30",
+  "folds": [
+    [
+      "2013-07-01",
+      "2013-09-30"
+    ],
+    [
+      "2013-10-01",
+      "2013-12-31"
+    ],
+    [
+      "2014-01-01",
+      "2014-03-31"
+    ],
+    [
+      "2014-04-01",
+      "2014-06-30"
+    ],
+    [
+      "2014-07-01",
+      "2014-09-30"
+    ],
+    [
+      "2014-10-01",
+      "2014-12-31"
+    ]
+  ],
+  "validation": {
+    "v3_direction": {
+      "features": [
+        "smile_logit",
+        "cash_basis",
+        "wing_imbalance"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.45,
+      "up": 213,
+      "down": 156,
+      "up_correct": 113,
+      "down_correct": 84,
+      "harmonic_recall": 0.5344594594594595
+    },
+    "black_accuracy": {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.9,
+      "quantile": 0.6,
+      "up": 213,
+      "down": 156,
+      "up_correct": 105,
+      "down_correct": 82,
+      "harmonic_recall": 0.5087750398865449
+    },
+    "black_context": {
+      "features": [
+        "black_signal",
+        "cash_return",
+        "basis_change",
+        "cash_basis"
+      ],
+      "shrinkage": 0.5,
+      "quantile": 0.55,
+      "up": 213,
+      "down": 156,
+      "up_correct": 104,
+      "down_correct": 91,
+      "harmonic_recall": 0.5315808689302666
+    }
+  },
+  "v3_direction": {
+    "features": [
+      "smile_logit",
+      "cash_basis",
+      "wing_imbalance"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      0.04217994925211042,
+      0.13190766781927094,
+      -0.275344193013965
+    ],
+    "intercept": -0.003910823506789388,
+    "prior": 0.5540540540540541,
+    "down_score_quantile": 0.45,
+    "cutoff": -0.0139530198
+  },
+  "black_accuracy": {
+    "features": [
+      "black_signal"
+    ],
+    "shrinkage": 0.9,
+    "weights": [
+      -0.2234517292378879
+    ],
+    "intercept": 0.01607681001962019,
+    "prior": 0.5540540540540541,
+    "down_score_quantile": 0.6,
+    "cutoff": 0.03735792709
+  },
+  "black_context": {
+    "features": [
+      "black_signal",
+      "cash_return",
+      "basis_change",
+      "cash_basis"
+    ],
+    "shrinkage": 0.5,
+    "weights": [
+      -0.21106938421393434,
+      -0.12346226565832472,
+      -0.021468278048928226,
+      0.1320532710972745
+    ],
+    "intercept": 0.019245083786475697,
+    "prior": 0.5540540540540541,
+    "down_score_quantile": 0.55,
+    "cutoff": 0.019245083786
+  }
+}
