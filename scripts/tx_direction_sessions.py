@@ -159,7 +159,7 @@ def training_panels(panels, inputs):
     return [rows[d] for d in dates], labels, {k:np.stack([v[d] for d in dates]) for k,v in matrix.items()}
 
 
-def validation(rows, labels, matrix):
+def validation(rows, labels, matrix, *, full_sessions=False):
     dates = np.array([r["date"] for r in rows])
     outcome_dates = np.array([labels[d]["next_date"] if d in labels else "9999" for d in dates])
     y = np.array([bool(labels[d]["up"]) if d in labels else False for d in dates])
@@ -169,13 +169,14 @@ def validation(rows, labels, matrix):
         valid = (dates>=first)&(outcome_dates<=last)
         window = (dates>=first)&(dates<=last)
         train = [{**rows[i], "up":int(y[i])} for i in np.flatnonzero(past)]
-        target = [rows[i] for i in np.flatnonzero(valid)]
+        issued = window if full_sessions else valid
+        target = [rows[i] for i in np.flatnonzero(issued)]
         controls = benchmark(train,target)
         ranks = {}
         # Warm up score ranks on the 63 preceding origin observations for every validation period.
         start = max(0, np.flatnonzero(window)[0]-63)
         last_index = np.flatnonzero(window)[-1]+1
-        indices = np.flatnonzero(valid)-start
+        indices = np.flatnonzero(issued)-start
         for signal, x in matrix.items():
             columns = []
             for spec in SPECS:
@@ -185,7 +186,7 @@ def validation(rows, labels, matrix):
                 s = ensemble_score(x[start:last_index],rules)
                 columns.append(score_percentile(s,knots)[indices])
             ranks[signal] = np.column_stack(columns)
-        blocks.append((y[valid],controls,ranks))
+        blocks.append((y[issued],controls,ranks,valid[issued]) if full_sessions else (y[valid],controls,ranks))
     return blocks
 
 
