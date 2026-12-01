@@ -12,7 +12,7 @@ import numpy as np
 
 from scripts import tx_direction as original, tx_direction_accuracy as accuracy
 from scripts import tx_direction_balanced as balanced, tx_direction_data as data
-from scripts import tx_direction_markets as markets
+from scripts import tx_direction_markets as markets, tx_direction_recall as recall
 
 
 INDEPENDENT_FOLDS = (
@@ -94,7 +94,12 @@ def fit(era, folder, signals):
     return profile
 
 
-def forecast(rows, profile):
+def forecast(rows, profile, pooled=False):
+    if "rise_recall" in profile:
+        calls = recall.forecast(rows, profile, pooled)
+        return {**calls, "always_up": np.ones(len(rows), dtype=bool)}
+    if pooled:
+        raise ValueError("The pooled recall cutoff requires a rise-recall profile")
     if not rows or any(row["date"] <= profile["training_end"] for row in rows):
         raise ValueError("Require at least one forecast origin strictly after training")
     calls = {}
@@ -105,12 +110,12 @@ def forecast(rows, profile):
     return calls
 
 
-def predict(folder, signals, day, profile):
+def predict(folder, signals, day, profile, pooled=False):
     try:
         row = observations(folder, signals, day)[day]
     except KeyError as exc:
         raise ValueError(f"No forecast origin on {day}") from exc
-    calls = forecast([row], profile)
+    calls = forecast([row], profile, pooled)
     return {"date": day, "contract": row["contract"],
             **{rule + "_call": "up" if calls[rule][0] else "down" for rule in RULES}}
 
@@ -147,9 +152,36 @@ def check_published_control(era, ledger):
         raise ValueError(f"Origin, outcome or optimized Black 76 call differs from the published {era} ledger")
 
 
-def evaluate(folder, signals, profile, out):
+def write_recall_report(out, summary, ledger, prefix=""):
+    data.dump_csv(out / f"{prefix}forecasts.csv", list(ledger[0]), ledger)
+    data.dump_json(out / f"{prefix}summary.json", summary)
+
+
+def calibrate_recall(folder, signals, base, first, last, out):
+    rows, counts = sample(folder, signals, first, last)
+    hashes = input_hashes(folder, signals)
+    fitted = recall.calibrate(base, rows, first, last, counts, hashes)
+    summary, ledger = recall.report(rows, fitted, first, last, counts, hashes, calibration=True)
+    data.dump_json(out / "profile.json", fitted)
+    write_recall_report(out, summary, ledger, "calibration_")
+    return fitted
+
+
+def evaluate(folder, signals, profile, out, first=None, last=None):
     era = profile["era"]
-    first, last = ERAS[era][2:4]
+    if (first is None) != (last is None) or (first is not None and first > last):
+        raise ValueError("Supply an ordered evaluation start and end together")
+    if first is None:
+        first, last = ERAS[era][2:4]
+    if "rise_recall" in profile:
+        if first <= max(profile["training_end"], profile["rise_recall"]["end"]):
+            raise ValueError("The evaluation period must begin after the fit and recall calibration")
+        rows, counts = sample(folder, signals, first, last)
+        summary, ledger = recall.report(rows, profile, first, last, counts, input_hashes(folder, signals))
+        write_recall_report(out, summary, ledger)
+        return summary
+    if (first, last) != ERAS[era][2:4]:
+        raise ValueError("The published accuracy study has fixed evaluation dates")
     rows, counts = sample(folder, signals, first, last)
     calls = forecast(rows, profile)
     ledger = []
@@ -168,7 +200,7 @@ def evaluate(folder, signals, profile, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("signals", "fit", "evaluate", "predict"):
+    for name in ("signals", "fit", "calibrate-recall", "evaluate", "predict"):
         sub = commands.add_parser(name)
         sub.add_argument("--data", type=Path, required=True)
         if name == "signals":
@@ -178,18 +210,22 @@ def main():
             sub.add_argument("--signals", type=Path, help="Directory with market_signals.csv (default: --data)")
         if name == "fit":
             sub.add_argument("--era", choices=ERAS, required=True)
-        elif name in ("evaluate", "predict"):
+        elif name in ("calibrate-recall", "evaluate", "predict"):
             sub.add_argument("--profile", type=Path, required=True)
+        if name in ("calibrate-recall", "evaluate"):
+            sub.add_argument("--start", type=date.fromisoformat, required=name == "calibrate-recall")
+            sub.add_argument("--end", type=date.fromisoformat, required=name == "calibrate-recall")
         if name == "predict":
             sub.add_argument("--as-of", type=date.fromisoformat, required=True)
+            sub.add_argument("--pooled", action="store_true", help="Use one recall cutoff across market conditions")
         else:
             sub.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     signals = getattr(args, "signals", None) or args.data
-    if args.command in ("predict", "evaluate"):
+    if args.command in ("calibrate-recall", "predict", "evaluate"):
         profile = json.loads(args.profile.read_bytes())
     if args.command == "predict":
-        print(json.dumps(predict(args.data, signals, args.as_of.isoformat(), profile), indent=2))
+        print(json.dumps(predict(args.data, signals, args.as_of.isoformat(), profile, args.pooled), indent=2))
         return
     dest = args.out.resolve()
     if dest.exists():
@@ -202,8 +238,11 @@ def main():
             markets.build_signals(args.data, args.cache, stage, args.offline)
         elif args.command == "fit":
             data.dump_json(stage / "profile.json", fit(args.era, args.data, signals))
+        elif args.command == "calibrate-recall":
+            calibrate_recall(args.data, signals, profile, args.start.isoformat(), args.end.isoformat(), stage)
         else:
-            result = evaluate(args.data, signals, profile, stage)
+            result = evaluate(args.data, signals, profile, stage, args.start.isoformat() if args.start else None,
+                              args.end.isoformat() if args.end else None)
             print(json.dumps({k: v["correct"] for k, v in result["metrics"].items()}))
         stage.rename(dest)
 

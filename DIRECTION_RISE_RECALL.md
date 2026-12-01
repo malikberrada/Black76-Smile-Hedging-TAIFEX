@@ -1,0 +1,15 @@
+# Recovering rises missed by the TX futures direction model
+
+The published V3 accuracy profile trained through 2008 missed 151 of the 417 rises in 2009–2011. It called 266 rises and 135 declines correctly. This study gives priority to recognizing every calibration rise while keeping as many correct down calls as possible. Each forecast targets the next regular-session last trade of the same TX delivery month. [Original forecast ledger](reference/tx_direction_optimized/independent_forecasts.csv)
+
+## Calibration and chronological checks
+
+Keep the three published accuracy scores and their original weights. A stricter bearish signal can change an original down call to up. Every original up call stays up. The inputs are the origin session's existing ranked indicators. The candidate partitions use no split, one split or two splits from four indicators in this fixed order: flat volatility, cash-futures basis, relative wing premiums, and call/put volume imbalance. Each split is at rank zero. A nonnegative rank enters the upper group. This gives eleven candidates with up to four groups each.
+
+For a single pooled cutoff, take the lowest model score observed on a calibration rise. Keep a down call only when the original model calls down and the score is strictly below the cutoff. Scores entering this threshold are rounded to twelve decimals and a tie gives an up call. Each candidate partition uses this same rule within each group with at least twenty calibration rises. Groups with fewer rises use the pooled cutoff. Select the candidate retaining the most actual declines subject to zero missed calibration rises. Ties favor fewer splits, then the predefined indicator order. Both Black controls receive the identical cutoff and partition search. The single-cutoff version is also reported for each score. The original Black rules and always up serve as fixed references.
+
+1. Fit the cutoffs using January 2006 through December 2008 only. Report the selected and pooled rules on January 2009 through December 2011, including missed rises recovered, original correct declines retained and lost, and total hits.
+2. Recalibrate the same procedure on January 2009 through December 2011, the period identified in the request. Count the original 151 misses individually. Results on these dates describe the calibration fit.
+3. Apply the through-2011 profile, with the 2008 directional scores and the 2011 cutoffs fixed, on January 2012 through December 2014. Start the input series in October 2011 for rolling-feature warm-up. The later years have previously been used for a different V3 profile. They are chronologically separate from the fitting and selection of this particular rule. Report the result regardless of sign.
+
+Only the calibration command scores the original estimation window as a fit. The normal prediction and evaluation entry points for a recall profile require forecast origins strictly after both base fitting and cutoff calibration. No date list, realized next-session value or outcome flag enters the decision. Recovered rises minus lost correct declines is the change in ordinary correct calls.
