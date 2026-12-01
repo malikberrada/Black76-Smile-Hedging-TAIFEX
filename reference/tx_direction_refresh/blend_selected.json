@@ -1,0 +1,180 @@
+{
+  "era": "additional",
+  "training_start": "2017-07-03",
+  "training_end": "2022-10-31",
+  "latest_training_outcome": "2022-10-31",
+  "n_train": 1300,
+  "test_start": "2024-11-01",
+  "test_end": "2026-11-30",
+  "black_controls": {
+    "black_accuracy": {
+      "features": [
+        "black_signal"
+      ],
+      "shrinkage": 0.9,
+      "weights": [
+        0.05394167425079087
+      ],
+      "intercept": -0.004073785269212596,
+      "prior": 0.5723577235772358,
+      "down_score_quantile": 0.55,
+      "cutoff": 0.01133812166
+    },
+    "black_context": {
+      "features": [
+        "black_signal",
+        "cash_basis",
+        "volume_imbalance",
+        "close_location",
+        "intraday",
+        "overnight"
+      ],
+      "shrinkage": 0.5,
+      "weights": [
+        0.08160038688296051,
+        0.11943848654322317,
+        0.05066872673245694,
+        -0.18330712863380433,
+        -0.12477705294407954,
+        0.008423271124024292
+      ],
+      "intercept": 0.010616502927654554,
+      "prior": 0.5723577235772358,
+      "down_score_quantile": 0.55,
+      "cutoff": 0.018718686011
+    }
+  },
+  "objective": "refresh_blend",
+  "selection_end": "2024-10-30",
+  "selection": "additional_window",
+  "legs": {
+    "anchor": {
+      "group": "price_reversal",
+      "window": 1260,
+      "penalty": 1.0,
+      "weights": [
+        0.013220163725022807,
+        -0.057944907755655216,
+        0.02942422547047805,
+        0.0,
+        0.0053597432743916285,
+        -0.010085540488743022,
+        0.02587746646758196,
+        -0.034960159542250485,
+        0.0209902806749669,
+        -0.0014240986080316838,
+        -0.0006183535576505681,
+        0.016948600545806353,
+        0.02882577918595463,
+        -0.10267458383877959
+      ],
+      "features": [
+        "option_rank",
+        "option_change",
+        "option_level",
+        "option_excess",
+        "move",
+        "intraday",
+        "overnight",
+        "close_location",
+        "momentum_5",
+        "momentum_20",
+        "cash_move",
+        "cash_basis",
+        "relative",
+        "recent_price"
+      ],
+      "quantile": 0.55,
+      "cutoff": 0.001559319069787289,
+      "scale": 0.03744677620049039
+    },
+    "smile": {
+      "group": "price_reversal",
+      "window": 252,
+      "penalty": 1.0,
+      "weights": [
+        0.05725040240664903,
+        0.052701743434410225,
+        -0.024773272186381323,
+        -0.02718185342079892,
+        0.011837088440411094,
+        -0.020212394954983885,
+        0.0620305151739213,
+        -0.034067104868758954,
+        0.008541185936066856,
+        -0.012705599916124712,
+        0.0014135884776073672,
+        0.030664222156468007,
+        -0.13052814372223842,
+        -0.5944167591108107
+      ],
+      "features": [
+        "option_rank",
+        "option_change",
+        "option_level",
+        "option_excess",
+        "move",
+        "intraday",
+        "overnight",
+        "close_location",
+        "momentum_5",
+        "momentum_20",
+        "cash_move",
+        "cash_basis",
+        "relative",
+        "recent_price"
+      ],
+      "quantile": 0.6,
+      "cutoff": -0.019898242724959166,
+      "scale": 0.07642782508008017
+    },
+    "flat": {
+      "group": "price_reversal",
+      "window": 1260,
+      "penalty": 0.15,
+      "weights": [
+        0.026416474987074164,
+        -0.12376396073330997,
+        0.07257686529909362,
+        0.0,
+        0.026238236490649616,
+        0.01457567624306291,
+        0.04975241086622113,
+        -0.0793048208848494,
+        0.036282346453036574,
+        -0.010508546556292526,
+        -0.021120119086386044,
+        0.027113198222658112,
+        0.04541179328089471,
+        -0.17759336934686346
+      ],
+      "features": [
+        "option_rank",
+        "option_change",
+        "option_level",
+        "option_excess",
+        "move",
+        "intraday",
+        "overnight",
+        "close_location",
+        "momentum_5",
+        "momentum_20",
+        "cash_move",
+        "cash_basis",
+        "relative",
+        "recent_price"
+      ],
+      "quantile": 0.55,
+      "cutoff": 0.0008694399204798876,
+      "scale": 0.06374630176677387
+    }
+  },
+  "v3_direction": {
+    "weight": 0.125,
+    "cutoff": -0.06825029247101101
+  },
+  "black_matched": {
+    "weight": 0.0,
+    "cutoff": 0.0037917551457894647
+  }
+}

@@ -156,7 +156,7 @@ def freeze(x, y, choice):
 def fit(rows, published):
     y = actual(rows)
     start, end = FOLDS[0][0], FOLDS[-1][1]
-    if published["training_end"] >= start or rows[-1]["next_date"] > end:
+    if published["training_end"] >= start or max(r["next_date"] for r in rows) > end:
         raise ValueError("Calibration dates exceed the historical deployment cutoff")
     control = black_calls(rows, published)
     profile = dict(objective="refresh", era="additional", training_start=rows[0]["date"], training_end=end,
@@ -193,7 +193,8 @@ def fitted_calls(rows, profile):
 def forecast(rows, profile):
     if not rows or min(r["date"] for r in rows) <= max(profile["training_end"], profile["selection_end"]):
         raise ValueError("Forecasts must follow both coefficient fitting and model selection")
-    return {**fitted_calls(rows, profile), **black_calls(rows, profile["black_controls"]),
+    calls = blend_calls(rows, profile) if profile["objective"] == "refresh_blend" else fitted_calls(rows, profile)
+    return {**calls, **black_calls(rows, profile["black_controls"]),
             "always_up": np.ones(len(rows), dtype=bool)}
 
 
@@ -243,3 +244,227 @@ def evaluate_selection(training, target, base, validation):
                 pieces.append(evidence(grid[inside[test]], realized[inside], {k: v[inside] for k,v in controls.items()}))
         quarterly[key] = calls
     return chosen, retrospective, quarterly, history
+
+
+# Incremental smile corrections are in units of one standard deviation of the anchor score.
+# The zero correction is the exact flat-Black ablation.
+SMILE_TERMS = {
+    "level": ("option_level", "option_excess"),
+    "changes": ("option_rank", "option_change", "option_level", "option_excess", "option_mean"),
+    "conditional": ("option_rank", "option_change", "option_level", "option_excess", "option_mean",
+                    "signal_basis", "signal_flow", "signal_wing", "signal_move", "signal_vol", "abs_signal"),
+}
+OVERLAYS = tuple(product(SMILE_TERMS, (.125, .25, .5, 1.), (.5, 1.)))  # group, correction size, gate width
+
+
+def correction_fit(xb, xs, y, available, anchor, terms):
+    """Learn the smile's contribution to the residual after conditioning on the flat score."""
+    w = np.asarray(anchor["weights"])
+    n = min(len(y), anchor["window"])
+    cols = COLUMNS[anchor["group"]]
+    scores = xb[-n:, cols] @ w
+    sd = max(float(scores.std()), 1e-8)
+    z = (scores - anchor["cutoff"]) / sd
+    ids = [FEATURES.index(k) for k in SMILE_TERMS[terms]]
+    delta = (xs[-n:, ids] - xb[-n:, ids])[available[-n:]]
+    target = y[-n:][available[-n:]]
+    z = z[available[-n:]]
+    if min(int(target.sum()), int((~target).sum())) < 2:
+        raise ValueError("The smile correction needs quotes in both training classes")
+    weight = np.where(target, .5/target.sum(), .5/(~target).sum())
+    center = weight @ delta
+    std = np.maximum(np.sqrt(weight @ (delta-center)**2), .05)
+    a = (delta - center) / std
+    residual = 2*target.astype(float)-1 - np.tanh(.5*z)
+    cov = a.T @ (weight[:, None]*a)
+    coef = np.linalg.solve(cov + np.eye(len(ids)), a.T @ (weight*residual)) / std
+    unit = max(float(np.sqrt(weight @ ((delta-center)@coef)**2)), 1e-8)
+    return dict(terms=terms, anchor_sd=sd, center=center.tolist(), weights=(coef/unit).tolist())
+
+
+def correction_scores(xb, xs, available, anchor, rule):
+    z = (xb[:, COLUMNS[anchor["group"]]] @ anchor["weights"] - anchor["cutoff"]) / rule["anchor_sd"]
+    ids = [FEATURES.index(k) for k in SMILE_TERMS[rule["terms"]]]
+    h = ((xs[:, ids]-xb[:, ids]) - rule["center"]) @ rule["weights"]
+    return z, np.where(available, np.clip(h, -2., 2.), 0.)
+
+
+def correction_grid(train, future, y, anchor):
+    xb, xs, available = train
+    scores, fitted = [], {}
+    flat = future[0][:, COLUMNS[anchor["group"]]] @ anchor["weights"] >= anchor["cutoff"]
+    scores.append(flat)
+    for terms in SMILE_TERMS:
+        rule = correction_fit(xb, xs, y, available, anchor, terms)
+        fitted[terms] = rule
+        z, h = correction_scores(*future, anchor, rule)
+        for _, size, width in (item for item in OVERLAYS if item[0] == terms):
+            scores.append(z + size*np.exp(-.5*(z/width)**2)*h >= 0)
+    return np.stack(scores, axis=1), fitted
+
+
+def surfaces(rows):
+    return matrix(rows, "black"), matrix(rows, "smile"), np.array([r["vol_source"]=="option_slice" for r in rows])
+
+
+def pick_correction(block):
+    u = (block["hits_up"] - max(block["black_up"])) / block["n_up"]
+    d = (block["hits_down"] - max(block["black_down"])) / block["n_down"]
+    return max(range(len(u)), key=lambda i: (min(u[i],d[i]), u[i]+d[i], block["hits_up"][i]+block["hits_down"][i], -i))
+
+
+def overlay_study(training, target, before, selected):
+    """Select an overlay by pre-2022 folds and, separately, on the requested 479 outcomes."""
+    y, actual_target = actual(training), actual(target)
+    if max(r["next_date"] for r in training) > before["training_end"] or min(r["date"] for r in target) <= before["selection_end"]:
+        raise ValueError("Calibration overlaps deployment")
+    train, forward = surfaces(training), surfaces(target)
+    controls = black_calls(training, before["black_controls"])
+    target_controls = black_calls(target, before["black_controls"])
+    spec = before["black_matched"]
+    i = SPECS.index((spec["group"], spec["window"], spec["penalty"]))
+    j = QUANTILES.index(spec["quantile"])
+    pieces = []
+    for first, last in FOLDS:
+        past = np.array([r["next_date"] < first for r in training])
+        test = np.array([first <= r["date"] and r["next_date"] <= last for r in training])
+        anchor = freeze(train[0][past], y[past], (i,j))
+        grid, _ = correction_grid(tuple(x[past] for x in train), tuple(x[test] for x in train), y[past], anchor)
+        pieces.append(evidence(grid, y[test], {k: v[test] for k, v in controls.items()}))
+    primary_grid, primary_fits = correction_grid(train, forward, y, spec)
+    retro_grid, retro_fits = correction_grid(train, forward, y, selected["black_matched"])
+    historic = evidence(retro_grid, actual_target, target_controls)
+    profiles, calls = {}, {}
+    for name, profile, index, grid, fits in (
+            ("before", before, pick_correction(combine(pieces)), primary_grid, primary_fits),
+            ("selected", selected, pick_correction(historic), retro_grid, retro_fits)):
+        if index:
+            terms, size, width = OVERLAYS[index-1]
+            correction = {**fits[terms], "size":size, "width":width}
+        else:
+            correction = None
+        profiles[name] = {**profile, "objective":"smile_correction", "correction":correction}
+        calls[name] = grid[:, index]
+    return profiles, calls
+
+
+def overlay_calls(rows, profile):
+    xb, xs, available = surfaces(rows)
+    anchor, rule = profile["black_matched"], profile["correction"]
+    flat = xb[:, COLUMNS[anchor["group"]]] @ anchor["weights"] >= anchor["cutoff"]
+    if rule is None:
+        return flat, flat
+    z, h = correction_scores(xb, xs, available, anchor, rule)
+    return z + rule["size"]*np.exp(-.5*(z/rule["width"])**2)*h >= 0, flat
+
+
+MIX = (0., .125, .25, .5, .75, 1.)
+
+
+def ordered_choice(block, excluded=None):
+    """Choose the best score with a different set of coefficients from the anchor."""
+    if excluded is None:
+        return select(block)
+    allowed = np.array([s != excluded for s in SPECS])
+    copy = dict(block)
+    for k in ("hits_up", "hits_down"):
+        copy[k] = block[k].copy()
+        copy[k][~allowed] = -max(block["n_up"], block["n_down"])*4
+    return select(copy)
+
+
+def calibrated_margin(x, model):
+    return (x[:, COLUMNS[model["group"]]] @ model["weights"] - model["cutoff"]) / model["scale"]
+
+
+def standardized_score(x, y, choice):
+    model = freeze(x, y, choice)
+    values = x[-model["window"]:, COLUMNS[model["group"]]] @ model["weights"]
+    model["scale"] = max(float(values.std()), 1e-8)
+    return model
+
+
+def mix_cut(z, y, controls):
+    """Rank all distinct interior cuts; use the midpoint between adjacent score values."""
+    ids = np.argsort(z, kind="stable")
+    a, b = z[ids], y[ids].astype(int)
+    changes = np.flatnonzero(np.diff(a)>1.e-12)
+    if not len(changes):
+        raise ValueError("Need distinct calibration scores")
+    end = np.cumsum(b)[changes]
+    up, down = b.sum()-end, changes+1-end
+    cu = max(int(h[y].sum()) for h in controls.values())
+    cd = max(int((~h[~y]).sum()) for h in controls.values())
+    u, d = (up-cu)/int(b.sum()), (down-cd)/(len(b)-int(b.sum()))
+    cuts = (a[changes]+a[changes+1])/2
+    i = max(range(len(changes)), key=lambda j: (min(u[j],d[j]), u[j]+d[j], up[j]+down[j], -abs(cuts[j])))
+    return (min(u[i],d[i]), u[i]+d[i], int(up[i]+down[i])), float(cuts[i])
+
+
+def select_mix(a, companion, y, controls):
+    choices = []
+    for weight in MIX:
+        scores = (1-weight)*a+weight*companion
+        quality, cut = mix_cut(scores, y, controls)
+        choices.append(((*quality, -abs(cut), -weight), dict(weight=weight, cutoff=cut)))
+    return max(choices, key=lambda v:v[0])[1]
+
+
+def blend_profile(training, before, blocks, selection=None):
+    """Use historical folds or an explicitly declared, already observed calibration window."""
+    historical = selection is not None
+    y = actual(training)
+    if historical and min(r["date"] for r in selection) <= before["training_end"]:
+        raise ValueError("Retrospective selection must follow training")
+    xb, xs = matrix(training,"black"), matrix(training,"smile")
+    if historical:
+        y_select = actual(selection)
+        control = black_calls(selection, before["black_controls"])
+        xtb, xts = matrix(selection,"black"), matrix(selection,"smile")
+        block = {key:evidence(candidates(x,y,xt), y_select, control)
+                 for key,x,xt in zip(KEYS,(xs,xb),(xts,xtb),strict=True)}
+    else:
+        block = blocks
+        xtb = xts = None
+    anchor_choice = select(block["black_matched"])
+    smile_choice = select(block["v3_direction"])
+    flat_choice = ordered_choice(block["black_matched"], SPECS[anchor_choice[0]])
+    legs = (("anchor",xb,xtb,anchor_choice), ("smile",xs,xts,smile_choice), ("flat",xb,xtb,flat_choice))
+    fitted = {k:standardized_score(x,y,pick) for k,x,_,pick in legs}
+    if historical:
+        margins = {k:calibrated_margin(xt,fitted[k]) for k,_,xt,_ in legs}
+        truth, controls = y_select, control
+    else:
+        chunks, true_chunks = {name:[] for name in fitted}, []
+        ctrls = {k:[] for k in joint.BLACK}
+        training_controls = black_calls(training, before["black_controls"])
+        for first,last in FOLDS:
+            past = np.array([r["next_date"]<first for r in training])
+            test = np.array([first<=r["date"] and r["next_date"]<=last for r in training])
+            true_chunks.append(y[test])
+            for k,h in training_controls.items():
+                ctrls[k].append(h[test])
+            for k,x,_,pick in legs:
+                current = standardized_score(x[past],y[past],pick)
+                chunks[k].append(calibrated_margin(x[test],current))
+        truth, controls = np.concatenate(true_chunks), {k:np.concatenate(v) for k,v in ctrls.items()}
+        margins = {k:np.concatenate(v) for k,v in chunks.items()}
+    profile = {k:before[k] for k in ("era","training_start","training_end","latest_training_outcome","n_train","test_start","test_end","black_controls")}
+    profile.update(objective="refresh_blend", selection_end=max(r["next_date"] for r in selection) if historical else before["training_end"],
+                   selection="additional_window" if historical else "prior_folds", legs=fitted,
+                   v3_direction=select_mix(margins["anchor"],margins["smile"],truth,controls),
+                   black_matched=select_mix(margins["anchor"],margins["flat"],truth,controls))
+    if historical:
+        profile.update(test_start="2024-11-01", test_end="2026-11-30")
+    return profile
+
+
+def blend_calls(rows, profile):
+    xb, xs = matrix(rows,"black"), matrix(rows,"smile")
+    anchor = calibrated_margin(xb,profile["legs"]["anchor"])
+    calls = {"flat_anchor":anchor>=0.}
+    for key,x,leg in (("v3_direction",xs,"smile"), ("black_matched",xb,"flat")):
+        margin = calibrated_margin(x,profile["legs"][leg])
+        rule = profile[key]
+        calls[key] = (1-rule["weight"])*anchor+rule["weight"]*margin >= rule["cutoff"]
+    return calls
