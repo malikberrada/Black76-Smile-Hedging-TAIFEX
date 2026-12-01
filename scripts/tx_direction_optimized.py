@@ -14,7 +14,7 @@ from scripts import tx_direction as original, tx_direction_accuracy as accuracy
 from scripts import tx_direction_balanced as balanced, tx_direction_data as data
 from scripts import tx_direction_markets as markets, tx_direction_recall as recall
 from scripts import tx_direction_two_sided as two_sided, tx_direction_joint as joint
-from scripts import tx_direction_snapshots as snapshots
+from scripts import tx_direction_snapshots as snapshots, tx_direction_refresh as refresh
 
 
 INDEPENDENT_FOLDS = (
@@ -142,6 +142,29 @@ def fit_joint(folder, signals, published, earlier=None):
     return joint.fit(rows, counts, input_hashes(folder, signals), published, earlier)
 
 
+def refresh_training(early):
+    windows = (("train", "2017-07-01", "2019-12-31"), ("test", "2020-01-01", "2022-10-31"))
+    rows = []
+    for split, first, last in windows:
+        folder = early / split
+        settled, _ = sample(folder, folder, first, last, joint_features=True)
+        rows.extend(settled)
+    published = json.loads((data.ROOT / "reference" / "tx_direction_two_sided" / "early_profile.json").read_bytes())
+    before, blocks = refresh.fit(rows, published)
+    return rows, before, blocks
+
+
+def fit_refresh(early, selection_data=None):
+    rows, before, blocks = refresh_training(early)
+    selected = None
+    if selection_data is not None:
+        with TemporaryDirectory() as tmp:
+            prepared = Path(tmp)
+            snapshots.join_followup_inputs(early / "test", selection_data, prepared, "2022-08-01", "2022-11-01")
+            selected, _ = sample(prepared, prepared, "2022-11-01", "2024-10-31", joint_features=True)
+    return refresh.blend_profile(rows, before, blocks, selected)
+
+
 def fit_confirmation(folder, signals, base, direction):
     rows, counts = sample(folder, signals, direction["training_start"], direction["training_end"], cash_changes=True)
     return two_sided.confirm_profile(base, direction, rows, counts, input_hashes(folder, signals))
@@ -155,6 +178,8 @@ def forecast(rows, profile, pooled=False):
         raise ValueError("The pooled recall cutoff requires a rise-recall profile")
     if not rows or any(row["date"] <= profile["training_end"] for row in rows):
         raise ValueError("Require at least one forecast origin strictly after training")
+    if profile.get("objective") in ("refresh", "refresh_blend"):
+        return refresh.forecast(rows, profile)
     if profile.get("objective") == "joint":
         return joint.forecast(rows, profile)
     if profile.get("objective") == "confirm_down":
@@ -172,11 +197,13 @@ def forecast(rows, profile, pooled=False):
 def predict(folder, signals, day, profile, pooled=False):
     try:
         row = observations(folder, signals, day, cash_changes=profile.get("objective") in ("two_sided", "confirm_down"),
-                           joint_features=profile.get("objective") == "joint")[day]
+                           joint_features=profile.get("objective") in ("joint", "refresh", "refresh_blend"))[day]
     except KeyError as exc:
         raise ValueError(f"No forecast origin on {day}") from exc
     calls = forecast([row], profile, pooled)
     rules = (*RULES, "v3_preserve", "black_joint", "black_joint_preserve", "original_v3") if profile.get("objective") == "joint" else RULES
+    if profile.get("objective") in ("refresh", "refresh_blend"):
+        rules = tuple(k for k in calls if k != "always_up")
     return {"date": day, "contract": row["contract"],
             **{rule + "_call": "up" if calls[rule][0] else "down" for rule in rules}}
 
@@ -228,7 +255,7 @@ def write_recall_report(out, summary, ledger, prefix=""):
 
 
 def calibrate_recall(folder, signals, base, first, last, out):
-    if base.get("objective") in ("two_sided", "confirm_down", "joint"):
+    if base.get("objective") in ("two_sided", "confirm_down", "joint", "refresh", "refresh_blend"):
         raise ValueError("calibrate-recall takes an original accuracy profile")
     rows, counts = sample(folder, signals, first, last)
     hashes = input_hashes(folder, signals)
@@ -243,12 +270,12 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
     era = profile["era"]
     if (first is None) != (last is None) or (first is not None and first > last):
         raise ValueError("Supply an ordered evaluation start and end together")
-    if profile.get("objective") in ("two_sided", "confirm_down", "joint"):
+    if profile.get("objective") in ("two_sided", "confirm_down", "joint", "refresh", "refresh_blend"):
         if first is None:
             first, last = profile["test_start"], profile["test_end"]
-        if first <= profile["training_end"]:
-            raise ValueError("Two-sided evaluation must begin after training")
-        rows, counts = sample(folder, signals, first, last, cash_changes=True, joint_features=profile.get("objective") == "joint")
+        if first <= max(profile["training_end"], profile.get("selection_end", profile["training_end"])):
+            raise ValueError("Evaluation must begin after training and model selection")
+        rows, counts = sample(folder, signals, first, last, cash_changes=True, joint_features=profile.get("objective") in ("joint", "refresh", "refresh_blend"))
         calls = forecast(rows, profile)
         ledger = direction_ledger(rows, calls)
         summary = {"era": era, "test_start": first, "test_end": last, "n": len(rows), "outcomes": counts,
@@ -280,13 +307,13 @@ def evaluate(folder, signals, profile, out, first=None, last=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("signals", "fit", "fit-both", "fit-confirm", "fit-joint", "calibrate-recall", "evaluate", "predict"):
+    for name in ("signals", "fit", "fit-both", "fit-confirm", "fit-joint", "fit-refresh", "calibrate-recall", "evaluate", "predict"):
         sub = commands.add_parser(name)
         sub.add_argument("--data", type=Path, required=True)
         if name == "signals":
             sub.add_argument("--cache", type=Path, default=Path("cache/tx-direction"))
             sub.add_argument("--offline", action="store_true")
-        else:
+        elif name != "fit-refresh":
             sub.add_argument("--signals", type=Path, help="Directory with market_signals.csv (default: --data)")
         if name in ("fit", "fit-both"):
             choices = TWO_SIDED_ERAS if name == "fit-both" else ERAS
@@ -296,6 +323,8 @@ def main():
             sub.add_argument("--direction-profile", type=Path, required=True)
         elif name in ("fit-joint", "calibrate-recall", "evaluate", "predict"):
             sub.add_argument("--profile", type=Path, required=True)
+        if name == "fit-refresh":
+            sub.add_argument("--selection-data", type=Path, help="Use the recent bundle train directory to select on the 479 additional movements. Default: use only prior validation.")
         if name == "fit-joint":
             sub.add_argument("--prior-calibrations", type=Path, help="Saved earlier calibration and forward evidence. Default: reconstruct from pinned panels.")
         if name in ("calibrate-recall", "evaluate"):
@@ -331,6 +360,8 @@ def main():
             fitted, current = fit_joint(args.data, signals, profile, earlier)
             data.dump_json(stage / "profile.json", fitted)
             data.dump_json(stage / "calibrations.json", [*earlier, current])
+        elif args.command == "fit-refresh":
+            data.dump_json(stage / "profile.json", fit_refresh(args.data, args.selection_data))
         elif args.command == "fit-confirm":
             fitted = fit_confirmation(args.data, signals, json.loads(args.base_profile.read_bytes()),
                                       json.loads(args.direction_profile.read_bytes()))

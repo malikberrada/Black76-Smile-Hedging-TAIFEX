@@ -37,9 +37,9 @@ def counts(rows):
             "margins":{k:margins(metrics,k) for k in ("v3_direction","v3_preserve","black_joint","black_joint_preserve")}}
 
 
-def paired_intervals(windows):
+def paired_intervals(windows, models=("v3_direction", "v3_preserve")):
     """Paired ten-session circular blocks sampled within each distinct era."""
-    group = ("v3_direction","v3_preserve",*joint.BLACK)
+    group = (*models, *joint.BLACK)
     totals = np.zeros((original.RESAMPLES, 2, len(group)), dtype=int)
     classes = np.zeros((original.RESAMPLES, 2), dtype=int)
     rng = np.random.default_rng(original.SEED)
@@ -56,9 +56,9 @@ def paired_intervals(windows):
             totals[i:i+b,0,:] += (sign[:,:,None]&h).sum(axis=1)
             totals[i:i+b,1,:] += (~sign[:,:,None]&~h).sum(axis=1)
     valid = (classes > 0).all(axis=1)
-    best = totals[valid,:,2:].max(axis=2)
+    best = totals[valid,:,len(models):].max(axis=2)
     out = {}
-    for j,k in enumerate(group[:2]):
+    for j,k in enumerate(models):
         diffs = (totals[valid,:,j]-best)/classes[valid]
         out[k] = {side:np.quantile(diffs[:,d],[.025,.975]).tolist() for d,side in enumerate(("up","down"))}
     return out

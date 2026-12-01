@@ -114,9 +114,12 @@ def candidates(x, y, forward):
 
 def actual(rows):
     dates = [r["date"] for r in rows]
-    if dates != sorted(set(dates)) or not dates or any(r["next_date"] <= r["date"] for r in rows):
+    if not dates or dates != sorted(set(dates)) or any(r["next_date"] <= r["date"] for r in rows):
         raise ValueError("Expected unique chronological forecast origins with forward targets")
-    return np.array([r["up"] for r in rows], dtype=bool)
+    labels = [int(r["up"]) for r in rows]
+    if not set(labels) <= {0, 1}:
+        raise ValueError("Expected binary movement labels")
+    return np.asarray(labels, dtype=bool)
 
 
 def black_calls(rows, published):
@@ -219,6 +222,7 @@ def evaluate_selection(training, target, base, validation):
     history = []
     starts = np.array([quarter_start(r["date"]) for r in target])
     settled = np.array([r["next_date"] for r in target])
+    settled_quarters = np.array([quarter_start(d) for d in settled])
     for key, signal in zip(KEYS, ("smile", "black"), strict=True):
         x, xt = matrix(training, signal), matrix(target, signal)
         fixed_grid = candidates(x, y, xt)
@@ -239,7 +243,7 @@ def evaluate_selection(training, target, base, validation):
             history.append(dict(rule=key, start=start, last_fit_outcome=max([cutoff, *settled[past]]),
                                 group=SPECS[choice[0]][0], window=SPECS[choice[0]][1],
                                 penalty=SPECS[choice[0]][2], quantile=QUANTILES[choice[1]]))
-            inside = test & (np.array([quarter_start(d) for d in settled]) == start)
+            inside = test & (settled_quarters == start)
             if inside.any():
                 pieces.append(evidence(grid[inside[test]], realized[inside], {k: v[inside] for k,v in controls.items()}))
         quarterly[key] = calls
@@ -374,6 +378,8 @@ def ordered_choice(block, excluded=None):
 
 
 def calibrated_margin(x, model):
+    if model["features"] != list(GROUPS[model["group"]]) or not math.isfinite(model["scale"]) or model["scale"] <= 0:
+        raise ValueError("Invalid score scale or feature order")
     return (x[:, COLUMNS[model["group"]]] @ model["weights"] - model["cutoff"]) / model["scale"]
 
 
@@ -414,7 +420,9 @@ def blend_profile(training, before, blocks, selection=None):
     """Use historical folds or an explicitly declared, already observed calibration window."""
     historical = selection is not None
     y = actual(training)
-    if historical and min(r["date"] for r in selection) <= before["training_end"]:
+    if max(r["next_date"] for r in training) > before["training_end"]:
+        raise ValueError("Unsettled outcomes in score calibration")
+    if historical and (not selection or min(r["date"] for r in selection) <= before["training_end"]):
         raise ValueError("Retrospective selection must follow training")
     xb, xs = matrix(training,"black"), matrix(training,"smile")
     if historical:
