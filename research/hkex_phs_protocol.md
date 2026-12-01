@@ -1,0 +1,21 @@
+# Held-out pricing of Hang Seng Index Futures Options (HKATS PHS)
+
+## Study design frozen before evaluation
+
+The August 3, 2026 report was inspected to identify the columns and the underlying. Use all regular sessions in July and August 2026 for development. Keep September, October and November 2026 for a single chronological validation after selecting the shape retention on development data. Never use a reserved-period outcome to select the model. Evaluate prices in Hang Seng index points.
+
+* Match the HKEX PHS option month to the HSI futures contract of the same month. Use the official PHS European exercise date, ACT/365 and futures-style premium margining (undiscounted quotes for both models). Use no index-spot or continuous-futures series.
+* Read both official daytime reports for every scheduled session. On both tracks require a positive daytime opening trade and positive daytime volume in both instruments and a positive official closing option quotation and futures settlement. Include both calls and puts, 5 through 60 calendar days to option expiry, and absolute log strike/regular-session futures open at most 0.12. The opening trade in each instrument can occur at a different time. Use the identical option observations on both tracks.
+* Each strike, including both option sides and all dates within the contract month, has bucket = big-endian unsigned first eight bytes of SHA-256 of ASCII `BB76-PHS-v1|YYYY-MM|strike` modulo five (strike is the decimal integer). In development, calibrate on buckets 2–4 and select on bucket 1; omit bucket 0. In validation, calibrate each day's surface on buckets 1–4 and score only bucket 0. Require at least eight distinct calibration strikes spanning both sides and at least two distinct scoring strikes. Report exclusions. Withhold scoring prices entirely from native calibration.
+* Fit the existing one-event V3 and the independent flat-volatility Black 76 price-loss minimizer separately on each date and expiry for each price track. The opening track uses option opening trades and the futures opening price. The official-mark track uses the option's official closing quotation and the future's official settlement. Neither model uses future dates for calibration.
+* Optimize one global shape-retention coefficient over 0, 0.25, 0.5, 0.75 and 1. Blend each V3 variance toward the fitted Black variance with weight equal to the retention, scale the jump by that retention and keep the event intensity. Zero is precisely fitted Black and one is original V3. Select the lowest pooled development-bucket opening-trade RMSE; break an exact tie toward the smaller coefficient. Use this selection on both tracks. Keep the original V3 as a reported control.
+* The primary success criterion is lower opening-trade RMSE than fitted standard Black 76 both pooled and in each of the three reserved months. Official marks, MAE, calls and puts are supplementary. Use a paired circular moving-block bootstrap across validation trading dates (blocks of five dates, 5,000 repetitions, seed 7603) to summarize uncertainty in the pooled percentage RMSE reduction. Report actual counts and the distinction between observations and unique contract series.
+* Archive source URLs and SHA-256 digests, aggregate metrics and reproducible commands. Keep raw exchange reports and individual option prices in a local cache. This study tests same-session cross-sectional pricing.
+
+## Exchange sources
+
+- [HKEX product factsheet](https://www.hkex.com.hk/-/media/HKEX-Market/Products/Listed-Derivatives/Equity-Index/Hang-Seng-Index-%28HSI%29/oof/HKEX_HSI-OOF_factsheet_en.pdf)
+- [2026 option expiry dates, attachment III](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2025/MO_DT_120_25_e.pdf)
+- [2027 option expiry dates, attachment III](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/MO_DT_134_26_e.pdf)
+- [2026 Hong Kong public holidays](https://www.gov.hk/en/about/abouthk/holiday/2026.htm)
+- [Example PHS option report](https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/phso260803.htm) and [same-day HSI futures report](https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/hsif260803.htm)
