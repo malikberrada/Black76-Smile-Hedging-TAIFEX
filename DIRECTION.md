@@ -1,5 +1,7 @@
 # Forecasting the next regular-session TX close
 
+The initial directional regression below detected no declines in its 504-session test. The subsequent equal-class V3 model was assessed in a separate 685-session historical period and re-evaluated on the original 504 sessions. [Equal-class forecasts of TX rises and declines](DIRECTION_BALANCED.md)
+
 ## Results of the frozen directional forecast
 
 V3 called 274 of 504 next-session moves correctly (54.37%) in November 2024–November 2026. The raw Black 76 rule called 228 correctly (45.24%). The paired difference was +9.13 percentage points, with a ten-session block-bootstrap 95% interval of +1.19 to +17.26 points. V3 called 502 rises and two declines. Both decline calls were wrong. The always-up rule and the empirical Black comparator each called 276 moves correctly (54.76%).

@@ -1,10 +1,10 @@
-# V3 pricing and hedging for Taiwan index options
+# V3 for TAIEX option pricing, hedging and TX futures direction
 
 **V3 outperformed Black 76 on held-out TAIEX options (TXO) in both June 2025 and October 2026.** Across the two reserved months, V3 reduced pricing root mean squared error (RMSE) by **73.78%** on 3,532 option observations and one-session hedging RMSE by **5.74%** on 1,266 hedges before transaction costs.
 
 Black 76 fits one volatility per trading session and expiry. The V3 pricing model allows a single event to move the futures price and change its volatility, producing a smile across strikes. At each close, the V3 hedge uses that fitted smile, recent moves in the expiry-matched TX future and hedge errors already observed on calibration strikes. [Model and evaluation method](METHOD.md)
 
-## Held-out results
+## Held-out option pricing and hedging results
 
 **Pricing.** RMSE measures the distance in index points between model prices and observed bid–ask midpoints. Each test strike was set aside before estimating the forward or calibrating either model. The 3,532 observations cover 828 distinct option contracts.
 
@@ -24,9 +24,20 @@ Black 76 fits one volatility per trading session and expiry. The V3 pricing mode
 
 The hedges span 37 close-to-close intervals. Both tables pool squared errors across individual observations. The hedge uses a 2% annual financing rate and closing bid–ask midpoints. The daily data do not establish that the option and futures quotes were simultaneous or executable at those midpoints. [Full-precision RTX 3090 results](reference/reserved_rtx3090.json) · [Month selection](reference/hedge_preselection_v3.json) · [Frozen V3 rule](reference/hedge_freeze_v3.json)
 
+## Forecasting the next TX futures close
+
+V3 also forecasts whether the last trade of a monthly TX future will be higher or lower at the next regular-session close. Each observation follows the same delivery month across the two closes. The directional model uses the option smile and daily futures prices, and gives equal weight to learning rises and declines.
+
+| Test period | Scored moves | V3 correct | Raw Black 76 correct | Calibrated Black 76 correct | Always up correct | V3 balanced accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| Jan 2020–Oct 2022, separate historical test | 685 | 356 (51.97%) | 307 (44.82%) | 358 (52.26%) | 378 (55.18%) | 51.95% |
+| Nov 2024–Nov 2026, exploratory reanalysis | 504 | 262 (51.98%) | 228 (45.24%) | 255 (50.60%) | 276 (54.76%) | 52.04% |
+
+**V3 outperformed the raw Black 76 directional rule by 7.15 and 6.75 percentage points in ordinary accuracy.** The raw rule calls a decline every day because its risk-neutral probability of a rise is below 50%. V3 identified 159 of 307 declines in the earlier test and 120 of 228 in the recent reanalysis. Balanced accuracy averages the fractions of actual rises and actual declines called correctly. Its 95% paired interval against the raw rule includes zero in each period. The calibrated Black 76 control led V3 by two correct calls in the separate test, and the always-up rule had higher ordinary accuracy in both periods. [Directional results, daily forecasts and reproduction commands](DIRECTION_BALANCED.md) · [Initial directional experiment](DIRECTION.md)
+
 ## Reproduce the reserved months from TAIFEX
 
-On Windows, install Git, Python 3.12, CMake 3.22 or later and the Visual Studio x64 C++ build tools. For a CUDA run, install the CUDA Toolkit with NVCC and Visual Studio integration. Architecture `86` targets the RTX 3090. The launcher builds the C++17 engine. The Python code uses the standard library.
+On Windows, install Git, Python 3.12, CMake 3.22 or later and the Visual Studio x64 C++ build tools. For a CUDA run, install the CUDA Toolkit with NVCC and Visual Studio integration. Architecture `86` targets the RTX 3090. The launcher builds the C++17 engine. The option pricing and hedging commands below use the Python standard library. The directional study also uses NumPy.
 
 From PowerShell, clone the repository, verify the frozen research files and download the 13 official inputs. The download requires neither a GPU nor an API key.
 

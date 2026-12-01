@@ -42,6 +42,23 @@ def verified_unpack(dest, archive="daily_sessions.zip", snapshot="snapshot.json"
             target.write_bytes(raw)
 
 
+def verify_daily_forecasts(actual_file, reference_file):
+    actual = direction.records(actual_file)
+    expected = direction.records(reference_file)
+    if len(actual) != len(expected) or not expected:
+        raise ValueError(f"Forecast count differs for {reference_file.name}")
+    for observed, published in zip(actual, expected):
+        if observed.keys() != published.keys():
+            raise ValueError(f"Forecast columns differ for {reference_file.name}")
+        for field, value in published.items():
+            if field.endswith("_up_probability"):
+                matches = math.isclose(float(observed[field]), float(value), rel_tol=0, abs_tol=1e-9)
+            else:
+                matches = observed[field] == value
+            if not matches:
+                raise ValueError(f"Forecast differs at {published['date']} in {field}")
+
+
 def raw_labels(cache, test, forecasts, first=direction.TEST_START, last=direction.TEST_END):
     """Read official last trades independently, retaining one fixed delivery month per origin."""
     pins = json.loads((REFERENCE / "tx_direction_sources.json").read_bytes())
@@ -78,9 +95,11 @@ def raw_labels(cache, test, forecasts, first=direction.TEST_START, last=directio
               for r in direction.records(forecasts)}
     if expected != actual:
         raise ValueError("A scored date, contract, close or realized direction differs from the raw TX reports.")
-    origins = {r["date"] for r in direction.records(test/"features.csv")}
-    return {"raw_labels_verified": len(expected), "raw_test_sessions": len(dates),
-            "missing_forecast_origins": sum(d not in origins for d in dates)}
+    report = {"raw_labels_verified": len(expected), "raw_test_sessions": len(dates)}
+    if test is not None:
+        origins = {r["date"] for r in direction.records(test / "features.csv")}
+        report["missing_forecast_origins"] = sum(d not in origins for d in dates)
+    return report
 
 
 def replay(raw_cache=None):
@@ -95,6 +114,7 @@ def replay(raw_cache=None):
         with redirect_stdout(io.StringIO()):
             direction.fit(SimpleNamespace(data=root/"train"), model)
             direction.evaluate(SimpleNamespace(data=root/"test",profile=model/"profile.json"), scoring)
+        verify_daily_forecasts(scoring / "forecasts.csv", REFERENCE / "tx_direction_forecasts.csv")
         profile = json.loads((model/"profile.json").read_bytes())
         stats = json.loads((scoring/"summary.json").read_bytes())
         for key in ("training_end","latest_training_outcome","n_train","training_counts",
