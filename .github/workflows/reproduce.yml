@@ -1,0 +1,27 @@
+name: Reproduce reserved TXO results
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify frozen policy and all source manifests
+        run: |
+          python3 -m tests.verify_lock
+          python3 -m scripts.fetch_taifex --sample everything --list > "$RUNNER_TEMP/taifex.tsv"
+      - name: Check native C++ engine and hedge chronology
+        run: python3 run.py check --backend cpu --progress plain
+      - name: Reproduce the two reserved months
+        run: |
+          python3 run.py run --backend cpu --sample reserved --source bundled --offline --progress plain --out runs/reserved
+          python3 -m tests.verify_results --sample reserved --run runs/reserved
+      - name: Recompute positions and realized errors independently
+        run: python3 -m tests.replay_hedge_v3 --run runs/reserved --quotes cache/bundled-hedge_reserved --progress plain

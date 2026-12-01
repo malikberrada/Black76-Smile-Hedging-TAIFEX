@@ -1,0 +1,1262 @@
+{
+  "options_2020-03-01_2020-03-14.csv": {
+    "sha256": "3a0e5338e5700f1466ff91e757d3afc81a1e10aed1d45156e27b2ef4f7d302a2",
+    "raw_sha256": "3a0e5338e5700f1466ff91e757d3afc81a1e10aed1d45156e27b2ef4f7d302a2",
+    "hash_scope": "raw_csv",
+    "bytes": 907375,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2020%2F03%2F01&queryEndDate=2020%2F03%2F14"
+  },
+  "futures_2020-03-01_2020-03-14.csv": {
+    "sha256": "04fcc514c58e5c8a9690f4f3de42ea79e1f27bb852a57fe587ca2c94540f4d4c",
+    "raw_sha256": "04fcc514c58e5c8a9690f4f3de42ea79e1f27bb852a57fe587ca2c94540f4d4c",
+    "hash_scope": "raw_csv",
+    "bytes": 26907,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2020%2F03%2F01&queryEndDate=2020%2F03%2F14"
+  },
+  "options_2020-03-15_2020-03-28.csv": {
+    "sha256": "5a3c122b5b86e726df284a9bb97d458f9ccde066924fade7af18c658ee535484",
+    "raw_sha256": "5a3c122b5b86e726df284a9bb97d458f9ccde066924fade7af18c658ee535484",
+    "hash_scope": "raw_csv",
+    "bytes": 1052165,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2020%2F03%2F15&queryEndDate=2020%2F03%2F28"
+  },
+  "futures_2020-03-15_2020-03-28.csv": {
+    "sha256": "8bf5ea55cd9d9aa07c79a8f5911af0e3a1dfdf64f919d8551de98c06de99684e",
+    "raw_sha256": "8bf5ea55cd9d9aa07c79a8f5911af0e3a1dfdf64f919d8551de98c06de99684e",
+    "hash_scope": "raw_csv",
+    "bytes": 28479,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2020%2F03%2F15&queryEndDate=2020%2F03%2F28"
+  },
+  "options_2020-03-29_2020-03-31.csv": {
+    "sha256": "38553c2c47396baff2379fb572d78189ec4544297b07bd170eb1a47b7865593c",
+    "raw_sha256": "38553c2c47396baff2379fb572d78189ec4544297b07bd170eb1a47b7865593c",
+    "hash_scope": "raw_csv",
+    "bytes": 216164,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2020%2F03%2F29&queryEndDate=2020%2F03%2F31"
+  },
+  "futures_2020-03-29_2020-03-31.csv": {
+    "sha256": "fa48b821346c927ef92af4cce3df34109ccde4c809abcd4f9f8bcd9e9ebc7644",
+    "raw_sha256": "fa48b821346c927ef92af4cce3df34109ccde4c809abcd4f9f8bcd9e9ebc7644",
+    "hash_scope": "raw_csv",
+    "bytes": 4929,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2020%2F03%2F29&queryEndDate=2020%2F03%2F31"
+  },
+  "calendar_2020-03-01_2020-03-31.html": {
+    "sha256": "e8510d7e9fcd2767a881ddba3477ff5452dbca2dd6b6a02e912bd90a7af41df7",
+    "raw_sha256": "fe463a93cdbf85d8d2a8f1390d4d8ba7e8b0b30d956d39e22659491c4690ef9d",
+    "hash_scope": "series_dates",
+    "bytes": 267985,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2020&start_month=03&end_year=2020&end_month=06"
+  },
+  "options_2022-06-01_2022-06-14.csv": {
+    "sha256": "1f0a7e7c94db84acd7914cea422a667d668984422c2b88a2a049cd24dcb7f4e8",
+    "raw_sha256": "1f0a7e7c94db84acd7914cea422a667d668984422c2b88a2a049cd24dcb7f4e8",
+    "hash_scope": "raw_csv",
+    "bytes": 1142707,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F06%2F01&queryEndDate=2022%2F06%2F14"
+  },
+  "futures_2022-06-01_2022-06-14.csv": {
+    "sha256": "7b4152e948be8377d1a96bd299f078ecefc98cab2743e38735ec2c5f7b5daacb",
+    "raw_sha256": "7b4152e948be8377d1a96bd299f078ecefc98cab2743e38735ec2c5f7b5daacb",
+    "hash_scope": "raw_csv",
+    "bytes": 25067,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F06%2F01&queryEndDate=2022%2F06%2F14"
+  },
+  "options_2022-06-15_2022-06-28.csv": {
+    "sha256": "c10fa6b3763c84071ed855e01be033e2aab292452c8e73d9cdccea6a140a5395",
+    "raw_sha256": "c10fa6b3763c84071ed855e01be033e2aab292452c8e73d9cdccea6a140a5395",
+    "hash_scope": "raw_csv",
+    "bytes": 1267422,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F06%2F15&queryEndDate=2022%2F06%2F28"
+  },
+  "futures_2022-06-15_2022-06-28.csv": {
+    "sha256": "eda75976c71c5f644845ae939738c3f9e9211613ae08d10d765a9c145c4d053b",
+    "raw_sha256": "eda75976c71c5f644845ae939738c3f9e9211613ae08d10d765a9c145c4d053b",
+    "hash_scope": "raw_csv",
+    "bytes": 27085,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F06%2F15&queryEndDate=2022%2F06%2F28"
+  },
+  "options_2022-06-29_2022-06-30.csv": {
+    "sha256": "b528c72793a885eb80d33bc97f8793b6a0cf70d6893c4ecc9ed747110ef5364c",
+    "raw_sha256": "b528c72793a885eb80d33bc97f8793b6a0cf70d6893c4ecc9ed747110ef5364c",
+    "hash_scope": "raw_csv",
+    "bytes": 266647,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F06%2F29&queryEndDate=2022%2F06%2F30"
+  },
+  "futures_2022-06-29_2022-06-30.csv": {
+    "sha256": "3f66ea74b0e47a20720a3eeeaaf14b28282d83b097dce20f032e793306213d6d",
+    "raw_sha256": "3f66ea74b0e47a20720a3eeeaaf14b28282d83b097dce20f032e793306213d6d",
+    "hash_scope": "raw_csv",
+    "bytes": 5746,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F06%2F29&queryEndDate=2022%2F06%2F30"
+  },
+  "calendar_2022-06-01_2022-06-30.html": {
+    "sha256": "f0caf3c5386e811ed2e04b6e0e0da2801470dc76f5d46fded4e81a857595d658",
+    "raw_sha256": "b2fa46f9d4ecb129563b5abbdc17d605b238f65f57301a756b2a1b51f48e8184",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2022&start_month=06&end_year=2022&end_month=09"
+  },
+  "options_2022-11-01_2022-11-14.csv": {
+    "sha256": "351356be98f6ee6aa79ccddadea040b7f951ab62183e9c34a20142ea5a5b5028",
+    "raw_sha256": "351356be98f6ee6aa79ccddadea040b7f951ab62183e9c34a20142ea5a5b5028",
+    "hash_scope": "raw_csv",
+    "bytes": 1263156,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F11%2F01&queryEndDate=2022%2F11%2F14"
+  },
+  "futures_2022-11-01_2022-11-14.csv": {
+    "sha256": "864663f67ec4277ae302a83767b081d5bbde68056717d04239875c620fac80fc",
+    "raw_sha256": "864663f67ec4277ae302a83767b081d5bbde68056717d04239875c620fac80fc",
+    "hash_scope": "raw_csv",
+    "bytes": 25976,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F11%2F01&queryEndDate=2022%2F11%2F14"
+  },
+  "options_2022-11-15_2022-11-28.csv": {
+    "sha256": "6a48573d667435939a2c29bd36784e9f971ad4f3fc6969733d3c770e5642f098",
+    "raw_sha256": "6a48573d667435939a2c29bd36784e9f971ad4f3fc6969733d3c770e5642f098",
+    "hash_scope": "raw_csv",
+    "bytes": 1428927,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F11%2F15&queryEndDate=2022%2F11%2F28"
+  },
+  "futures_2022-11-15_2022-11-28.csv": {
+    "sha256": "d6a57b3e3391128c9f5e63f9be6afd9f5dbe2d8cf321525c6b7c1657415fc41d",
+    "raw_sha256": "d6a57b3e3391128c9f5e63f9be6afd9f5dbe2d8cf321525c6b7c1657415fc41d",
+    "hash_scope": "raw_csv",
+    "bytes": 25254,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F11%2F15&queryEndDate=2022%2F11%2F28"
+  },
+  "options_2022-11-29_2022-11-30.csv": {
+    "sha256": "77d06d7ccd8efc045b95ccd35101e482c4551beba645cb434d7c13e0d28800be",
+    "raw_sha256": "77d06d7ccd8efc045b95ccd35101e482c4551beba645cb434d7c13e0d28800be",
+    "hash_scope": "raw_csv",
+    "bytes": 289316,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F11%2F29&queryEndDate=2022%2F11%2F30"
+  },
+  "futures_2022-11-29_2022-11-30.csv": {
+    "sha256": "f2583f39cf014935c4b190121e1a79505d3c356dd09a2804fd91165953b9b3c8",
+    "raw_sha256": "f2583f39cf014935c4b190121e1a79505d3c356dd09a2804fd91165953b9b3c8",
+    "hash_scope": "raw_csv",
+    "bytes": 5373,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F11%2F29&queryEndDate=2022%2F11%2F30"
+  },
+  "calendar_2022-11-01_2022-11-30.html": {
+    "sha256": "6dd814cb125938081084519fe43d420967bf583831e1ea717a9aef018885dfab",
+    "raw_sha256": "67e2b78f9c9d70e2b4ebd41c057d1cf74573720a8a247da51a9a488aa32c7bfd",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2022&start_month=11&end_year=2023&end_month=02"
+  },
+  "options_2022-12-01_2022-12-14.csv": {
+    "sha256": "976db909cb70b705a73644f517b4ac91c9a2b18f279201cda9939802d1bcbee7",
+    "raw_sha256": "976db909cb70b705a73644f517b4ac91c9a2b18f279201cda9939802d1bcbee7",
+    "hash_scope": "raw_csv",
+    "bytes": 1406361,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F12%2F01&queryEndDate=2022%2F12%2F14"
+  },
+  "futures_2022-12-01_2022-12-14.csv": {
+    "sha256": "00adfe6aa8dd89022f316de36abad973f224bd28fb7951d62d2ae5e0f932bfa2",
+    "raw_sha256": "00adfe6aa8dd89022f316de36abad973f224bd28fb7951d62d2ae5e0f932bfa2",
+    "hash_scope": "raw_csv",
+    "bytes": 25730,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F12%2F01&queryEndDate=2022%2F12%2F14"
+  },
+  "options_2022-12-15_2022-12-28.csv": {
+    "sha256": "d4bf1584585e4ae80ea00b564bb2c684a8134fc8a0e270b7b9a7bf0277c51855",
+    "raw_sha256": "d4bf1584585e4ae80ea00b564bb2c684a8134fc8a0e270b7b9a7bf0277c51855",
+    "hash_scope": "raw_csv",
+    "bytes": 1343097,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F12%2F15&queryEndDate=2022%2F12%2F28"
+  },
+  "futures_2022-12-15_2022-12-28.csv": {
+    "sha256": "be9d0244738fe084e9608dcaf6339d1e95519591e573e7ba04683aafbaac5bf1",
+    "raw_sha256": "be9d0244738fe084e9608dcaf6339d1e95519591e573e7ba04683aafbaac5bf1",
+    "hash_scope": "raw_csv",
+    "bytes": 25925,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F12%2F15&queryEndDate=2022%2F12%2F28"
+  },
+  "options_2022-12-29_2022-12-31.csv": {
+    "sha256": "b57ccb7ba86920a386abaee5d1d6702d217f75c2d03151e1bfa614e1268680f2",
+    "raw_sha256": "b57ccb7ba86920a386abaee5d1d6702d217f75c2d03151e1bfa614e1268680f2",
+    "hash_scope": "raw_csv",
+    "bytes": 266038,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2022%2F12%2F29&queryEndDate=2022%2F12%2F31"
+  },
+  "futures_2022-12-29_2022-12-31.csv": {
+    "sha256": "f49c97a902d35471a7ba30cfc3590923f1290a370e8cdaff5fe8654ff13723b9",
+    "raw_sha256": "f49c97a902d35471a7ba30cfc3590923f1290a370e8cdaff5fe8654ff13723b9",
+    "hash_scope": "raw_csv",
+    "bytes": 5046,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2022%2F12%2F29&queryEndDate=2022%2F12%2F31"
+  },
+  "calendar_2022-12-01_2022-12-31.html": {
+    "sha256": "cd2ff068d72baa176a86ccfaadc7c46db0fb72c5db8ad1c44740ae9a6046b896",
+    "raw_sha256": "06a5259e96353aabfd50ff145c2f156441ed8647364ef9ccfb9877d3c95021da",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2022&start_month=12&end_year=2023&end_month=03"
+  },
+  "options_2023-01-01_2023-01-14.csv": {
+    "sha256": "4b9a889a5b80548e8698d2f0406a30cbf83e935d3135410d469113453562a5d0",
+    "raw_sha256": "4b9a889a5b80548e8698d2f0406a30cbf83e935d3135410d469113453562a5d0",
+    "hash_scope": "raw_csv",
+    "bytes": 1104521,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F01%2F01&queryEndDate=2023%2F01%2F14"
+  },
+  "futures_2023-01-01_2023-01-14.csv": {
+    "sha256": "5d6ae055db518df691139210f40b52ef2f2d8b6a3b571492cc5e70876d41b3ec",
+    "raw_sha256": "5d6ae055db518df691139210f40b52ef2f2d8b6a3b571492cc5e70876d41b3ec",
+    "hash_scope": "raw_csv",
+    "bytes": 23311,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F01%2F01&queryEndDate=2023%2F01%2F14"
+  },
+  "options_2023-01-15_2023-01-28.csv": {
+    "sha256": "e0548bfe11d25b68764bb50f20e4edeffe156651a144b5b03a131439fbf3d44a",
+    "raw_sha256": "e0548bfe11d25b68764bb50f20e4edeffe156651a144b5b03a131439fbf3d44a",
+    "hash_scope": "raw_csv",
+    "bytes": 215534,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F01%2F15&queryEndDate=2023%2F01%2F28"
+  },
+  "futures_2023-01-15_2023-01-28.csv": {
+    "sha256": "82a557bc3513e5b1e16ef8269a08b4533b743084742bd42db9d67adf5a48d33e",
+    "raw_sha256": "82a557bc3513e5b1e16ef8269a08b4533b743084742bd42db9d67adf5a48d33e",
+    "hash_scope": "raw_csv",
+    "bytes": 5425,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F01%2F15&queryEndDate=2023%2F01%2F28"
+  },
+  "options_2023-01-29_2023-01-31.csv": {
+    "sha256": "2212cbe6ac2bb66c12f15994fb603fc7e3dbde8da4d52ad9b3b760d3031c3c53",
+    "raw_sha256": "2212cbe6ac2bb66c12f15994fb603fc7e3dbde8da4d52ad9b3b760d3031c3c53",
+    "hash_scope": "raw_csv",
+    "bytes": 251746,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F01%2F29&queryEndDate=2023%2F01%2F31"
+  },
+  "futures_2023-01-29_2023-01-31.csv": {
+    "sha256": "633b907e52dafebc4a13661ec62cf7ebbf51e460b17d1b9a48e3faa93301110f",
+    "raw_sha256": "633b907e52dafebc4a13661ec62cf7ebbf51e460b17d1b9a48e3faa93301110f",
+    "hash_scope": "raw_csv",
+    "bytes": 5750,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F01%2F29&queryEndDate=2023%2F01%2F31"
+  },
+  "calendar_2023-01-01_2023-01-31.html": {
+    "sha256": "29eb124dd9643772242e5c8cede49af23e89ac3d12849ba731a28a83076a46ee",
+    "raw_sha256": "24869f8b5d81bedc2b82ae85b8e25f45d295949dd4f0bfc241aa42c85be9e4f5",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=01&end_year=2023&end_month=04"
+  },
+  "options_2023-02-01_2023-02-14.csv": {
+    "sha256": "f7257da5f4a983fc03e36a0c055a630be45c179eef1128cdf6e82b0aff3d9dcd",
+    "raw_sha256": "f7257da5f4a983fc03e36a0c055a630be45c179eef1128cdf6e82b0aff3d9dcd",
+    "hash_scope": "raw_csv",
+    "bytes": 1290847,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F02%2F01&queryEndDate=2023%2F02%2F14"
+  },
+  "futures_2023-02-01_2023-02-14.csv": {
+    "sha256": "d93f40ed257a98eacea7698cbf8df03ca188cc93396917a9602d08aafd748cf6",
+    "raw_sha256": "d93f40ed257a98eacea7698cbf8df03ca188cc93396917a9602d08aafd748cf6",
+    "hash_scope": "raw_csv",
+    "bytes": 26851,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F02%2F01&queryEndDate=2023%2F02%2F14"
+  },
+  "options_2023-02-15_2023-02-28.csv": {
+    "sha256": "63f5fdce8f755a648a30609e37e7b26d7c15d73cef901ac004a4e77b4df4fe16",
+    "raw_sha256": "63f5fdce8f755a648a30609e37e7b26d7c15d73cef901ac004a4e77b4df4fe16",
+    "hash_scope": "raw_csv",
+    "bytes": 1067846,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F02%2F15&queryEndDate=2023%2F02%2F28"
+  },
+  "futures_2023-02-15_2023-02-28.csv": {
+    "sha256": "c14444af7a3dfd6b82863aa2917e1e5b8ddfa49c6ed72bd7e2a72ea7fcc328fc",
+    "raw_sha256": "c14444af7a3dfd6b82863aa2917e1e5b8ddfa49c6ed72bd7e2a72ea7fcc328fc",
+    "hash_scope": "raw_csv",
+    "bytes": 20565,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F02%2F15&queryEndDate=2023%2F02%2F28"
+  },
+  "calendar_2023-02-01_2023-02-28.html": {
+    "sha256": "8aca9af21f08d213c50888b5846f21df2395f324b08952d259be25d2737ad8eb",
+    "raw_sha256": "0005741d7dfbb2f946fbdbf60985cfcfd63a5d3b0d2aea6ae57d66a18b1b4a5e",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=02&end_year=2023&end_month=05"
+  },
+  "options_2023-03-01_2023-03-14.csv": {
+    "sha256": "ec132476001782ed552828dbf0801693f87b4e27e79055d83298b64e03cf5d24",
+    "raw_sha256": "ec132476001782ed552828dbf0801693f87b4e27e79055d83298b64e03cf5d24",
+    "hash_scope": "raw_csv",
+    "bytes": 1256113,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F03%2F01&queryEndDate=2023%2F03%2F14"
+  },
+  "futures_2023-03-01_2023-03-14.csv": {
+    "sha256": "e0bb1282272e16ba6f935bbfd4c63e0c513f373f1a45e3729c8385aada40dab7",
+    "raw_sha256": "e0bb1282272e16ba6f935bbfd4c63e0c513f373f1a45e3729c8385aada40dab7",
+    "hash_scope": "raw_csv",
+    "bytes": 26006,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F03%2F01&queryEndDate=2023%2F03%2F14"
+  },
+  "options_2023-03-15_2023-03-28.csv": {
+    "sha256": "6716fdea7416a9a49c7cd575366a40c619422e58d38b1bbdc034619a4646bf6b",
+    "raw_sha256": "6716fdea7416a9a49c7cd575366a40c619422e58d38b1bbdc034619a4646bf6b",
+    "hash_scope": "raw_csv",
+    "bytes": 1345545,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F03%2F15&queryEndDate=2023%2F03%2F28"
+  },
+  "futures_2023-03-15_2023-03-28.csv": {
+    "sha256": "85b544710f464a7089c8b12237d18d154d1343c056f596b1f55174342bf81f13",
+    "raw_sha256": "85b544710f464a7089c8b12237d18d154d1343c056f596b1f55174342bf81f13",
+    "hash_scope": "raw_csv",
+    "bytes": 27474,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F03%2F15&queryEndDate=2023%2F03%2F28"
+  },
+  "options_2023-03-29_2023-03-31.csv": {
+    "sha256": "2614dd30b5dbf956a1109b3410fb60a9a8ed192f58f08cebb2b793f50da148be",
+    "raw_sha256": "2614dd30b5dbf956a1109b3410fb60a9a8ed192f58f08cebb2b793f50da148be",
+    "hash_scope": "raw_csv",
+    "bytes": 415036,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F03%2F29&queryEndDate=2023%2F03%2F31"
+  },
+  "futures_2023-03-29_2023-03-31.csv": {
+    "sha256": "774782413f448921c89a0ecd2695f131a7e09689061830d6e2eff812ec589d1d",
+    "raw_sha256": "774782413f448921c89a0ecd2695f131a7e09689061830d6e2eff812ec589d1d",
+    "hash_scope": "raw_csv",
+    "bytes": 7910,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F03%2F29&queryEndDate=2023%2F03%2F31"
+  },
+  "calendar_2023-03-01_2023-03-31.html": {
+    "sha256": "cfafbcd91de5d90c4934fca5db36c9a647813e35033672defe5589b0b5f3727b",
+    "raw_sha256": "79c7e9ed0bd8186a539608a0c3cb8abdd5969c5968d4188a44d99474b3033a4a",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=03&end_year=2023&end_month=06"
+  },
+  "options_2023-04-01_2023-04-14.csv": {
+    "sha256": "fdcf97847d958a30331230b15178663e1d4736f3ee96b8e3524c4e98c4e0cf5c",
+    "raw_sha256": "fdcf97847d958a30331230b15178663e1d4736f3ee96b8e3524c4e98c4e0cf5c",
+    "hash_scope": "raw_csv",
+    "bytes": 862164,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F04%2F01&queryEndDate=2023%2F04%2F14"
+  },
+  "futures_2023-04-01_2023-04-14.csv": {
+    "sha256": "1c39f55fe11ed538a26035aa2acefe5eebc8e35b04faa08cc5bb8bbe964e3a00",
+    "raw_sha256": "1c39f55fe11ed538a26035aa2acefe5eebc8e35b04faa08cc5bb8bbe964e3a00",
+    "hash_scope": "raw_csv",
+    "bytes": 17571,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F04%2F01&queryEndDate=2023%2F04%2F14"
+  },
+  "options_2023-04-15_2023-04-28.csv": {
+    "sha256": "bcc1f0a5eec49ec7cb5dd8ee20d20c9574389422f2e17d6ea29bd2a43bb39f24",
+    "raw_sha256": "bcc1f0a5eec49ec7cb5dd8ee20d20c9574389422f2e17d6ea29bd2a43bb39f24",
+    "hash_scope": "raw_csv",
+    "bytes": 1292753,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F04%2F15&queryEndDate=2023%2F04%2F28"
+  },
+  "futures_2023-04-15_2023-04-28.csv": {
+    "sha256": "1d78817e6a63ce779ef513e83f469a9f2686f8fd3ebf53fbd1c2a9c50bdc8b0f",
+    "raw_sha256": "1d78817e6a63ce779ef513e83f469a9f2686f8fd3ebf53fbd1c2a9c50bdc8b0f",
+    "hash_scope": "raw_csv",
+    "bytes": 26506,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F04%2F15&queryEndDate=2023%2F04%2F28"
+  },
+  "options_2023-04-29_2023-04-30.csv": {
+    "sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "raw_sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "hash_scope": "raw_csv",
+    "bytes": 193,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F04%2F29&queryEndDate=2023%2F04%2F30"
+  },
+  "futures_2023-04-29_2023-04-30.csv": {
+    "sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "raw_sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "hash_scope": "raw_csv",
+    "bytes": 240,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F04%2F29&queryEndDate=2023%2F04%2F30"
+  },
+  "calendar_2023-04-01_2023-04-30.html": {
+    "sha256": "2964cd80b7b24431007f54d9a7980083bc596d3b43d509e065cba24999794250",
+    "raw_sha256": "164aef362bc090ae0d870a875191fb6047f175b6a96cdba084d09f879da0b6b5",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=04&end_year=2023&end_month=07"
+  },
+  "options_2023-05-01_2023-05-14.csv": {
+    "sha256": "035bb0bf90490afae129bed627786d2b06d55ccd2b5f0e4f478afe374494a4f6",
+    "raw_sha256": "035bb0bf90490afae129bed627786d2b06d55ccd2b5f0e4f478afe374494a4f6",
+    "hash_scope": "raw_csv",
+    "bytes": 1109562,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F05%2F01&queryEndDate=2023%2F05%2F14"
+  },
+  "futures_2023-05-01_2023-05-14.csv": {
+    "sha256": "442b6be3eae1ca8a2d15e953151b93b0ca48734e3d79d6ba76546e524aec437e",
+    "raw_sha256": "442b6be3eae1ca8a2d15e953151b93b0ca48734e3d79d6ba76546e524aec437e",
+    "hash_scope": "raw_csv",
+    "bytes": 21712,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F05%2F01&queryEndDate=2023%2F05%2F14"
+  },
+  "options_2023-05-15_2023-05-28.csv": {
+    "sha256": "9c6c407811f99dcdb8dd13bf7d6f1c275c7c45cc588a38293a0033a2aec97af5",
+    "raw_sha256": "9c6c407811f99dcdb8dd13bf7d6f1c275c7c45cc588a38293a0033a2aec97af5",
+    "hash_scope": "raw_csv",
+    "bytes": 1336302,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F05%2F15&queryEndDate=2023%2F05%2F28"
+  },
+  "futures_2023-05-15_2023-05-28.csv": {
+    "sha256": "bb8d855c73644ea9e88b4b9b9c80115881780ce202064ecdc9463cf5bc82016d",
+    "raw_sha256": "bb8d855c73644ea9e88b4b9b9c80115881780ce202064ecdc9463cf5bc82016d",
+    "hash_scope": "raw_csv",
+    "bytes": 27300,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F05%2F15&queryEndDate=2023%2F05%2F28"
+  },
+  "options_2023-05-29_2023-05-31.csv": {
+    "sha256": "b9e08a66f2bbb8d995fdc3d1a7185e55b9de7bdd22985fcaead6525130eddab5",
+    "raw_sha256": "b9e08a66f2bbb8d995fdc3d1a7185e55b9de7bdd22985fcaead6525130eddab5",
+    "hash_scope": "raw_csv",
+    "bytes": 451492,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F05%2F29&queryEndDate=2023%2F05%2F31"
+  },
+  "futures_2023-05-29_2023-05-31.csv": {
+    "sha256": "b145fcde1835d66911650eeaa4063d41e7d7daefdbdaec4c7fa3d017ad231955",
+    "raw_sha256": "b145fcde1835d66911650eeaa4063d41e7d7daefdbdaec4c7fa3d017ad231955",
+    "hash_scope": "raw_csv",
+    "bytes": 8236,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F05%2F29&queryEndDate=2023%2F05%2F31"
+  },
+  "calendar_2023-05-01_2023-05-31.html": {
+    "sha256": "e381a6ab85dc0954c6baef17e7ea936193caeb21a323dc7625930ffd9283d458",
+    "raw_sha256": "948a43d92b966816822f14e6f5433a0fa68674a977e9328f630e1826b2489e7d",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=05&end_year=2023&end_month=08"
+  },
+  "options_2023-06-01_2023-06-14.csv": {
+    "sha256": "46020d400f3daf1132417281c810842cbac2d3aaa1482f03dfd60044cccbb3dd",
+    "raw_sha256": "46020d400f3daf1132417281c810842cbac2d3aaa1482f03dfd60044cccbb3dd",
+    "hash_scope": "raw_csv",
+    "bytes": 1424424,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F06%2F01&queryEndDate=2023%2F06%2F14"
+  },
+  "futures_2023-06-01_2023-06-14.csv": {
+    "sha256": "29b595bc049a197cf74f41a63603b381feedd952e43153ed59bdc94669347faa",
+    "raw_sha256": "29b595bc049a197cf74f41a63603b381feedd952e43153ed59bdc94669347faa",
+    "hash_scope": "raw_csv",
+    "bytes": 27725,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F06%2F01&queryEndDate=2023%2F06%2F14"
+  },
+  "options_2023-06-15_2023-06-28.csv": {
+    "sha256": "6461d3db5fcac4fac3d6bf5f66cbec27d840609305cdefd44f18a775fd6f8ff4",
+    "raw_sha256": "6461d3db5fcac4fac3d6bf5f66cbec27d840609305cdefd44f18a775fd6f8ff4",
+    "hash_scope": "raw_csv",
+    "bytes": 1162332,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F06%2F15&queryEndDate=2023%2F06%2F28"
+  },
+  "futures_2023-06-15_2023-06-28.csv": {
+    "sha256": "3775c32755f58f3373b6da82055b2b872a9fcb6a46004437c292f403f32559fc",
+    "raw_sha256": "3775c32755f58f3373b6da82055b2b872a9fcb6a46004437c292f403f32559fc",
+    "hash_scope": "raw_csv",
+    "bytes": 22748,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F06%2F15&queryEndDate=2023%2F06%2F28"
+  },
+  "options_2023-06-29_2023-06-30.csv": {
+    "sha256": "172b6394ea9befc898d28ee1a6de2c0b944ac9b79cecb1f5f87683193ae3ea8e",
+    "raw_sha256": "172b6394ea9befc898d28ee1a6de2c0b944ac9b79cecb1f5f87683193ae3ea8e",
+    "hash_scope": "raw_csv",
+    "bytes": 292780,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F06%2F29&queryEndDate=2023%2F06%2F30"
+  },
+  "futures_2023-06-29_2023-06-30.csv": {
+    "sha256": "e9f191bfbf455c6261cd333b5a41990e6cfab36f5c14bb1624cdcffc83a80302",
+    "raw_sha256": "e9f191bfbf455c6261cd333b5a41990e6cfab36f5c14bb1624cdcffc83a80302",
+    "hash_scope": "raw_csv",
+    "bytes": 5384,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F06%2F29&queryEndDate=2023%2F06%2F30"
+  },
+  "calendar_2023-06-01_2023-06-30.html": {
+    "sha256": "5f190837244488fec6a96e05656dac9c59d87dc4c8b7e88579832ef81a3df1c1",
+    "raw_sha256": "a3f3e0508b9d27561b5ed973292fe7925a9900dd56f0312c0150e8a7113592ce",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=06&end_year=2023&end_month=09"
+  },
+  "options_2023-07-01_2023-07-14.csv": {
+    "sha256": "9e996c2042e4ee00350e89ec0afd6f10972c52566363f968344d3f61d92b9acf",
+    "raw_sha256": "9e996c2042e4ee00350e89ec0afd6f10972c52566363f968344d3f61d92b9acf",
+    "hash_scope": "raw_csv",
+    "bytes": 1410539,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F07%2F01&queryEndDate=2023%2F07%2F14"
+  },
+  "futures_2023-07-01_2023-07-14.csv": {
+    "sha256": "31cc0f1fea93bf2473bc79190df29c854641b392af9924477f53b98bc5041aeb",
+    "raw_sha256": "31cc0f1fea93bf2473bc79190df29c854641b392af9924477f53b98bc5041aeb",
+    "hash_scope": "raw_csv",
+    "bytes": 27899,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F07%2F01&queryEndDate=2023%2F07%2F14"
+  },
+  "options_2023-07-15_2023-07-28.csv": {
+    "sha256": "1c2b7eaf98530b4a935a422805d8a3822dee7987da2a9e43f08c02644811a351",
+    "raw_sha256": "1c2b7eaf98530b4a935a422805d8a3822dee7987da2a9e43f08c02644811a351",
+    "hash_scope": "raw_csv",
+    "bytes": 1426597,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F07%2F15&queryEndDate=2023%2F07%2F28"
+  },
+  "futures_2023-07-15_2023-07-28.csv": {
+    "sha256": "2fce0cc47569eca974148866b7b7819b15235c57dd5e6e2b080c56e1d7056ba6",
+    "raw_sha256": "2fce0cc47569eca974148866b7b7819b15235c57dd5e6e2b080c56e1d7056ba6",
+    "hash_scope": "raw_csv",
+    "bytes": 27157,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F07%2F15&queryEndDate=2023%2F07%2F28"
+  },
+  "options_2023-07-29_2023-07-31.csv": {
+    "sha256": "a3b41906b27bdc37f828ec1d2759b1447eb9ea3c1d197acb5ef554cb23f97c88",
+    "raw_sha256": "a3b41906b27bdc37f828ec1d2759b1447eb9ea3c1d197acb5ef554cb23f97c88",
+    "hash_scope": "raw_csv",
+    "bytes": 145229,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F07%2F29&queryEndDate=2023%2F07%2F31"
+  },
+  "futures_2023-07-29_2023-07-31.csv": {
+    "sha256": "42ddac238c1472697012477828d570dc1138467881ec34243d0ed16ea430dbe5",
+    "raw_sha256": "42ddac238c1472697012477828d570dc1138467881ec34243d0ed16ea430dbe5",
+    "hash_scope": "raw_csv",
+    "bytes": 2829,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F07%2F29&queryEndDate=2023%2F07%2F31"
+  },
+  "calendar_2023-07-01_2023-07-31.html": {
+    "sha256": "0841d41e02c116eab78a589aa71ce2a0d2ffa4f6abadff4ea8182362c6904e5a",
+    "raw_sha256": "b9411c74f2d949f0577895307e7eff89871aab16dedcf4bd88b766adf71e0f6a",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=07&end_year=2023&end_month=10"
+  },
+  "options_2023-08-01_2023-08-14.csv": {
+    "sha256": "9ee9882fb8c46c429edaf1a81ee38d0e5308d859fc8b5a6816c96aa9257e666d",
+    "raw_sha256": "9ee9882fb8c46c429edaf1a81ee38d0e5308d859fc8b5a6816c96aa9257e666d",
+    "hash_scope": "raw_csv",
+    "bytes": 1222202,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F08%2F01&queryEndDate=2023%2F08%2F14"
+  },
+  "futures_2023-08-01_2023-08-14.csv": {
+    "sha256": "4e8cbdf3f63388a64fa5280fec1a3a10c4120b1911b3100782a9a58110af0e13",
+    "raw_sha256": "4e8cbdf3f63388a64fa5280fec1a3a10c4120b1911b3100782a9a58110af0e13",
+    "hash_scope": "raw_csv",
+    "bytes": 24149,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F08%2F01&queryEndDate=2023%2F08%2F14"
+  },
+  "options_2023-08-15_2023-08-28.csv": {
+    "sha256": "22121ff23356728c2cec4c15b2a0551d0cec6e6940f0f6c5562133c4c1657a4d",
+    "raw_sha256": "22121ff23356728c2cec4c15b2a0551d0cec6e6940f0f6c5562133c4c1657a4d",
+    "hash_scope": "raw_csv",
+    "bytes": 1411560,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F08%2F15&queryEndDate=2023%2F08%2F28"
+  },
+  "futures_2023-08-15_2023-08-28.csv": {
+    "sha256": "a244f12a04a4b10cd28d0f7aa6d45ae7c16d9c98f225b23ecb9e10dfc1757258",
+    "raw_sha256": "a244f12a04a4b10cd28d0f7aa6d45ae7c16d9c98f225b23ecb9e10dfc1757258",
+    "hash_scope": "raw_csv",
+    "bytes": 26083,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F08%2F15&queryEndDate=2023%2F08%2F28"
+  },
+  "options_2023-08-29_2023-08-31.csv": {
+    "sha256": "a2c29cc87ef33f2ce4c75f7735cb216aa372421a3c29e8609fff0802fc17e845",
+    "raw_sha256": "a2c29cc87ef33f2ce4c75f7735cb216aa372421a3c29e8609fff0802fc17e845",
+    "hash_scope": "raw_csv",
+    "bytes": 437554,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F08%2F29&queryEndDate=2023%2F08%2F31"
+  },
+  "futures_2023-08-29_2023-08-31.csv": {
+    "sha256": "815567b6d733670a344e0dfba3083f5094aedf850200aa10ba3edb547500bba4",
+    "raw_sha256": "815567b6d733670a344e0dfba3083f5094aedf850200aa10ba3edb547500bba4",
+    "hash_scope": "raw_csv",
+    "bytes": 7151,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F08%2F29&queryEndDate=2023%2F08%2F31"
+  },
+  "calendar_2023-08-01_2023-08-31.html": {
+    "sha256": "5bb582456617e56c28f892603476c054fc9566e0ffa4cdddae5fd38f4c6eb577",
+    "raw_sha256": "62736c8f3609917912420b942b91e4c0dc2ebfeae2118d8d530def7ea13e54d7",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=08&end_year=2023&end_month=11"
+  },
+  "options_2023-09-01_2023-09-14.csv": {
+    "sha256": "f18f023da0107511a6e0cda72609ed042094311d0c23482dbe588527e937d396",
+    "raw_sha256": "f18f023da0107511a6e0cda72609ed042094311d0c23482dbe588527e937d396",
+    "hash_scope": "raw_csv",
+    "bytes": 1342829,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F09%2F01&queryEndDate=2023%2F09%2F14"
+  },
+  "futures_2023-09-01_2023-09-14.csv": {
+    "sha256": "cfafc3f6ab39c97770cf24c116f453d763aba9d6bf4d30eb895bb1c045a9204b",
+    "raw_sha256": "cfafc3f6ab39c97770cf24c116f453d763aba9d6bf4d30eb895bb1c045a9204b",
+    "hash_scope": "raw_csv",
+    "bytes": 24425,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F09%2F01&queryEndDate=2023%2F09%2F14"
+  },
+  "options_2023-09-15_2023-09-28.csv": {
+    "sha256": "62a4afe294c4604b24add64f654a549d172bbc3a1bba5134e9cca4e62d5a19d7",
+    "raw_sha256": "62a4afe294c4604b24add64f654a549d172bbc3a1bba5134e9cca4e62d5a19d7",
+    "hash_scope": "raw_csv",
+    "bytes": 1358214,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F09%2F15&queryEndDate=2023%2F09%2F28"
+  },
+  "futures_2023-09-15_2023-09-28.csv": {
+    "sha256": "1f25fc606dd12cff8286a1e8b5d5d414deeb265dc1e40ab463d37ace0c31453d",
+    "raw_sha256": "1f25fc606dd12cff8286a1e8b5d5d414deeb265dc1e40ab463d37ace0c31453d",
+    "hash_scope": "raw_csv",
+    "bytes": 25845,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F09%2F15&queryEndDate=2023%2F09%2F28"
+  },
+  "options_2023-09-29_2023-09-30.csv": {
+    "sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "raw_sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "hash_scope": "raw_csv",
+    "bytes": 193,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F09%2F29&queryEndDate=2023%2F09%2F30"
+  },
+  "futures_2023-09-29_2023-09-30.csv": {
+    "sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "raw_sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "hash_scope": "raw_csv",
+    "bytes": 240,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F09%2F29&queryEndDate=2023%2F09%2F30"
+  },
+  "calendar_2023-09-01_2023-09-30.html": {
+    "sha256": "757afb2b93669e9cdcb499cab5da02157c06e4b72ba1a3bc17924ddb700b5a08",
+    "raw_sha256": "47a7ba0b7bdf2a3759fdd10dbe740f95d2ef87db2f51352648af15f07832abac",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=09&end_year=2023&end_month=12"
+  },
+  "options_2023-10-01_2023-10-14.csv": {
+    "sha256": "4c7c31b2361b74675b535587ae985ce25bcc48662a5aa0ccf01940850e78f41a",
+    "raw_sha256": "4c7c31b2361b74675b535587ae985ce25bcc48662a5aa0ccf01940850e78f41a",
+    "hash_scope": "raw_csv",
+    "bytes": 1039890,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F10%2F01&queryEndDate=2023%2F10%2F14"
+  },
+  "futures_2023-10-01_2023-10-14.csv": {
+    "sha256": "e572866a13c3cdfdef4ff3c08efbf5d728b2ba7d454f19b2e559820185b7c9e1",
+    "raw_sha256": "e572866a13c3cdfdef4ff3c08efbf5d728b2ba7d454f19b2e559820185b7c9e1",
+    "hash_scope": "raw_csv",
+    "bytes": 20166,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F10%2F01&queryEndDate=2023%2F10%2F14"
+  },
+  "options_2023-10-15_2023-10-28.csv": {
+    "sha256": "f0ec4d8a63252c75bf150d94563615edb53b2b1377107db85f23bccdfe1de1db",
+    "raw_sha256": "f0ec4d8a63252c75bf150d94563615edb53b2b1377107db85f23bccdfe1de1db",
+    "hash_scope": "raw_csv",
+    "bytes": 1340262,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F10%2F15&queryEndDate=2023%2F10%2F28"
+  },
+  "futures_2023-10-15_2023-10-28.csv": {
+    "sha256": "6a7a385e9382031bea2ca42b3976a69f335d43f7acd3c33b47430a54471c6a80",
+    "raw_sha256": "6a7a385e9382031bea2ca42b3976a69f335d43f7acd3c33b47430a54471c6a80",
+    "hash_scope": "raw_csv",
+    "bytes": 24810,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F10%2F15&queryEndDate=2023%2F10%2F28"
+  },
+  "options_2023-10-29_2023-10-31.csv": {
+    "sha256": "d3ef990a5e7d0a2cf849590b005f0411960cf41cbac9c3ed00353fc7e66a0b18",
+    "raw_sha256": "d3ef990a5e7d0a2cf849590b005f0411960cf41cbac9c3ed00353fc7e66a0b18",
+    "hash_scope": "raw_csv",
+    "bytes": 277832,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F10%2F29&queryEndDate=2023%2F10%2F31"
+  },
+  "futures_2023-10-29_2023-10-31.csv": {
+    "sha256": "1bf4e922b15a1556d44b7eba5f23023c2003f0e183c3ac9d5963b4dda06ce24f",
+    "raw_sha256": "1bf4e922b15a1556d44b7eba5f23023c2003f0e183c3ac9d5963b4dda06ce24f",
+    "hash_scope": "raw_csv",
+    "bytes": 5208,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F10%2F29&queryEndDate=2023%2F10%2F31"
+  },
+  "calendar_2023-10-01_2023-10-31.html": {
+    "sha256": "4560c8c367ef40bc6959f04f0bb74daf34a61489fd63aee9b48bc5f16950c779",
+    "raw_sha256": "bd761ef7ee347224236a036aff2db4ff0c44a161a890d8978768d665391917d7",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=10&end_year=2024&end_month=01"
+  },
+  "options_2023-11-01_2023-11-14.csv": {
+    "sha256": "32a7bf8c6c5dac4c9f1049dc2b7a540103a49113074ecc76c596cc48f136e60c",
+    "raw_sha256": "32a7bf8c6c5dac4c9f1049dc2b7a540103a49113074ecc76c596cc48f136e60c",
+    "hash_scope": "raw_csv",
+    "bytes": 1284507,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F11%2F01&queryEndDate=2023%2F11%2F14"
+  },
+  "futures_2023-11-01_2023-11-14.csv": {
+    "sha256": "c2dd932ddf68373ccc1031f8e0a70565caca42c07da3f91ea0015bf0671be868",
+    "raw_sha256": "c2dd932ddf68373ccc1031f8e0a70565caca42c07da3f91ea0015bf0671be868",
+    "hash_scope": "raw_csv",
+    "bytes": 26904,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F11%2F01&queryEndDate=2023%2F11%2F14"
+  },
+  "options_2023-11-15_2023-11-28.csv": {
+    "sha256": "42e2513b006df1ada43bfac0aa5e083e2361dc08180cdb60dbecfd8d656e9408",
+    "raw_sha256": "42e2513b006df1ada43bfac0aa5e083e2361dc08180cdb60dbecfd8d656e9408",
+    "hash_scope": "raw_csv",
+    "bytes": 1420345,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F11%2F15&queryEndDate=2023%2F11%2F28"
+  },
+  "futures_2023-11-15_2023-11-28.csv": {
+    "sha256": "2c9bad92bb27a5ea523d09c5f81f1dd66a99fda97b3856e8e22f76a346f97ad0",
+    "raw_sha256": "2c9bad92bb27a5ea523d09c5f81f1dd66a99fda97b3856e8e22f76a346f97ad0",
+    "hash_scope": "raw_csv",
+    "bytes": 22862,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F11%2F15&queryEndDate=2023%2F11%2F28"
+  },
+  "options_2023-11-29_2023-11-30.csv": {
+    "sha256": "f59ca4bb9f38ca9b1cef7b0cb1ff4c94c0a0fd21f5295d4005362cc2e303063d",
+    "raw_sha256": "f59ca4bb9f38ca9b1cef7b0cb1ff4c94c0a0fd21f5295d4005362cc2e303063d",
+    "hash_scope": "raw_csv",
+    "bytes": 294537,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F11%2F29&queryEndDate=2023%2F11%2F30"
+  },
+  "futures_2023-11-29_2023-11-30.csv": {
+    "sha256": "6236b8d1287f488bd0713ca475ec50a73f9024c7416486360cbd33204620cb0c",
+    "raw_sha256": "6236b8d1287f488bd0713ca475ec50a73f9024c7416486360cbd33204620cb0c",
+    "hash_scope": "raw_csv",
+    "bytes": 4564,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F11%2F29&queryEndDate=2023%2F11%2F30"
+  },
+  "calendar_2023-11-01_2023-11-30.html": {
+    "sha256": "b516dec4c58841a0c4e0fc8c767117b62eb7aba55bbec6668ab4730764e26a67",
+    "raw_sha256": "e1657a636981fbe3864704d964b48c13cd213bc6d110a0726a9c5b7a012e0aa9",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=11&end_year=2024&end_month=02"
+  },
+  "options_2023-12-01_2023-12-14.csv": {
+    "sha256": "4eba806640a08c042ebc2f47c217ea237370ac5966f6404100c4fc6b359a7551",
+    "raw_sha256": "4eba806640a08c042ebc2f47c217ea237370ac5966f6404100c4fc6b359a7551",
+    "hash_scope": "raw_csv",
+    "bytes": 1355022,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F12%2F01&queryEndDate=2023%2F12%2F14"
+  },
+  "futures_2023-12-01_2023-12-14.csv": {
+    "sha256": "3d226f264cf1a429f4a910541f06ba1513d2dfc87551448a6e06c0ae28b8593c",
+    "raw_sha256": "3d226f264cf1a429f4a910541f06ba1513d2dfc87551448a6e06c0ae28b8593c",
+    "hash_scope": "raw_csv",
+    "bytes": 23334,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F12%2F01&queryEndDate=2023%2F12%2F14"
+  },
+  "options_2023-12-15_2023-12-28.csv": {
+    "sha256": "9acc2c37880fc4e8ff7bca074a1419e480b25de2e9732b847b15bb1ac954605c",
+    "raw_sha256": "9acc2c37880fc4e8ff7bca074a1419e480b25de2e9732b847b15bb1ac954605c",
+    "hash_scope": "raw_csv",
+    "bytes": 1391830,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F12%2F15&queryEndDate=2023%2F12%2F28"
+  },
+  "futures_2023-12-15_2023-12-28.csv": {
+    "sha256": "441d00973197f0d87590aa816d449263e81d9faf79995430d3b6c62a8f8f72c3",
+    "raw_sha256": "441d00973197f0d87590aa816d449263e81d9faf79995430d3b6c62a8f8f72c3",
+    "hash_scope": "raw_csv",
+    "bytes": 25002,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F12%2F15&queryEndDate=2023%2F12%2F28"
+  },
+  "options_2023-12-29_2023-12-31.csv": {
+    "sha256": "438c658db9bc12c2f5f98d527243ce0b40347b3ac9c53faa3ef8d4c8a4ce7cfb",
+    "raw_sha256": "438c658db9bc12c2f5f98d527243ce0b40347b3ac9c53faa3ef8d4c8a4ce7cfb",
+    "hash_scope": "raw_csv",
+    "bytes": 144626,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2023%2F12%2F29&queryEndDate=2023%2F12%2F31"
+  },
+  "futures_2023-12-29_2023-12-31.csv": {
+    "sha256": "a36b713aca2610bd5ed80117a886716f885d1e830a347ad98bfa154105e51f57",
+    "raw_sha256": "a36b713aca2610bd5ed80117a886716f885d1e830a347ad98bfa154105e51f57",
+    "hash_scope": "raw_csv",
+    "bytes": 2782,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2023%2F12%2F29&queryEndDate=2023%2F12%2F31"
+  },
+  "calendar_2023-12-01_2023-12-31.html": {
+    "sha256": "39ecd335eb38b208a2266a56cc6f40c2404d56ff158bc87de928d4cee9af5a29",
+    "raw_sha256": "9a6efb6a8008e853bc83dbfd1ae607c93f603bccaa8ff7ce8006dcabfd1796c4",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2023&start_month=12&end_year=2024&end_month=03"
+  },
+  "options_2024-01-01_2024-01-14.csv": {
+    "sha256": "d24d915a623bd30efc258f520232bd8f68e7bf555cb72e0aaadea1e300c8b8c5",
+    "raw_sha256": "d24d915a623bd30efc258f520232bd8f68e7bf555cb72e0aaadea1e300c8b8c5",
+    "hash_scope": "raw_csv",
+    "bytes": 1241821,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F01%2F01&queryEndDate=2024%2F01%2F14"
+  },
+  "futures_2024-01-01_2024-01-14.csv": {
+    "sha256": "e03bb5fe75baa669726ecc3cc703efae062df820cd8166857d1d746f9927ad86",
+    "raw_sha256": "e03bb5fe75baa669726ecc3cc703efae062df820cd8166857d1d746f9927ad86",
+    "hash_scope": "raw_csv",
+    "bytes": 24844,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F01%2F01&queryEndDate=2024%2F01%2F14"
+  },
+  "options_2024-01-15_2024-01-28.csv": {
+    "sha256": "123b15250febde3a0642c2fbef8b463fd77bfb2e68e7f2d52905fd112f8811a5",
+    "raw_sha256": "123b15250febde3a0642c2fbef8b463fd77bfb2e68e7f2d52905fd112f8811a5",
+    "hash_scope": "raw_csv",
+    "bytes": 1438921,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F01%2F15&queryEndDate=2024%2F01%2F28"
+  },
+  "futures_2024-01-15_2024-01-28.csv": {
+    "sha256": "110524031ead2767913da317e71b64ce180a33a2c39dde08cb5abdfe7f053815",
+    "raw_sha256": "110524031ead2767913da317e71b64ce180a33a2c39dde08cb5abdfe7f053815",
+    "hash_scope": "raw_csv",
+    "bytes": 28282,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F01%2F15&queryEndDate=2024%2F01%2F28"
+  },
+  "options_2024-01-29_2024-01-31.csv": {
+    "sha256": "0751c4e596a050423b29d410bf3c079d111347b7b68b62fe6690e9bc376969e4",
+    "raw_sha256": "0751c4e596a050423b29d410bf3c079d111347b7b68b62fe6690e9bc376969e4",
+    "hash_scope": "raw_csv",
+    "bytes": 456820,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F01%2F29&queryEndDate=2024%2F01%2F31"
+  },
+  "futures_2024-01-29_2024-01-31.csv": {
+    "sha256": "7211ac19e74b6366d23900632dfce2e55454852aac30cb7fa3c9bcc1e5cc7362",
+    "raw_sha256": "7211ac19e74b6366d23900632dfce2e55454852aac30cb7fa3c9bcc1e5cc7362",
+    "hash_scope": "raw_csv",
+    "bytes": 8311,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F01%2F29&queryEndDate=2024%2F01%2F31"
+  },
+  "calendar_2024-01-01_2024-01-31.html": {
+    "sha256": "31db064d879454068cca799696af8907fc0d285d6696f3ca72fe7970ede9945b",
+    "raw_sha256": "fe0e0dbf6b97f4a581a046b6ce0889a462303e43b1856fc2355bd193f05b828b",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=01&end_year=2024&end_month=04"
+  },
+  "options_2024-02-01_2024-02-14.csv": {
+    "sha256": "c60e69c8cf0cf7e7eb0151f2f234cd4b252e7a884845635125554010944e4805",
+    "raw_sha256": "c60e69c8cf0cf7e7eb0151f2f234cd4b252e7a884845635125554010944e4805",
+    "hash_scope": "raw_csv",
+    "bytes": 386134,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F02%2F01&queryEndDate=2024%2F02%2F14"
+  },
+  "futures_2024-02-01_2024-02-14.csv": {
+    "sha256": "0677bce1c2e1dc2b0330d49a707812b6a8dbc6ba3ce53030323376e47e5b56bf",
+    "raw_sha256": "0677bce1c2e1dc2b0330d49a707812b6a8dbc6ba3ce53030323376e47e5b56bf",
+    "hash_scope": "raw_csv",
+    "bytes": 7685,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F02%2F01&queryEndDate=2024%2F02%2F14"
+  },
+  "options_2024-02-15_2024-02-28.csv": {
+    "sha256": "41258f2d37514b72cc953bed5e95b9118ec61aafe81c0f5b9bae75c9775b7101",
+    "raw_sha256": "41258f2d37514b72cc953bed5e95b9118ec61aafe81c0f5b9bae75c9775b7101",
+    "hash_scope": "raw_csv",
+    "bytes": 1351886,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F02%2F15&queryEndDate=2024%2F02%2F28"
+  },
+  "futures_2024-02-15_2024-02-28.csv": {
+    "sha256": "1b89ac6c83e25bed90c2a009d934bde0fe0c9e6516c81dbc430cb431279ca033",
+    "raw_sha256": "1b89ac6c83e25bed90c2a009d934bde0fe0c9e6516c81dbc430cb431279ca033",
+    "hash_scope": "raw_csv",
+    "bytes": 22846,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F02%2F15&queryEndDate=2024%2F02%2F28"
+  },
+  "options_2024-02-29_2024-02-29.csv": {
+    "sha256": "f9ea2fb126ffcd5d789dca6e94c51dd78e8eb013d3b06be46d72eec9f00fc00f",
+    "raw_sha256": "f9ea2fb126ffcd5d789dca6e94c51dd78e8eb013d3b06be46d72eec9f00fc00f",
+    "hash_scope": "raw_csv",
+    "bytes": 169878,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F02%2F29&queryEndDate=2024%2F02%2F29"
+  },
+  "futures_2024-02-29_2024-02-29.csv": {
+    "sha256": "67a2916d38a22de18cc2d9793e7033ad2df19dfe84be0913f10a530bc7ab0361",
+    "raw_sha256": "67a2916d38a22de18cc2d9793e7033ad2df19dfe84be0913f10a530bc7ab0361",
+    "hash_scope": "raw_csv",
+    "bytes": 2810,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F02%2F29&queryEndDate=2024%2F02%2F29"
+  },
+  "calendar_2024-02-01_2024-02-29.html": {
+    "sha256": "f20792825bfac20bd6f6c7772e80afb767236c2fe992a06364a94340975fd490",
+    "raw_sha256": "7d8c4467f589e3614415c771e4b095cbca3663b408ea2ff3d3c11064e414ba97",
+    "hash_scope": "series_dates",
+    "bytes": 267764,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=02&end_year=2024&end_month=05"
+  },
+  "options_2024-03-01_2024-03-14.csv": {
+    "sha256": "f1281252e06b3849932a0583c86e7f9e2367bd66561a9216399a1607ecc13cb7",
+    "raw_sha256": "f1281252e06b3849932a0583c86e7f9e2367bd66561a9216399a1607ecc13cb7",
+    "hash_scope": "raw_csv",
+    "bytes": 1639303,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F03%2F01&queryEndDate=2024%2F03%2F14"
+  },
+  "futures_2024-03-01_2024-03-14.csv": {
+    "sha256": "ce6b74ae64382fa60ae125422466350ad0f6e236840770f779122b8cb160fe19",
+    "raw_sha256": "ce6b74ae64382fa60ae125422466350ad0f6e236840770f779122b8cb160fe19",
+    "hash_scope": "raw_csv",
+    "bytes": 26241,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F03%2F01&queryEndDate=2024%2F03%2F14"
+  },
+  "options_2024-03-15_2024-03-28.csv": {
+    "sha256": "0b100a6877ae5fc72207e2bf2c18e3a6280fe5e8eadc84ba28c6848b23f15d51",
+    "raw_sha256": "0b100a6877ae5fc72207e2bf2c18e3a6280fe5e8eadc84ba28c6848b23f15d51",
+    "hash_scope": "raw_csv",
+    "bytes": 1693124,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F03%2F15&queryEndDate=2024%2F03%2F28"
+  },
+  "futures_2024-03-15_2024-03-28.csv": {
+    "sha256": "2dd04928577752f5df42bef39143b91d4e85ac00d6af17e0b6083acae85e028b",
+    "raw_sha256": "2dd04928577752f5df42bef39143b91d4e85ac00d6af17e0b6083acae85e028b",
+    "hash_scope": "raw_csv",
+    "bytes": 27881,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F03%2F15&queryEndDate=2024%2F03%2F28"
+  },
+  "options_2024-03-29_2024-03-31.csv": {
+    "sha256": "3593fc3c5d2abe67a00a8055c16904f554da92541aba734005ff04468643247b",
+    "raw_sha256": "3593fc3c5d2abe67a00a8055c16904f554da92541aba734005ff04468643247b",
+    "hash_scope": "raw_csv",
+    "bytes": 172280,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F03%2F29&queryEndDate=2024%2F03%2F31"
+  },
+  "futures_2024-03-29_2024-03-31.csv": {
+    "sha256": "ef967e6d4198b358e887086f549bdbf5dd189b01c5e40f5f96061c9ba7901280",
+    "raw_sha256": "ef967e6d4198b358e887086f549bdbf5dd189b01c5e40f5f96061c9ba7901280",
+    "hash_scope": "raw_csv",
+    "bytes": 2624,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F03%2F29&queryEndDate=2024%2F03%2F31"
+  },
+  "calendar_2024-03-01_2024-03-31.html": {
+    "sha256": "ae846fafc9e447100912a1881f730b56ceae189b0c713f90729fd96bda9b6407",
+    "raw_sha256": "83d6b8bce9fe7418f25b7fc18e4611b46f1ca9821969d7264e1ef460a1dab4e7",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=03&end_year=2024&end_month=06"
+  },
+  "options_2024-04-01_2024-04-14.csv": {
+    "sha256": "58e98d898cb0f4153a7f9fb1ce8d65f640136063cdfdd5319e822ead4aeb7cb0",
+    "raw_sha256": "58e98d898cb0f4153a7f9fb1ce8d65f640136063cdfdd5319e822ead4aeb7cb0",
+    "hash_scope": "raw_csv",
+    "bytes": 1363140,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F04%2F01&queryEndDate=2024%2F04%2F14"
+  },
+  "futures_2024-04-01_2024-04-14.csv": {
+    "sha256": "73743eecca2b35887fad42934caaa49c79682f70d9d72f8efc3a392551c0c7fe",
+    "raw_sha256": "73743eecca2b35887fad42934caaa49c79682f70d9d72f8efc3a392551c0c7fe",
+    "hash_scope": "raw_csv",
+    "bytes": 22097,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F04%2F01&queryEndDate=2024%2F04%2F14"
+  },
+  "options_2024-04-15_2024-04-28.csv": {
+    "sha256": "632d31b810fdaeb47a75dd60c180300efcae5928ad84bdccd547b5888434fc7e",
+    "raw_sha256": "632d31b810fdaeb47a75dd60c180300efcae5928ad84bdccd547b5888434fc7e",
+    "hash_scope": "raw_csv",
+    "bytes": 1799961,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F04%2F15&queryEndDate=2024%2F04%2F28"
+  },
+  "futures_2024-04-15_2024-04-28.csv": {
+    "sha256": "cca3f62a592e6fcff575b2160ecdb5f69631606f712085ba6538f499b67b8c1b",
+    "raw_sha256": "cca3f62a592e6fcff575b2160ecdb5f69631606f712085ba6538f499b67b8c1b",
+    "hash_scope": "raw_csv",
+    "bytes": 30493,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F04%2F15&queryEndDate=2024%2F04%2F28"
+  },
+  "options_2024-04-29_2024-04-30.csv": {
+    "sha256": "e0fb6ca566a3b536ff103e61f9aeac612a116b2bf49ee99dac903a06fb38c1da",
+    "raw_sha256": "e0fb6ca566a3b536ff103e61f9aeac612a116b2bf49ee99dac903a06fb38c1da",
+    "hash_scope": "raw_csv",
+    "bytes": 366082,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F04%2F29&queryEndDate=2024%2F04%2F30"
+  },
+  "futures_2024-04-29_2024-04-30.csv": {
+    "sha256": "f891af36bb9a82af4f0f000edbd0c40292300f86bc2bd20e27c497837993164a",
+    "raw_sha256": "f891af36bb9a82af4f0f000edbd0c40292300f86bc2bd20e27c497837993164a",
+    "hash_scope": "raw_csv",
+    "bytes": 6248,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F04%2F29&queryEndDate=2024%2F04%2F30"
+  },
+  "calendar_2024-04-01_2024-04-30.html": {
+    "sha256": "053deda749e7444720ba4e5060ec27bc4723b0de3ac9db6d7fd6cf7f59450d46",
+    "raw_sha256": "4522421b8874e7927028beaf8a2cc0e84fec43a656734032a8b1545bef3f4748",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=04&end_year=2024&end_month=07"
+  },
+  "options_2024-05-01_2024-05-14.csv": {
+    "sha256": "ef8808cb8abaa6f944a318a4cd102872d23d507bbf5471385de0091ae63d8665",
+    "raw_sha256": "ef8808cb8abaa6f944a318a4cd102872d23d507bbf5471385de0091ae63d8665",
+    "hash_scope": "raw_csv",
+    "bytes": 1502618,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F05%2F01&queryEndDate=2024%2F05%2F14"
+  },
+  "futures_2024-05-01_2024-05-14.csv": {
+    "sha256": "763df4d13a49560c6ea06ff07e8b591afcc0fe2b22c8c6571e2799e3db043c8f",
+    "raw_sha256": "763df4d13a49560c6ea06ff07e8b591afcc0fe2b22c8c6571e2799e3db043c8f",
+    "hash_scope": "raw_csv",
+    "bytes": 25217,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F05%2F01&queryEndDate=2024%2F05%2F14"
+  },
+  "options_2024-05-15_2024-05-28.csv": {
+    "sha256": "331e1354cb16263830ab878f8c215dda6ecda637d7afd1891bcdc8bdecf06575",
+    "raw_sha256": "331e1354cb16263830ab878f8c215dda6ecda637d7afd1891bcdc8bdecf06575",
+    "hash_scope": "raw_csv",
+    "bytes": 1824860,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F05%2F15&queryEndDate=2024%2F05%2F28"
+  },
+  "futures_2024-05-15_2024-05-28.csv": {
+    "sha256": "6f13b23208cdde93f78fcd58d54c9b6e750255b9cce6b064692e9f6025660e62",
+    "raw_sha256": "6f13b23208cdde93f78fcd58d54c9b6e750255b9cce6b064692e9f6025660e62",
+    "hash_scope": "raw_csv",
+    "bytes": 28292,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F05%2F15&queryEndDate=2024%2F05%2F28"
+  },
+  "options_2024-05-29_2024-05-31.csv": {
+    "sha256": "b4e31cf046068f8e771ae7e0a44162c48153289c8516baef2fbc926e0fc5e53f",
+    "raw_sha256": "b4e31cf046068f8e771ae7e0a44162c48153289c8516baef2fbc926e0fc5e53f",
+    "hash_scope": "raw_csv",
+    "bytes": 591927,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F05%2F29&queryEndDate=2024%2F05%2F31"
+  },
+  "futures_2024-05-29_2024-05-31.csv": {
+    "sha256": "f6a25c54f532ce69dfb2123413c3b89a60c0bb39c3c99e4ae4319c86fb9b738f",
+    "raw_sha256": "f6a25c54f532ce69dfb2123413c3b89a60c0bb39c3c99e4ae4319c86fb9b738f",
+    "hash_scope": "raw_csv",
+    "bytes": 8081,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F05%2F29&queryEndDate=2024%2F05%2F31"
+  },
+  "calendar_2024-05-01_2024-05-31.html": {
+    "sha256": "42ccfef651067fa3e50c0d4a9f5606a09c94e38474b93a0bae20cc1270cb671c",
+    "raw_sha256": "f2677a3b19c1d2ad8e99a4a26ddd3489bd281e63ba1269192a4baa317f540224",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=05&end_year=2024&end_month=08"
+  },
+  "options_2024-06-01_2024-06-14.csv": {
+    "sha256": "5f5c584db0d49f23b0289cc328a27d0983f0c8f5294fc9046a2a9f6626e4e230",
+    "raw_sha256": "5f5c584db0d49f23b0289cc328a27d0983f0c8f5294fc9046a2a9f6626e4e230",
+    "hash_scope": "raw_csv",
+    "bytes": 1677255,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F06%2F01&queryEndDate=2024%2F06%2F14"
+  },
+  "futures_2024-06-01_2024-06-14.csv": {
+    "sha256": "9cf6029d70a99240c8d6ba0fbd8fe936b5a7b32ee7124ef0df72982439ea4a81",
+    "raw_sha256": "9cf6029d70a99240c8d6ba0fbd8fe936b5a7b32ee7124ef0df72982439ea4a81",
+    "hash_scope": "raw_csv",
+    "bytes": 23874,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F06%2F01&queryEndDate=2024%2F06%2F14"
+  },
+  "options_2024-06-15_2024-06-28.csv": {
+    "sha256": "6685450600ddbebc891b41f9b5c44241b46cd5e332717d677b968c60b3be8c5e",
+    "raw_sha256": "6685450600ddbebc891b41f9b5c44241b46cd5e332717d677b968c60b3be8c5e",
+    "hash_scope": "raw_csv",
+    "bytes": 2091068,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F06%2F15&queryEndDate=2024%2F06%2F28"
+  },
+  "futures_2024-06-15_2024-06-28.csv": {
+    "sha256": "c67daa8204463e083205237c46d05354343ec9429b280d721d39f78dda6d31af",
+    "raw_sha256": "c67daa8204463e083205237c46d05354343ec9429b280d721d39f78dda6d31af",
+    "hash_scope": "raw_csv",
+    "bytes": 27465,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F06%2F15&queryEndDate=2024%2F06%2F28"
+  },
+  "options_2024-06-29_2024-06-30.csv": {
+    "sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "raw_sha256": "41e28e81dc274fd97ede97c44ed81790d714eedea55aafff6c6f5a434569c8c0",
+    "hash_scope": "raw_csv",
+    "bytes": 193,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F06%2F29&queryEndDate=2024%2F06%2F30"
+  },
+  "futures_2024-06-29_2024-06-30.csv": {
+    "sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "raw_sha256": "991235458917af3d47a68b02927fdb983ecd6b8048f2f2b86d3d915f94f4a176",
+    "hash_scope": "raw_csv",
+    "bytes": 240,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F06%2F29&queryEndDate=2024%2F06%2F30"
+  },
+  "calendar_2024-06-01_2024-06-30.html": {
+    "sha256": "bcfcc42f60b8fed16ba43eaf3534c1fce3beff60746a0a56ff12ab26c7cf70e3",
+    "raw_sha256": "ff364745a51c98a314cbe5a47cd0fc0ded5cb2f89a41cc9e0ea5bc5eb64e1f6b",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=06&end_year=2024&end_month=09"
+  },
+  "options_2024-07-01_2024-07-14.csv": {
+    "sha256": "a6afe2ca658624ca680bb30759f687cbb3c6aa02e7a66389eb1c4cb083ce5633",
+    "raw_sha256": "a6afe2ca658624ca680bb30759f687cbb3c6aa02e7a66389eb1c4cb083ce5633",
+    "hash_scope": "raw_csv",
+    "bytes": 2030232,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F07%2F01&queryEndDate=2024%2F07%2F14"
+  },
+  "futures_2024-07-01_2024-07-14.csv": {
+    "sha256": "12b90c5021561405baf9635475228d498d683484a06d54df66545086a7b139e7",
+    "raw_sha256": "12b90c5021561405baf9635475228d498d683484a06d54df66545086a7b139e7",
+    "hash_scope": "raw_csv",
+    "bytes": 27004,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F07%2F01&queryEndDate=2024%2F07%2F14"
+  },
+  "options_2024-07-15_2024-07-28.csv": {
+    "sha256": "458251a09dffb8280590858d8a8b934895e8a77b9a84068710e19ef4885bb937",
+    "raw_sha256": "458251a09dffb8280590858d8a8b934895e8a77b9a84068710e19ef4885bb937",
+    "hash_scope": "raw_csv",
+    "bytes": 1769169,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F07%2F15&queryEndDate=2024%2F07%2F28"
+  },
+  "futures_2024-07-15_2024-07-28.csv": {
+    "sha256": "e21b0bd4e7c14260936e04f32fc6d5695e0d63b5ded1a6bf65578468dbcd29bd",
+    "raw_sha256": "e21b0bd4e7c14260936e04f32fc6d5695e0d63b5ded1a6bf65578468dbcd29bd",
+    "hash_scope": "raw_csv",
+    "bytes": 22989,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F07%2F15&queryEndDate=2024%2F07%2F28"
+  },
+  "options_2024-07-29_2024-07-31.csv": {
+    "sha256": "d374bde5687f839974e520e398ea9b2329665e718a13ea2b2a85908896952ddf",
+    "raw_sha256": "d374bde5687f839974e520e398ea9b2329665e718a13ea2b2a85908896952ddf",
+    "hash_scope": "raw_csv",
+    "bytes": 689796,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F07%2F29&queryEndDate=2024%2F07%2F31"
+  },
+  "futures_2024-07-29_2024-07-31.csv": {
+    "sha256": "7a2da2e3cb91356b8bb005ea8191d5d0a9314616a9216d34b525dbacacee1e04",
+    "raw_sha256": "7a2da2e3cb91356b8bb005ea8191d5d0a9314616a9216d34b525dbacacee1e04",
+    "hash_scope": "raw_csv",
+    "bytes": 7415,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F07%2F29&queryEndDate=2024%2F07%2F31"
+  },
+  "calendar_2024-07-01_2024-07-31.html": {
+    "sha256": "84ea0fd02823dca9e79180335d93c2126d888896c67ddaf6f98eece0ad26e3f9",
+    "raw_sha256": "fccc026c7e49e07e02126099da2c0e9942dd1f7d0a5fd3659b3824002a389bd5",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=07&end_year=2024&end_month=10"
+  },
+  "options_2024-08-01_2024-08-14.csv": {
+    "sha256": "0c1372ceeec5aa84f139db4796cda32ba1c4ba6a13f60be20a7221aa88eb3806",
+    "raw_sha256": "0c1372ceeec5aa84f139db4796cda32ba1c4ba6a13f60be20a7221aa88eb3806",
+    "hash_scope": "raw_csv",
+    "bytes": 2379019,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F08%2F01&queryEndDate=2024%2F08%2F14"
+  },
+  "futures_2024-08-01_2024-08-14.csv": {
+    "sha256": "627cf49864d77b29a2d42611ae72d9d49a8abfa46254be614d2e2c1a6c6d55b2",
+    "raw_sha256": "627cf49864d77b29a2d42611ae72d9d49a8abfa46254be614d2e2c1a6c6d55b2",
+    "hash_scope": "raw_csv",
+    "bytes": 27887,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F08%2F01&queryEndDate=2024%2F08%2F14"
+  },
+  "options_2024-08-15_2024-08-28.csv": {
+    "sha256": "c3263c5b2c013a6ca8a053e06e4c35170aa755cad5a360874ffb6776e32eb327",
+    "raw_sha256": "c3263c5b2c013a6ca8a053e06e4c35170aa755cad5a360874ffb6776e32eb327",
+    "hash_scope": "raw_csv",
+    "bytes": 2170106,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F08%2F15&queryEndDate=2024%2F08%2F28"
+  },
+  "futures_2024-08-15_2024-08-28.csv": {
+    "sha256": "932b56d8f7518d159c02cf7316188ee6bb68e14132d352efdda1b7be44f4476b",
+    "raw_sha256": "932b56d8f7518d159c02cf7316188ee6bb68e14132d352efdda1b7be44f4476b",
+    "hash_scope": "raw_csv",
+    "bytes": 23795,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F08%2F15&queryEndDate=2024%2F08%2F28"
+  },
+  "options_2024-08-29_2024-08-31.csv": {
+    "sha256": "3e7d1969851ea13c4d14e2140b60c0b79824631f26cb7da8423b0421df72dc15",
+    "raw_sha256": "3e7d1969851ea13c4d14e2140b60c0b79824631f26cb7da8423b0421df72dc15",
+    "hash_scope": "raw_csv",
+    "bytes": 424020,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F08%2F29&queryEndDate=2024%2F08%2F31"
+  },
+  "futures_2024-08-29_2024-08-31.csv": {
+    "sha256": "4f4abddaef411c3cea90129748108160b66d0c88be4e565620915800b1846ce8",
+    "raw_sha256": "4f4abddaef411c3cea90129748108160b66d0c88be4e565620915800b1846ce8",
+    "hash_scope": "raw_csv",
+    "bytes": 5077,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F08%2F29&queryEndDate=2024%2F08%2F31"
+  },
+  "calendar_2024-08-01_2024-08-31.html": {
+    "sha256": "6c4d5a75976993580b6d4607186194cd4d664f2b27a91e2a9115ff65ced8103f",
+    "raw_sha256": "17dded6b6bada77082285cee3368004c304ee9cbad1bfdbee0209e8f91d9a06a",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=08&end_year=2024&end_month=11"
+  },
+  "options_2024-09-01_2024-09-14.csv": {
+    "sha256": "05df3a5adffb38eb666ae0e1791b9b5ec7b0488d45d8c9d949037a4b95362e9e",
+    "raw_sha256": "05df3a5adffb38eb666ae0e1791b9b5ec7b0488d45d8c9d949037a4b95362e9e",
+    "hash_scope": "raw_csv",
+    "bytes": 2090411,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F09%2F01&queryEndDate=2024%2F09%2F14"
+  },
+  "futures_2024-09-01_2024-09-14.csv": {
+    "sha256": "6553250c1d5e8bb1a6b2629354dd56682424b45f0624a182be296ebaaea7e4cf",
+    "raw_sha256": "6553250c1d5e8bb1a6b2629354dd56682424b45f0624a182be296ebaaea7e4cf",
+    "hash_scope": "raw_csv",
+    "bytes": 22381,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F09%2F01&queryEndDate=2024%2F09%2F14"
+  },
+  "options_2024-09-15_2024-09-28.csv": {
+    "sha256": "9c6de1003f6eb59a292820a0ff2da5641f977300728f59794fbe4f5f6f7572fd",
+    "raw_sha256": "9c6de1003f6eb59a292820a0ff2da5641f977300728f59794fbe4f5f6f7572fd",
+    "hash_scope": "raw_csv",
+    "bytes": 1859791,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F09%2F15&queryEndDate=2024%2F09%2F28"
+  },
+  "futures_2024-09-15_2024-09-28.csv": {
+    "sha256": "0a47f8ef3f650c9a0cded508bd28080f70cd70daae8eac42aa145f30bff932f8",
+    "raw_sha256": "0a47f8ef3f650c9a0cded508bd28080f70cd70daae8eac42aa145f30bff932f8",
+    "hash_scope": "raw_csv",
+    "bytes": 21249,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F09%2F15&queryEndDate=2024%2F09%2F28"
+  },
+  "options_2024-09-29_2024-09-30.csv": {
+    "sha256": "cf5e3616cf498f31b00a4d049e12c54dbd8a866d773ffbb8e95a2935f53cc1c9",
+    "raw_sha256": "cf5e3616cf498f31b00a4d049e12c54dbd8a866d773ffbb8e95a2935f53cc1c9",
+    "hash_scope": "raw_csv",
+    "bytes": 213708,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F09%2F29&queryEndDate=2024%2F09%2F30"
+  },
+  "futures_2024-09-29_2024-09-30.csv": {
+    "sha256": "d40ccfcdd63d531a815460f799f04a22e32065694ba4c6e930072a726413d192",
+    "raw_sha256": "d40ccfcdd63d531a815460f799f04a22e32065694ba4c6e930072a726413d192",
+    "hash_scope": "raw_csv",
+    "bytes": 2491,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F09%2F29&queryEndDate=2024%2F09%2F30"
+  },
+  "calendar_2024-09-01_2024-09-30.html": {
+    "sha256": "383eda84852cf6b3f8b7190ff8e35b6408bb5c989d1d2666f62fd49d970e8476",
+    "raw_sha256": "c20217ef3c070ea6cb58b710429c4a4e68d6c24eca2b135ec1646cfe63762c8c",
+    "hash_scope": "series_dates",
+    "bytes": 267988,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=09&end_year=2024&end_month=12"
+  },
+  "options_2024-10-01_2024-10-14.csv": {
+    "sha256": "26fbac9971e5ec8fa5fc08bf557efd54713ab98c5f802d4288ab7b27cb7e667a",
+    "raw_sha256": "26fbac9971e5ec8fa5fc08bf557efd54713ab98c5f802d4288ab7b27cb7e667a",
+    "hash_scope": "raw_csv",
+    "bytes": 1382419,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F10%2F01&queryEndDate=2024%2F10%2F14"
+  },
+  "futures_2024-10-01_2024-10-14.csv": {
+    "sha256": "eae66301a1a2a6faf4b1dc3d5cd054d8f23b7dab6e3b7f6e590a382a1837b776",
+    "raw_sha256": "eae66301a1a2a6faf4b1dc3d5cd054d8f23b7dab6e3b7f6e590a382a1837b776",
+    "hash_scope": "raw_csv",
+    "bytes": 15608,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F10%2F01&queryEndDate=2024%2F10%2F14"
+  },
+  "options_2024-10-15_2024-10-28.csv": {
+    "sha256": "97a9317ffce082bca57f6ad1c93ec428ad8c1f7a9d63f8864f79b0f6955bdfae",
+    "raw_sha256": "97a9317ffce082bca57f6ad1c93ec428ad8c1f7a9d63f8864f79b0f6955bdfae",
+    "hash_scope": "raw_csv",
+    "bytes": 2015820,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F10%2F15&queryEndDate=2024%2F10%2F28"
+  },
+  "futures_2024-10-15_2024-10-28.csv": {
+    "sha256": "b41da1793ed53009e271ab9c6868e8f6e4ef2fa975228114622b953fd66a6863",
+    "raw_sha256": "b41da1793ed53009e271ab9c6868e8f6e4ef2fa975228114622b953fd66a6863",
+    "hash_scope": "raw_csv",
+    "bytes": 22734,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F10%2F15&queryEndDate=2024%2F10%2F28"
+  },
+  "options_2024-10-29_2024-10-31.csv": {
+    "sha256": "6e45039eaac7e3af3461079f82de2c2119ab2aa5295870d2aebb5f211156c5ec",
+    "raw_sha256": "6e45039eaac7e3af3461079f82de2c2119ab2aa5295870d2aebb5f211156c5ec",
+    "hash_scope": "raw_csv",
+    "bytes": 420088,
+    "url": "https://www.taifex.com.tw/enl/eng3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate=2024%2F10%2F29&queryEndDate=2024%2F10%2F31"
+  },
+  "futures_2024-10-29_2024-10-31.csv": {
+    "sha256": "9a6d90f830818eea2194fe281c66648099ad438775e27d4f30127e9fe057cdb3",
+    "raw_sha256": "9a6d90f830818eea2194fe281c66648099ad438775e27d4f30127e9fe057cdb3",
+    "hash_scope": "raw_csv",
+    "bytes": 4211,
+    "url": "https://www.taifex.com.tw/enl/eng3/futDataDown?down_type=1&commodity_id=TX&queryStartDate=2024%2F10%2F29&queryEndDate=2024%2F10%2F31"
+  },
+  "calendar_2024-10-01_2024-10-31.html": {
+    "sha256": "17aba13513291b8dfe5c89e1b5e3db88c1f214f109dde743b59ae9a1ea086bda",
+    "raw_sha256": "468e98db3e7669abc3a475041d04e1f5f829b5ae5e13961102eed1ff4c925807",
+    "hash_scope": "series_dates",
+    "bytes": 268212,
+    "url": "https://www.taifex.com.tw/enl/eng5/optIndxFSP?commodityIds=2&start_year=2024&start_month=10&end_year=2025&end_month=01"
+  }
+}

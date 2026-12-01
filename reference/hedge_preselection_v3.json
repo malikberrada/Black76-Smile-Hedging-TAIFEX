@@ -1,0 +1,17 @@
+{
+  "months": [
+    "2025-06",
+    "2026-10"
+  ],
+  "reason": "Immediate following calendar month of each of the two previously reported controls.",
+  "design_targets": [
+    "2024-11",
+    "2025-04",
+    "2026-11",
+    "2025-05",
+    "2026-09"
+  ],
+  "metric": "Same eligible held-out contracts and expiry-matched TX returns as V2. Primary criterion: strict per-month one-session RMSE improvement versus the flat Black 76 delta in BOTH untouched months.",
+  "commitment": "Do not inspect hedge losses, strike-level option updates or any prospective scores of those two months until policy parameters, predictors, update rule and selection are fixed. After scoring, publish both results without retuning.",
+  "training_cutoff": "2024-10-31"
+}

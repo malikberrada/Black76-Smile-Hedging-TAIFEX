@@ -1,0 +1,38 @@
+{
+  "rule": "V3, risk-adjusted smile delta with one-session stress hedge",
+  "frozen_utc": "2026-12-01T02:22:23+00:00",
+  "reserved_windows": [
+    [
+      "2025-06-01",
+      "2025-06-30"
+    ],
+    [
+      "2026-10-01",
+      "2026-10-31"
+    ]
+  ],
+  "selection": "Months immediately after the two previously reported controls. The choice was communicated before estimating V3.",
+  "training_cutoff": "2024-10-31",
+  "development_observation": "The three reference periods and both previously reported controls were known during development. All V3 coefficients were estimated from training strikes ending in October 2024.",
+  "criterion": "Strictly lower before-cost TX hedge RMSE than flat Black 76 in each of both entire reserved months; report V2 and every scored month.",
+  "scoring": "Assess after the freeze, no parameter changes, no month substitutions and no alternative policy evaluated on reserved outcomes. Deterministic reproduction of the same score is allowed.",
+  "sha256": {
+    "src/hedge.hpp": "29fdc00bb1a44b003f54abd4e270dfc3930b2a410c118a63768875b105e37d5a",
+    "src/model.hpp": "f1f9afdad8ec49b7ddf22ebb7a104c0b35b2c9bf3a11fc13598c286b4829e921",
+    "src/fit.cpp": "8f04ab754a4c16004d6b3d7be09a3fa3498482432dc68bda16607e52f6892769",
+    "src/gpu.cu": "e0574fbcadbf60368f65c639e71ccfd9cb0a6a516a8eb720caa86455e8abd470",
+    "src/backend.hpp": "0fad7be51fd865ac3c2e72c650bbdc866779665215cf797831961c8669a939b9",
+    "src/main.cpp": "34c4fae0d5cc1e4541cfd9aa457c491e60b63e7f7e873cef7fbcf65ff7f2f1b9",
+    "scripts/hedge.py": "d3b91eae3d5a8b71c4292d9fa4088cdfb47d993889f5d532c73183caa4080355",
+    "scripts/adaptive_hedge.py": "952dbc136bc2b10514567f4e1bf1c3db2364540aaa8af4ca1e7fc569d45647c2",
+    "scripts/evaluate.py": "6f7c3b9776ec548a2679b76e0935c9748c493a58c2dc5abb93755a7bb79d9838",
+    "scripts/market.py": "feba8a3802512415cd08fad8ef92d320acfb9ae5bc9e938ade30e77fcd12a465",
+    "scripts/snapshot.py": "b007f9eee2a0f2e997665b3632196fb630929cfe8342ec216237017ecf9f4c7e",
+    "run.py": "e86d4899109fed1d7089991f87c5ddf6a9e9960f593a0cd3d055729d75d6359c",
+    "reference/hedge_profile.json": "96da020a069d1eeccb846a7f67253f18c30dac54e2f7fc75a970df61c25ba1e9",
+    "reference/hedge_profile_v2.json": "1fb2969ab1298a66fab7c90fd8d2ac8587158f33d244ec7e90c05ac0ea852641",
+    "reference/hedge_preselection_v3.json": "90a8189dcf2697eaae8f90e625c5cab58924200640e0205ade295806e0710e09",
+    "reference/hedge_training_v3_sources.json": "777e2cbe0a0b6184561e6c268e2d3d6a3c4befa3ab30170fe709c80e904c167c",
+    "data/hedge_training_v3/snapshot.json": "deb791dc6e049e167f0d2989b6736e9afed3983aa0d592d99f131e0740f7eb36"
+  }
+}

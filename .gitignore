@@ -1,0 +1,10 @@
+/build/
+/cache/
+/runs/
+/.venv*/
+/out/
+__pycache__/
+*.py[cod]
+.vs/
+.vscode/
+.DS_Store
