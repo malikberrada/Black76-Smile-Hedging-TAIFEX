@@ -44,6 +44,8 @@ Always up correctly called all 1,389 rises in the 2,535 scored moves. It finishe
 
 The same-day comparison gives the constant rule exactly one correct call per realized rise. For each period, the [offline replay](#reproduce-the-study) reports both signed differences under `always_up_net_correct`.
 
+The follow-up study tracks each of the 151 rises missed by the original V3 in 2009–2011. It compares cutoffs fitted through 2008 with cutoffs recalibrated on those dates, then tests the latter on 2012–2014. [Missed rises, later forecasts and matched Black controls](DIRECTION_RISE_RECALL.md)
+
 ## Historical test protocol
 
 The primary comparison counts correct up or down forecasts for the next regular close of the same monthly TX future. The challenger and Black 76 use the same eligible origins, training dates, chronological validation quarters, accuracy objective, four candidate minority fractions (10%, 20%, 35% and 50%), threshold estimator and tie-breaks. Both issue a direction at every eligible origin. The comparator uses the published Black 76 probability and calibration procedure. On the three previously scored periods its calls must reproduce the published accuracy-tuned calls date by date.

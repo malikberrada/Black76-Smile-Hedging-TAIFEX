@@ -1,0 +1,13 @@
+{
+  "ledger_sha256": {
+    "missed_rises_2009_2011.csv": "01ad685b79335caed2efac15fd6d39166ee46e83e2b8e82371f21e21686bb58e",
+    "prior_forecasts_2009_2011.csv": "953cc5c6dacb595c87b802f5faa2e5d7e22d69d6d6269df8bffa3cda6b199b1b",
+    "calibration_forecasts_2009_2011.csv": "37c7481d957809c8adcb27eeca48d6c28e05a0eb9cbdb3272d420bf0bf5d339c",
+    "forward_forecasts_2012_2014.csv": "915ec217bb5424d75310a8ef7ead035346609013aedb1a2da99919238cf0fb84"
+  },
+  "joined_input_sha256": {
+    "features.csv": "95fa873602743402d4a799e20413eb115c8184f84048f60ad5242a3678b7f8d9",
+    "outcomes.csv": "c03a2e1963267dd183fddec9aa1136ee6872196e35cbc0c9d1b24f59b26b399c",
+    "market_signals.csv": "2351e748a35ff994480759ee89f778323c89275957ee06781394a2fd5f238b31"
+  }
+}

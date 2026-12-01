@@ -11,6 +11,12 @@
     "sessions": 814,
     "hash_scope": "sorted_iso_date_and_two_decimal_close"
   },
+  "taiex_2011-10-01_2014-12-31.json": {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2011-10-01&end_date=2014-12-31",
+    "sha256": "12478516c94fa4def87d7702a134eb023ba047d2442f5d1d72a4845ee6de0a57",
+    "sessions": 808,
+    "hash_scope": "sorted_iso_date_and_two_decimal_close"
+  },
   "taiex_2012-01-01_2014-12-31.json": {
     "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2012-01-01&end_date=2014-12-31",
     "sha256": "410961593061601167087ea93a046ea3f1575daddbf428f87abe80e0ebc1938c",
