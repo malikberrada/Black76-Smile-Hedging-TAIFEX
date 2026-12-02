@@ -14,9 +14,9 @@ PHASES = {"develop": "opening_training", "april_june": "opening_confirmation",
           "july_august": "development", "september_november": "validation"}
 
 
-def pinned_data(phase, cache, offline):
-    dates = list(days_in(PHASES[phase]))
-    dates.insert(0, previous_session(dates[0]))
+def pinned_data(phase, cache, offline, *, sessions=None):
+    requested = list(days_in(PHASES[phase]) if sessions is None else sessions)
+    dates = [previous_session(requested[0]), *requested]
     required = {filename(p, d) for p in TITLES for d in dates}
     known = {}
     for group in ("hkex_phs", "hkex_opening"):
@@ -26,7 +26,7 @@ def pinned_data(phase, cache, offline):
                     raise ValueError("Conflicting source pin for " + key)
                 known[key] = value
     pins = {name: known[name] for name in required}
-    got = sources(PHASES[phase], cache, pins, offline, include_previous=True)
+    got = sources(PHASES[phase], cache, pins, offline, include_previous=True, sessions=requested)
     if got != pins:
         raise ValueError("Incomplete source set for " + phase)
     return {"reports":len(pins), "source_sha256":source_id(pins)}

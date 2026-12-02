@@ -24,18 +24,18 @@ def group_stats(rows, pairs=PAIRS):
     return result
 
 
-def bootstrap(rows, windows):
+def bootstrap(rows, windows, pairs=PAIRS):
     rng = np.random.default_rng(7605)
     # Accumulate SSE on each entire day, pairing methods and preserving window lengths.
-    sums = np.zeros((5000, 3, len(PAIRS), 2))
+    sums = np.zeros((5000, 3, len(pairs), 2))
     for dates in windows:
         ndays = len(dates)
         idx = {d:i for i,d in enumerate(dates)}
-        daily = np.zeros((ndays, 3, len(PAIRS), 2))
+        daily = np.zeros((ndays, 3, len(pairs), 2))
         for r in rows:
             if r["day"] not in idx:
                 continue
-            errors = np.array([[(r[l]-r[o])**2, (r[h]-r[o])**2] for o,l,h in PAIRS.values()])
+            errors = np.array([[(r[l]-r[o])**2, (r[h]-r[o])**2] for o,l,h in pairs.values()])
             day = idx[r["day"]]
             daily[day, 0] += errors
             daily[day, 1 if r["side"]=="C" else 2] += errors
@@ -45,7 +45,7 @@ def bootstrap(rows, windows):
             sums[offset:offset+250] += daily[draws[offset:offset+250]].sum(axis=1)
     intervals = 100*(1-np.sqrt(sums[...,0]/sums[...,1]))
     endpoints = np.quantile(intervals, [.025,.975], axis=0)
-    return {side:{key:endpoints[:, i, j].tolist() for j,key in enumerate(PAIRS)}
+    return {side:{key:endpoints[:, i, j].tolist() for j,key in enumerate(pairs)}
             for i,side in enumerate(("all","C","P"))}
 
 

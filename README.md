@@ -6,6 +6,8 @@ Black 76 fits one volatility per trading session and expiry. The V3 pricing mode
 
 ## Hang Seng futures-option pricing
 
+**V3 versus the SVI smile.** On 1,153 held-out first-trade observations from April through November 2026, optimized V3 reduced RMSE against the fixed SVI benchmark on both calls and puts. The Linux refit gave reductions of **1.54% on 573 calls, 3.40% on 580 puts and 2.58% pooled**. An independent Windows refit gave the same rounded gains. With 55 settings available to each model, V3 retained a small lead on calls and independently tuned SVI led on puts and overall. These eight months had also been used to assess the earlier model. [Scores, uncertainty and cross-platform reproduction](research/hkex_two_sided_results.md)
+
 **Optimized opening prices.** On a new April–June 2026 confirmation for HKEX PHS options on same-month Hang Seng futures, the model reduced first-trade pricing RMSE by **42.23% on 220 calls and 42.05% on 150 puts** relative to standard Black 76. On the earlier September–November panel it reduced RMSE by **47.42% on calls and 47.14% on puts**. Both sides improved in every evaluated month. The model estimates a common effective futures level from other strikes’ opening trades. With the same opening adjustments, a Black-only control was slightly better on the earlier panel’s calls. [Results, controls and reproduction](research/hkex_opening_results.md)
 
 **Original V3.** On the earlier 448 observations, original V3 reduced pooled opening-trade pricing RMSE by **7.95%**, from 70.0980 to 64.5228 index points. Put RMSE improved by 18.92% and call RMSE increased by 8.68%. Against official closing marks on the same contracts, RMSE fell by **66.29%**. [Original results and reproduction](research/hkex_phs_results.md)

@@ -103,10 +103,10 @@ def fetch_one(cache, product, day, pins, offline):
     return name, digest
 
 
-def sources(phase, cache, pins=None, offline=False, include_previous=False):
+def sources(phase, cache, pins=None, offline=False, include_previous=False, *, sessions=None):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
-    dates = list(days_in(phase))
+    dates = list(days_in(phase) if sessions is None else sessions)
     if include_previous:
         dates = [previous_session(dates[0]), *dates]
     jobs = [(product, d) for d in dates for product in TITLES]
@@ -178,11 +178,11 @@ class Observation:
         return (self.day.isoformat(), self.expiry.isoformat(), self.strike, self.side)
 
 
-def cohort(phase, cache, evaluation_bucket=None):
+def cohort(phase, cache, evaluation_bucket=None, *, sessions=None):
     if evaluation_bucket is None:
         evaluation_bucket = 1 if phase == "development" else 0
     rows, counts = [], Counter()
-    for day in days_in(phase):
+    for day in (days_in(phase) if sessions is None else sessions):
         counts["scheduled_sessions"] += 1
         options, futures = [parse_prices((cache / filename(p, day)).read_bytes(), p, day) for p in TITLES]
         slices = defaultdict(list)
