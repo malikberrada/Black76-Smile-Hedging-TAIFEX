@@ -1,8 +1,24 @@
-# V3 and the SVI smile on Hang Seng futures options
+# Pricing Hang Seng futures options with V3, Black 76 and SVI
 
-Optimized V3 preserved the earlier call advantage and reversed the put disadvantage against the fixed SVI opening-price benchmark. The comparison uses first daytime trades in HKEX PHS options on the same-month Hang Seng Index future. RMSE is in index points. A positive gain is the percentage reduction in V3 RMSE relative to its comparator.
+The comparison uses first daytime trades in HKEX PHS options on the same-month Hang Seng Index future. RMSE is in index points. A positive gain is the percentage reduction in V3 RMSE relative to its comparator.
+
+## Pricing against standard Black 76
+
+**Optimized V3 outperformed standard Black 76 in pricing both calls and puts on Hang Seng Index futures.** On the historical April–November 2026 panel, V3 had lower first-trade RMSE on each side in every month. The Linux refit covered 1,153 held-out observations across 161 trading sessions.
+
+| April–November 2026 | Observations | Standard Black 76 RMSE | Optimized V3 RMSE | RMSE reduction | Paired 95% interval for reduction |
+|---|---:|---:|---:|---:|---:|
+| Calls | 573 | 59.76902 | 32.80733 | 45.11% | 37.81% to 52.58% |
+| Puts | 580 | 71.30136 | 36.30960 | 49.08% | 42.65% to 55.46% |
+| Pooled | 1,153 | 65.82324 | 34.61342 | **47.41%** | 42.29% to 52.84% |
+
+Standard Black 76 fits one volatility per trading session and expiry to the calibration strikes at the observed futures opening price. V3 also estimates an effective futures level from the opening trades at those strikes. The gain measures the full V3 pricing rule, including its smile and opening adjustment. The April–November panel had already been examined in earlier V3 research. [Opening-price methodology](hkex_opening_method.md) · [Study protocol](hkex_two_sided_protocol.md)
+
+To reproduce the table, use the native Linux run described below. In each of `april_june`, `july_august` and `september_november` under `runs/hkex_two_sided/evaluate/`, match `black` in `fold0_open.csv` to `new_v3` and the observed price `open` in `predictions.csv` by day, expiry, strike and side. For each group, pool the squared pricing errors across the three windows before taking the square root of their mean. The reduction is `100 × (1 − RMSE_V3 / RMSE_Black76)`. The intervals use 5,000 paired resamples of five-session blocks within each window. [Native Black 76 prices](hkex_native/point_fit.cpp) · [V3 pricing and evaluation](../scripts/hkex_two_sided.py) · [Block bootstrap](../scripts/hkex_svi_stats.py)
 
 ## Native refits on Linux and Windows
+
+Against the fixed SVI opening-price benchmark, optimized V3 preserved the earlier call advantage and reversed the put disadvantage.
 
 | April–November 2026 | Observations | Linux V3 | Linux fixed SVI | Gain | Windows V3 | Windows fixed SVI | Gain |
 |---|---:|---:|---:|---:|---:|---:|---:|
