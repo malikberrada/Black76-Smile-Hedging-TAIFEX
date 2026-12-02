@@ -1,0 +1,17 @@
+{
+  "base_commit": "8b37a37b0657dfdafe05748186c42e9770fac139",
+  "protocol_commit": "e2ec1cabdc28b0d7f79ba9a2b341d3ec2186786c",
+  "created_utc": "2026-12-01T12:30:46Z",
+  "sha256": {
+    "scripts/hkex_smile_mixture.py": "29b4508f42bba880e3fa5ec6eb6aee75146afaa3dfc08de2ef3853abc7eb3021",
+    "scripts/hkex_two_sided.py": "f5dd736f13c0b4d100774c80927d98332d1cf4f935ce2e820e9fe450214b740c",
+    "scripts/hkex_data.py": "6b29093285e741dd0d25178347796415c33b74c0d8f34b55aab830d50abe5a47",
+    "scripts/hkex_svi_data.py": "324dd63c4c7507d5b98d8971811506b3b13dc9d215fc2b1c66baba2450367d8e",
+    "scripts/hkex_svi_stats.py": "0fc0116bb208c0695b05614ced2f5e2937c901e988dca531fcd96a59338b12f7",
+    "reference/hkex_two_sided/selection.json": "2b32ab06bc2d9f674b29ed3a8bdaeff3aef8daa5a46914378434bff37094f750",
+    "reference/hkex_two_sided/historical_reference.json": "3f9519581831e9d2af82ab7256de696e21dfc7b1ea9051cb59bade72d2b05963",
+    "reference/hkex_two_sided/training_grid.csv": "349dcc47c7cde43b45a97253f49145c97dc31e64e872358ef397d0cdf343bdce",
+    "research/hkex_two_sided_protocol.md": "c71bf84543a311ef13174bc9b027b65fc38de806ef5564d249c61d825895e371",
+    "tests/test_hkex_two_sided.py": "bc12dbbc80e4cfc9c1684113291049dac80ac6f5dac0069b7ab885b0a1d63a8f"
+  }
+}

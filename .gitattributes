@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.zip binary
+# Preserve the original training export byte for byte for freeze.json.
+reference/hkex_two_sided/training_grid.csv -text whitespace=cr-at-eol

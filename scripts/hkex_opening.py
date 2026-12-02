@@ -30,14 +30,14 @@ def relative(benchmark, model):
     return 100 * (1 - np.sqrt(model / benchmark))
 
 
-def develop(stream, out):
+def develop(stream, out, surface_factory=Surface, standalone_name="original_v3", design_hash=None):
     policies = candidates()
     sse = np.zeros((len(policies), 2))
     n = np.zeros(2, dtype=int)
     info = defaultdict(int)
     seen = set()
     for fold, rows, current, previous in stream:
-        surface = Surface(rows, current, previous)
+        surface = surface_factory(rows, current, previous)
         test = [q for q in rows if q.test]
         for q in test:
             if q.key() in seen:
@@ -74,9 +74,10 @@ def develop(stream, out):
             row = record(i)
             w.writerow([*row.pop("policy").values(), *row.values()])
     original = policies.index(Policy(0., 1., 0., 0.))
-    return {"protocol_sha256": protocol_hash(), "observations": {"C": int(n[0]), "P": int(n[1])},
+    return {"protocol_sha256": design_hash or protocol_hash(), "observations": {"C": int(n[0]), "P": int(n[1])},
             "coverage": dict(info), "candidates": len(policies), "optimized": record(best),
-            "adjusted_black": record(control), "fixed_future_v3": record(fixed_future), "original_v3": record(original),
+            "adjusted_black": record(control), ("fixed_future_" + standalone_name.removeprefix("original_")): record(fixed_future),
+            standalone_name: record(original),
             "standard_black_rmse": dict(zip(("C", "P"), np.sqrt(base / n).tolist()))}
 
 

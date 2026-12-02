@@ -1,0 +1,54 @@
+{
+  "march": {
+    "observations": 133,
+    "slices": 32,
+    "max_abs_price_difference": {
+      "old_v3": 0.0,
+      "svi": 0.0,
+      "new_v3": 3.576154429651979e-05,
+      "tuned_svi": 3.332663732180663e-05,
+      "matched_svi": 2.4751155677904535e-05
+    },
+    "max_abs_forward_difference": 0.0,
+    "max_abs_metric_difference": 7.105427357601002e-15
+  },
+  "april_june": {
+    "observations": 370,
+    "slices": 80,
+    "max_abs_price_difference": {
+      "old_v3": 0.0,
+      "svi": 0.0,
+      "new_v3": 5.5657664482566815e-05,
+      "tuned_svi": 5.860092892362445e-05,
+      "matched_svi": 3.7833743533610686e-05
+    },
+    "max_abs_forward_difference": 0.0,
+    "max_abs_metric_difference": 7.105427357601002e-15
+  },
+  "july_august": {
+    "observations": 335,
+    "slices": 58,
+    "max_abs_price_difference": {
+      "old_v3": 0.0,
+      "svi": 0.0,
+      "new_v3": 0.00010382724229884843,
+      "tuned_svi": 5.0336047593191324e-05,
+      "matched_svi": 3.042140893683154e-05
+    },
+    "max_abs_forward_difference": 0.0,
+    "max_abs_metric_difference": 7.105427357601002e-15
+  },
+  "september_november": {
+    "observations": 448,
+    "slices": 80,
+    "max_abs_price_difference": {
+      "old_v3": 0.0,
+      "svi": 0.0,
+      "new_v3": 3.429465614601668e-05,
+      "tuned_svi": 0.00015405578335503378,
+      "matched_svi": 5.029634314013265e-05
+    },
+    "max_abs_forward_difference": 0.0,
+    "max_abs_metric_difference": 7.105427357601002e-15
+  }
+}
